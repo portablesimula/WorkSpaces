@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URI;
 
 import org.eclipse.lsp4j.*;
 import org.eclipse.lsp4j.debug.launch.DSPLauncher;
@@ -75,7 +76,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     		
     		DocumentManager.noPopup = true;
     		RunDebugManager.doOpen(documentUri);
-    		RunDebugManager.run(documentUri, List.of(args));
+    		RunDebugManager.run(URI.create(documentUri), List.of(args));
     		RunDebugManager.doClose(documentUri);
     		System.exit(0);
     	}

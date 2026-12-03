@@ -146,9 +146,11 @@ public class NewSimulaProjectWizard extends Wizard implements INewWizard {
         if(includeSamples) {
 	        // 3. Create the 'samples' directory
 	        IFolder samplesFolder = project.getFolder("samples");
+	        IFolder samplesDataFolder = project.getFolder("samples/data");
 	        if (!samplesFolder.exists()) {
 	            // force = true, local = true
 	            samplesFolder.create(true, true, monitor);
+	            samplesDataFolder.create(true, true, monitor);
 	        }
 	        // 3. Copy files from plugin's platform resource path '/samples' into 'samples'
 	        try {

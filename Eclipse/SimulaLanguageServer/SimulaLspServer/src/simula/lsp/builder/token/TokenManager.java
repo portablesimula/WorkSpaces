@@ -1,5 +1,6 @@
 package simula.lsp.builder.token;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -88,12 +89,12 @@ public class TokenManager {
     	return tokenTypeIndex;
      }
     
-	public static List<LexToken> getTokenList(String documentUri) {
+	public static List<LexToken> getTokenList(URI documentUri) {
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
 		return documentManager.getTokenList();
 	}
 
-	public static List<Diagnostic> getDiagnostics(String documentUri) {
+	public static List<Diagnostic> getDiagnostics(URI documentUri) {
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
 		return documentManager.getDiagnostics();
 	}

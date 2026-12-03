@@ -326,6 +326,8 @@ public class RTS_File extends RTS_CLASS {
 	protected File doCreateAction() {
 		File file = new File(FILE_NAME.edText());
 		try {
+			if(RTS_Option.VERBOSE) IO.println("FILE.doCreateAction: file: " + file);
+			if(RTS_Option.VERBOSE) IO.println("FILE.doCreateAction: RTS_Option.RUNTIME_USER_DIR: " + RTS_Option.RUNTIME_USER_DIR);
 			if (!file.isAbsolute() && RTS_Option.RUNTIME_USER_DIR.length() > 0) {
 				file = new File(RTS_Option.RUNTIME_USER_DIR + '/' + FILE_NAME.edText());
 			}

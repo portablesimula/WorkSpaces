@@ -2,6 +2,7 @@ package simula.dap;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -39,14 +40,18 @@ public class RunDebugManager {
 //        launchArgs.put("mode", mode);
         String documentUri = (String) launchArgs.get("documentUri");
         String mode = (String) launchArgs.get("mode");
-
+        
+        DocumentManager documentManager = DocumentManager.getDocumentManager(URI.create(documentUri));
+        File sourceFileDir = documentManager.sourceFileDir;
+        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
         
         LOG.info("RunDebugManager.launch: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
 //        LOG.info("RunDebugManager.launch: programPath: " + programPath);
-        LOG.info("RunDebugManager.launch: documentUri: " + documentUri);
-        LOG.info("RunDebugManager.launch: mode:        " + mode);
-        LOG.info("RunDebugManager.launch: stopOnEntry: " + stopOnEntry);
-        LOG.info("RunDebugManager.launch: simulaRtsLib: " + simulaRtsLib);
+        LOG.info("RunDebugManager.launch: documentUri:   " + documentUri);
+        LOG.info("RunDebugManager.launch: mode:          " + mode);
+        LOG.info("RunDebugManager.launch: stopOnEntry:   " + stopOnEntry);
+        LOG.info("RunDebugManager.launch: simulaRtsLib:  " + simulaRtsLib);
+        LOG.info("RunDebugManager.launch: sourceFileDir: " + sourceFileDir);
         
         launchArgs.forEach((key, value) -> {
         	System.out.println(key + ": " + value);
@@ -69,7 +74,8 @@ public class RunDebugManager {
         DocumentManager.simulaRtsLib = new File(simulaRtsLib);
         LOG.info("RunDebugManager.launch: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
 
-    	doRun(documentUri);
+//    	doRun(documentUri);
+    	doRun(documentManager.getUri());
 	}
 	
 	public static void doOpen(String documentUri) {
@@ -121,7 +127,7 @@ public class RunDebugManager {
 	
 	// Generate code and execute simula program
 	// Called from: SimulaLanguageServer.main  when --debugRun
-	public static void run(final String documentUri, List<String> argv) {
+	public static void run(final URI documentUri, List<String> argv) {
 //		Util.println("RunDebugManager.run(2): documentUri: " + documentUri);
 //		Util.println("RunDebugManager.run(2): DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
     	if(argv != null) {
@@ -131,7 +137,7 @@ public class RunDebugManager {
     	doRun(documentUri);
 	}
 
-	private static void doRun(final String documentUri) {
+	private static void doRun(final URI documentUri) {
 		Util.println("RunDebugManager.doRun: documentUri: " + documentUri);
 //		Util.println("RunDebugManager.doRun: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);

@@ -25,6 +25,7 @@ public class SimulaExec {
 		}
 		cmds.add("-jar");
 		cmds.add(jarFile);
+		Util.println("SimulaExec.doRun: Option.rts.RUNTIME_USER_DIR: " + Option.rts.RUNTIME_USER_DIR);
 		if (Option.rts.RUNTIME_USER_DIR.length() > 0) {
 			cmds.add("-userDir");
 			cmds.add(Option.rts.RUNTIME_USER_DIR);
@@ -53,6 +54,10 @@ public class SimulaExec {
 		if(SimulaCoder.RTOption_GOTO_TRACING) args.add("-gotoTracing");
 		if(SimulaCoder.RTOption_QPS_TRACING) args.add("-qpsTracing");
 		if(SimulaCoder.RTOption_SML_TRACING) args.add("-smlTracing");
+//		if(SimulaCoder.RTOption_USER_DIR != null) {
+//			args.add("-userDir");
+//			args.add(SimulaCoder.RTOption_USER_DIR);
+//		}
 	}
 
 	/// Execute JarFile.

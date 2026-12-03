@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -36,9 +37,9 @@ import simula.lsp.utilities.Util;
 public class DocumentManager {
 	
     // Nøkkelen er filens URI (f.eks. file:///path/to/file.txt)
-    private static final ConcurrentHashMap<String, DocumentManager> openDocuments = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<URI, DocumentManager> openDocuments = new ConcurrentHashMap<>();
 
-	final public String documentUri;
+	final public URI documentUri;
 	final public File sourceFileDir;
 	public int documentVersion;
 	
@@ -110,13 +111,24 @@ public class DocumentManager {
 	// ***************************************************************
 	// *** Constructor
 	// ***************************************************************
-    public DocumentManager(String documentUri, int documentVersion, String sourceCode) {
+    public DocumentManager(URI documentUri, int documentVersion, String sourceCode) {
     	this.documentUri = documentUri;
-    	this.sourceFileDir = new File(documentUri).getParentFile();
+    	    	
+    	Path documentPath = this.getDocumentPath();
+    	File documentFile = this.getDocumentFile();
+    	File parentFile = documentFile.getParentFile();
+    	Option.rts.RUNTIME_USER_DIR = parentFile.toString();
+    	
+    	Util.println("NEW DocumentManager: documentUri: " + documentUri);
+    	Util.println("NEW DocumentManager: documentPath: " + documentPath);
+    	Util.println("NEW DocumentManager: documentFile: " + documentFile);
+    	Util.println("NEW DocumentManager: parentFile: " + parentFile);
+            	
+    	this.sourceFileDir = parentFile;
     	this.documentVersion = documentVersion;
     	this.sourceCode = sourceCode;    		    		
-    	sourceFileName = this.documentUri;
-		sourceName = getSourceName(this.documentUri);
+    	sourceFileName = documentFile.toString();
+		sourceName = getSourceName(documentPath.toString());
 		externalJarFileNames = new Vector<String>();
 		compileViaJavaSource = false;
 		StandardClass.INITIATE(this);
@@ -130,6 +142,15 @@ public class DocumentManager {
 		this.sourceLines.add(""+(char)SourceTextReader.EOF_MARK);
 
 //		simBuilder = new SimulaBuilder(this);
+    }
+    
+    public Path getDocumentPath() {
+//    	return Paths.get(documentUri.getPath());
+    	return Path.of(documentUri);
+    }
+    
+    public File getDocumentFile() {
+    	return new File(documentUri);
     }
     
     public static List<String> getLines(String text){
@@ -169,8 +190,8 @@ public class DocumentManager {
     		Util.IERR("SimulaCompiler.setOutputDir: Unable to write to " + DocumentManager.jarFileDir);
     	}    	
     }
-    private String getSourceName(String documentUri) {
-    	String sourceName = Util.getBaseName(documentUri);
+    private String getSourceName(String path) {
+    	String sourceName = Util.getBaseName(path);
 		if (!Util.isJavaIdentifier(sourceName)) {
 			String prevName = sourceName;
 			sourceName = Util.makeJavaIdentifier(sourceName);
@@ -180,7 +201,7 @@ public class DocumentManager {
     }
 
     /// Debug Utility
-    public static DocumentManager getDocumentManager(String documentUri)  {
+    public static DocumentManager getDocumentManager(URI documentUri)  {
     	DocumentManager res = openDocuments.get(documentUri);
     	if(res == null) {
     		printOpenDocuments();
@@ -193,8 +214,8 @@ public class DocumentManager {
     private static void printOpenDocuments() {
 //        private static final ConcurrentHashMap<String, DocumentManager> openDocuments = new ConcurrentHashMap<>();
     	Util.println("=========== Open Documents:");
-        for (String key : openDocuments.keySet()) {
-            Util.println(key);
+        for (URI key : openDocuments.keySet()) {
+            Util.println(key.toString());
         }
     }
 
@@ -233,7 +254,7 @@ public class DocumentManager {
 //	}
 
 	/// Get the text document's uri.
-	public String getUri() {
+	public URI getUri() {
 		return documentUri;
 	}
 
@@ -279,26 +300,29 @@ public class DocumentManager {
 	/// by the client and the server must not try to read the document's truth
 	/// using the document's uri.
 //    public static void didOpen(DidOpenTextDocumentParams params, SimulaLanguageServer server) {
-    public static void didOpen(final String documentUri, final int version, final String sourceCode) {
+    public static void didOpen(final URI documentUri, final int version, final String sourceCode) {
 //        public DocumentManager documentManager = DocumentManager.get(documentUri);
-    	LOG.trace("DocumentManager.didOpen: BEGIN");
+//    	LOG.trace("DocumentManager.didOpen: BEGIN");
+    	Util.println("DocumentManager.didOpen: BEGIN: " + documentUri);
     	if(openDocuments.get(documentUri) != null) {
     		Util.IERR("DocumentManager.didOpen: DOKUMENTET FINNES FRA FØR: " + documentUri);
     	}
     	DocumentManager documentManager = new DocumentManager(documentUri, version, sourceCode);
     	openDocuments.put(documentUri, documentManager);
-    	LOG.trace("DocumentManager.didOpen: openDocuments: " + openDocuments);
+//    	LOG.trace("DocumentManager.didOpen: openDocuments: " + openDocuments);
+    	Util.println("DocumentManager.didOpen: openDocuments: " + openDocuments);
     	
 //    	documentManager.tryCreateBuilder();
 
-    	LOG.trace("DocumentManager.didOpen: RETURNS");
+//    	LOG.trace("DocumentManager.didOpen: RETURNS");
+    	Util.println("DocumentManager.didOpen: RETURNS");
     }
     
 
     /// The document change notification is sent from the client to the server to
 	/// signal changes to a text document.
 //	public static void didChange(DidChangeTextDocumentParams params, SimulaLanguageServer server) {
-	public static void didChange(final String documentUri, final List<TextDocumentContentChangeEvent> changes) {
+	public static void didChange(final URI documentUri, final List<TextDocumentContentChangeEvent> changes) {
     	LOG.trace("DocumentManager.didChange: BEGIN");
     	DocumentManager documentManager = getDocumentManager(documentUri);
     	documentManager.sourceLines = DocumentTextUpdater.applyChanges(documentManager.sourceLines, changes);
@@ -311,7 +335,7 @@ public class DocumentManager {
 	
 	///The document will save notification is sent from the client to the server before the document is actually saved.
 //	public static void willSave(WillSaveTextDocumentParams params, SimulaLanguageServer server) {
-	public static void willSave(final String documentUri, final String reason) {
+	public static void willSave(final URI documentUri, final String reason) {
 //    	DocumentManager documentManager = openDocuments.get(documentUri);
 
 		// 2. Add your pre-save routine here
@@ -322,7 +346,7 @@ public class DocumentManager {
 		performPreSaveCleanup(documentUri);
 	}
 
-	private static void performPreSaveCleanup(String documentUri) {
+	private static void performPreSaveCleanup(URI documentUri) {
 		// Implement server-side logic here (e.g., locking states, clearing stale caches)
 	}
 
@@ -331,12 +355,11 @@ public class DocumentManager {
 	/// the document is saved in the client.
 	/// @throws IOException 
 //	public static void didSave(DidSaveTextDocumentParams params, SimulaLanguageServer server) {
-	public static void didSave(final String documentUri) throws IOException {
+	public static void didSave(final URI documentUri) throws IOException {
     	DocumentManager documentManager = getDocumentManager(documentUri);
 		List<String> sourceLines =  documentManager.sourceLines;
 		if(Option.CHG_VERIFY) {
-			URI uri = URI.create(documentUri);
-			Path path = Path.of(uri);
+			Path path = Path.of(documentUri);
 			String fileText = Files.readString(path);
 			List<String> fileLines = getLines(fileText);
 	        // Add extra EOF-Mark
@@ -377,7 +400,7 @@ public class DocumentManager {
 	/// exists where the document's uri points to (e.g. if the document's uri is
 	/// a file uri the truth now exists on disk).
 //	public static void didClose(DidCloseTextDocumentParams params, SimulaLanguageServer server) {
-	public static void didClose(final String documentUri) {
+	public static void didClose(final URI documentUri) {
 		LOG.trace("DocumentManager.didClose: openDocuments: " + openDocuments);
         openDocuments.remove(documentUri);
         LOG.trace("DocumentManager.didClose: " + documentUri);
@@ -385,7 +408,7 @@ public class DocumentManager {
 	}
 
 	public void publishDiagnostics(List<Diagnostic> diagnostics) {
-		PublishDiagnosticsParams params = new PublishDiagnosticsParams(documentUri, diagnostics);
+		PublishDiagnosticsParams params = new PublishDiagnosticsParams(documentUri.toString(), diagnostics);
 		SimulaLanguageServer.languageClient.publishDiagnostics(params);
 	}
 
@@ -393,7 +416,7 @@ public class DocumentManager {
 //	private final static boolean TESTING = true;
 	/// The textDocument/semanticTokens/full request is sent from the client
 	/// to the server to return the semantic tokens for a whole file.
-	public static List<Integer> semanticTokensFull(String documentUri) {
+	public static List<Integer> semanticTokensFull(URI documentUri) {
 //		if(TESTING) Util.println("DocumentManager.semanticTokensFull: " + documentUri);
     	DocumentManager documentManager = getDocumentManager(documentUri);
     	documentManager.currentSimBuilder = new SimulaBuilder(documentManager);

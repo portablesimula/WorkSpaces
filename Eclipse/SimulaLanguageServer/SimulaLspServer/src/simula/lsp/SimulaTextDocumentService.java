@@ -14,6 +14,7 @@ import simula.lsp.utilities.Util;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.List;
+import java.net.URI;
 import java.util.ArrayList;
 
 public class SimulaTextDocumentService implements TextDocumentService {
@@ -36,7 +37,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     		// TODO: Store file content in an internal cache and trigger validations
     		int version = itm.getVersion();
     		LOG.trace("\nGot Notification: didOpen: " + documentUri);
-    		DocumentManager.didOpen(documentUri, version, sourceCode);
+    		DocumentManager.didOpen(URI.create(documentUri), version, sourceCode);
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didOpen: Got exception: " + e);
     	}
@@ -51,7 +52,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     		// The changes array contains the delta updates or full text
     		List<TextDocumentContentChangeEvent> changes = params.getContentChanges();
     		LOG.trace("\nGot Notification: SimulaTextDocumentService.didChange: " + documentUri);
-    		DocumentManager.didChange(documentUri, changes);
+    		DocumentManager.didChange(URI.create(documentUri), changes);
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didChange: Got exception: " + e);
     	}
@@ -65,7 +66,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     		String documentUri = params.getTextDocument().getUri();
     		// Handle post-save hooks if necessary
     		LOG.trace("\nGot Notification: didSave: " + documentUri);
-    		DocumentManager.didSave(documentUri);
+    		DocumentManager.didSave(URI.create(documentUri));
     	} catch(Throwable e) {
     		
     		LOG.severe("SimulaTextDocumentService.didSave: Got exception: " + e);
@@ -81,7 +82,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	try {
     		String documentUri = params.getTextDocument().getUri();
     		LOG.trace("\nGot Notification: didClose: " + documentUri);
-    		DocumentManager.didClose(documentUri);
+    		DocumentManager.didClose(URI.create(documentUri));
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didClose: Got exception: " + e);
     	}
@@ -133,7 +134,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	String documentUri = params.getTextDocument().getUri();
     	LOG.trace("\nGot Request: semanticTokensFull: " + documentUri);
 //    	LOG.severe("SimulaCoreExports.semanticTokensFull NOT IMPL");
-    	List<Integer> tokens = DocumentManager.semanticTokensFull(documentUri);
+    	List<Integer> tokens = DocumentManager.semanticTokensFull(URI.create(documentUri));
     	return new SemanticTokens(tokens);
     }
 

@@ -1,8 +1,10 @@
 package client;
 
 import java.io.IOException;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import org.eclipse.lsp4j.ClientInfo;
 import org.eclipse.lsp4j.DidOpenTextDocumentParams;
@@ -48,7 +50,11 @@ public class TestBatchLauncher {
 			
 //		SimulaCoreInitialize.initiate(argv);
 		
-		String documentUri = fileName;
+//		String documentUri = fileName;
+		// Convert the Path/File to a valid URI string:
+		Path filePath = Paths.get(fileName);
+		String documentUri = filePath.toUri().toString(); 
+		
 		int version = 1;
 		try {
 			String content = Files.readString(Path.of(fileName));
@@ -62,6 +68,6 @@ public class TestBatchLauncher {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		RunDebugManager.run(documentUri, argv);
+		RunDebugManager.run(URI.create(documentUri), argv);
 	}
 }

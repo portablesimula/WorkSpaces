@@ -192,7 +192,8 @@ public class ClassDeclaration extends BlockDeclaration {
 		ClassDeclaration cls = new ClassDeclaration(null);
 		cls.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		cls.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
-		cls.sourceFileName = simBuilder.documentManager.documentUri;
+//		cls.sourceFileName = simBuilder.documentManager.documentUri;
+		cls.sourceFileName = simBuilder.documentManager.getDocumentPath().toString();
 		if(identifier != null) cls.prefix = identifier;
 		cls.declaredIn.hasLocalClasses = true;
 		if (cls.prefix == null)

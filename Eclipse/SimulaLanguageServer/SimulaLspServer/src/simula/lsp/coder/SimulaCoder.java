@@ -57,6 +57,7 @@ public class SimulaCoder {
 	public static boolean RTOption_GOTO_TRACING;
 	public static boolean RTOption_QPS_TRACING;
 	public static boolean RTOption_SML_TRACING;
+	public static String RTOption_USER_DIR;
 
 	public SimulaCoder(DocumentManager documentManager) {
 		this.documentManager = documentManager;
@@ -73,7 +74,7 @@ public class SimulaCoder {
 		tempClassFileDir = tmpClassDir.getParentFile();
 		LOG.trace("SimulaCompiler.doCodeGeneration: BEGIN: tempClassFileDir="+tempClassFileDir);
 
-		if(documentManager.compileViaJavaSource) {
+		if(DocumentManager.compileViaJavaSource) {
 			this.javaSourceFileCoders = new Vector<JavaSourceFileCoder>();
 			// Create Temp .java-Files Directory:
 			File javatmp = Option.internal.keepJava;
@@ -139,7 +140,7 @@ public class SimulaCoder {
 //    	Util.doListDirectory("SimulaCoder.doCodeGeneration: ", ""+SimulaCoder.tempClassFileDir);
 //    	Util.doListDirectory("SimulaCoder.doCodeGeneration: ", ""+SimulaCoder.tempClassFileDir + "/" + DocumentManager.packetName);
 		
-		if ((! documentManager.compileViaJavaSource)) {
+		if ((! DocumentManager.compileViaJavaSource)) {
 			if (Option.internal.TRACING) Util.println("BEGIN Generate .class Output Code");
 			// *** Generate .class files
 			programModule.createJavaClassFile(this);
@@ -168,7 +169,7 @@ public class SimulaCoder {
 			Util.println("Java ClassPath     " + System.getProperty("java.class.path"));
 		}
 
-		if(documentManager.compileViaJavaSource) {
+		if(DocumentManager.compileViaJavaSource) {
 			// ***************************************************************
 			// *** CALL JAVA COMPILER
 			// *** POSSIBLE -- DO BYTE_CODE_ENGINEERING
@@ -208,7 +209,7 @@ public class SimulaCoder {
 		Util.println("TempDir .java:   \"" + tempJavaFileDir + "\"");
 		Util.println("TempDir .class:  \"" + tempClassFileDir + "\"");
 		Util.println("SimulaRtsLib:    \"" + DocumentManager.simulaRtsLib + "\"");
-		Util.println("JarFileDir:      \"" + documentManager.jarFileDir + "\"");
+		Util.println("JarFileDir:      \"" + DocumentManager.jarFileDir + "\"");
 	}
 
 	// ***************************************************************
@@ -219,7 +220,7 @@ public class SimulaCoder {
 		ProgramModule programModule = simBuilder.syntaxTree;
 		File outputJarFile = jarFileBuilder.outputJarFile;
 		Util.println("------------  COMPILATION SUMMARY  ------------");
-		Util.println("compileViaJavaSource:   \"" + documentManager.compileViaJavaSource + "\"");
+		Util.println("compileViaJavaSource:   \"" + DocumentManager.compileViaJavaSource + "\"");
 		if (!programModule.isExecutable()) {
 			Util.println("Separate Compiled " + ObjectKind.edit(programModule.mainModule.declarationKind)
 			                   + " " + programModule  + " is written to: \"" + outputJarFile + "\"");
