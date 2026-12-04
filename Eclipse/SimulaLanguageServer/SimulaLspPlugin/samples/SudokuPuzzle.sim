@@ -96,7 +96,7 @@ begin
      begin 
        integer i,j; 
        SQchain:- new Head; 
-       inspect new InFile("data/SudokuPuzzle.sdk") do begin 
+       inspect new InFile("data/SudokuPuzzle.txt") do begin 
           open(blanks(80)); 
 !         outtext(this InFile.filename); outimage; 
           for i:=1 step 1 until 9 do 

@@ -481,13 +481,15 @@ public final class RTS_UTIL {
 	/// @param ident the program identifier
 	/// @param args the arguments
 	public static void BPRG(final String ident, final String[] args) {
+		RTS_UTIL.progamIdent = ident;
 		RTS_UTIL.favicon = getIcon("favicon.png");
 		RTS_UTIL.simicon = getIcon("sim.png");
 		setRuntimeOptions(args);
 		RTS_Coroutine.INIT();
 		RTS_UTIL.numberOfEditOverflows = 0;
 		RTS_RTObject.startTimeMs = System.currentTimeMillis();
-		RTS_UTIL.progamIdent = ident;
+//		RTS_UTIL.progamIdent = ident;
+		RTS_UTIL.println("RTS_UTIL.BPRG: "+ident);
 		if (RTS_RTObject._SYSIN == null) {
 			if (RTS_Option.BLOCK_TRACING)
 				RTS_UTIL.TRACE("Begin Execution of Simula Program: " + ident);
