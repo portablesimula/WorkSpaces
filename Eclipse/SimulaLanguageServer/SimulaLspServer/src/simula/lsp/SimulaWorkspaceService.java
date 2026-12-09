@@ -5,6 +5,11 @@ import org.eclipse.lsp4j.DidChangeWatchedFilesParams;
 import org.eclipse.lsp4j.DidChangeWorkspaceFoldersParams;
 import org.eclipse.lsp4j.ExecuteCommandParams;
 import org.eclipse.lsp4j.services.WorkspaceService;
+
+import simula.lsp.utilities.Util;
+
+import java.net.URISyntaxException;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class SimulaWorkspaceService implements WorkspaceService {
@@ -47,13 +52,32 @@ public class SimulaWorkspaceService implements WorkspaceService {
     // Handles execution of custom server commands triggered by the client
     @Override
     public CompletableFuture<Object> executeCommand(ExecuteCommandParams params) {
-        return CompletableFuture.supplyAsync(() -> {
+//        return CompletableFuture.supplyAsync(() -> {
             String command = params.getCommand();
-            if ("myExtension.runRefactoring".equals(command)) {
-                // Execute logic
-                return "Success";
-            }
-            throw new UnsupportedOperationException("Unknown command: " + command);
-        });
+            List<Object> args = params.getArguments();
+			Util.println("SimulaWorkspaceService.executeCommand: "+command+": arguments: " + args);
+            try {
+	            switch (command) {
+		            case "simula.command.build":
+						DocumentManager.doCoding(args);
+						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
+						return CompletableFuture.completedFuture(null);
+		            case "simula.command.run":
+						DocumentManager.doRun(args);
+						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
+						return CompletableFuture.completedFuture(null);
+		            default:
+						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Default: Return ERROR");
+		                return CompletableFuture.failedFuture(
+		                    new UnsupportedOperationException("Unknown command: " + command) );
+	            }
+			} catch (URISyntaxException e) {
+				Util.println("SimulaWorkspaceService.executeCommand: "+command+": Exception: Return " + e);
+                return CompletableFuture.failedFuture(
+	                    new UnsupportedOperationException("Unknown command: " + command + " got " + e) );
+			}
+//        });
     }
+    
+
 }

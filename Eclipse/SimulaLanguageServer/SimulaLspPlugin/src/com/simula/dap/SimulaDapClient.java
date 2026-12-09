@@ -1,18 +1,26 @@
 package com.simula.dap;
 
 import org.eclipse.jface.preference.IPreferenceStore;
+import org.eclipse.jface.text.IDocument;
+import org.eclipse.lsp4e.LanguageServers;
+import org.eclipse.lsp4e.LanguageServiceAccessor;
+import org.eclipse.lsp4j.ExecuteCommandParams;
 import org.eclipse.lsp4j.debug.*;
 import org.eclipse.lsp4j.debug.launch.DSPLauncher;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolServer;
 import org.eclipse.lsp4j.jsonrpc.Launcher;
+import org.eclipse.lsp4j.services.WorkspaceService;
 
 import com.simula.client.DEF;
 import com.simula.client.Option;
 import com.simula.client.SimulaPluginActivator;
+import com.simula.client.SimulaStreamConnectionProvider;
 
 import java.net.Socket;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -82,11 +90,57 @@ public class SimulaDapClient {
     		e.printStackTrace();
     	}
     }
+
+    boolean TESTING_COMMAND = true;
     
     public void launchSimula(URI documentUri, String mode) {
+    	if(TESTING_COMMAND) {
+    		launchSimulaLSP(documentUri, mode);
+    	} else {
+    		launchSimulaDAP(documentUri, mode);
+    	}
+    }
+    
+    private void launchSimulaLSP(URI documentUri, String mode) {
+        IO.println("SimulaDapClient.launchSimulaLSP: " + documentUri);
+        List<Object> arg = new ArrayList<>(); 
+        arg.add("-documentUri"); arg.add(documentUri.toString()); 
+        arg.add("-simulaRtsLib"); arg.add(Option.simulaRtsLib);
+        
+        // Add other Simula-specific parameters here...
+    	IPreferenceStore preferenceStore = SimulaPluginActivator.getDefault().getPreferenceStore();
+    	if(preferenceStore.getBoolean(DEF.P_RTS_VERBOSE))       arg.add("-verbose");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_NOPOPUP))       arg.add("-noPopup");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_BLOCK_TRACING)) arg.add("-blockTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_GOTO_TRACING))  arg.add("-gotoTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_QPS_TRACING))   arg.add("-qpsTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_SML_TRACING))   arg.add("-smlTracing");
+
+//    	if(preferenceStore.getBoolean(DEF. SOURCE_FILE)) commands.add(DEF.SOURCE_FILE);  // "" = "-RTS-source-file";
+    	String userDir = preferenceStore.getString(DEF.P_RTS_RUNTIME_USER_DIR);
+    	if(userDir != null && userDir.length() > 0) { arg.add("-userDir"); arg.add(userDir); }
+
+    	runSimulaCommand("simula.command.build", arg);
+    	runSimulaCommand("simula.command.run", arg);
+    }   
+    
+    private void runSimulaCommand(String commandId, List<Object> arg) {
+    	WorkspaceService workspaceService = SimulaStreamConnectionProvider.getWorkspaceService();
+    	
+        // 1. Prepare the parameters
+    	ExecuteCommandParams params = new ExecuteCommandParams(commandId, arg);
+
+    	CompletableFuture<Object> result = workspaceService.executeCommand(params);
+    	result.thenAccept(response -> {
+    		// Handle the response returned by your Simula server
+    		System.out.println("SimulaDapClient.runSimulaCommand: result: " + response);
+    	});
+    }
+    
+    private void launchSimulaDAP(URI documentUri, String mode) {
     	if(dapServer == null) connectAndHandshake();
         try {
-            IO.println("SimulaDapClient.launchSimula: " + documentUri);
+            IO.println("SimulaDapClient.launchSimulaDAP: " + documentUri);
 
             // 5. KALL LAUNCH-METODEN MED DINE ARGS
             Map<String, Object> launchArgs = new HashMap<>();
@@ -105,14 +159,6 @@ public class SimulaDapClient {
         	if(preferenceStore.getBoolean(DEF.P_RTS_GOTO_TRACING))  launchArgs.put("gotoTracing", true);
         	if(preferenceStore.getBoolean(DEF.P_RTS_QPS_TRACING))   launchArgs.put("qpsTracing", true);
         	if(preferenceStore.getBoolean(DEF.P_RTS_SML_TRACING))   launchArgs.put("smlTracing", true);
-
-//			else if (arg.equalsIgnoreCase("-verbose"))			RTS_Option.VERBOSE = true;
-//			else if (arg.equalsIgnoreCase("-noPopup"))			RTS_Option.noPopup = true;
-//			else if (arg.equalsIgnoreCase("-blockTracing"))		RTS_Option.BLOCK_TRACING = true;
-//			else if (arg.equalsIgnoreCase("-gotoTracing"))		RTS_Option.GOTO_TRACING = true;
-//			else if (arg.equalsIgnoreCase("-qpsTracing"))		RTS_Option.QPS_TRACING = true;
-//			else if (arg.equalsIgnoreCase("-smlTracing"))		RTS_Option.SML_TRACING = true;
-//			else if (arg.equalsIgnoreCase("-userDir"))			RTS_Option.RUNTIME_USER_DIR = args[++i];
 
 //        	if(preferenceStore.getBoolean(DEF. SOURCE_FILE)) commands.add(DEF.SOURCE_FILE);  // "" = "-RTS-source-file";
         	String userDir = preferenceStore.getString(DEF.P_RTS_RUNTIME_USER_DIR);

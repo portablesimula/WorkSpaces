@@ -61,7 +61,7 @@ public class SimulaCoder {
 
 	public SimulaCoder(DocumentManager documentManager) {
 		this.documentManager = documentManager;
-		documentManager.simCoder = this;
+		documentManager.currentSimCoder = this;
     	// INIT:
 
 		// Get an empty Temp Directory:
@@ -188,8 +188,91 @@ public class SimulaCoder {
 		
 //		if (DocumentManager.verbose) printSummary(simBuilder);
 //		deleteTempFiles(SimulaCoder.tempClassFileDir);
+		Util.println("SimulaCoder.doCodeGeneration: FINISHED: ");
+	}
+	
+	// ***************************************************************
+	// *** Run generated .jar File
+	// ***************************************************************
+	public void doRunGeneratedJar(final boolean join) {
+		Vector<String> cmds = new Vector<String>();
+		String jarFile = this.generatedJarFile.toString();
+		cmds.add("java");
+		if(Option.editorUIScale != null  && !Option.editorUIScale.equals("1")) {
+			// java -Dsun.java2d.uiScale=2 -jar application.jar
+			String uiScaleOption = "-Dsun.java2d.uiScale=" + Option.editorUIScale;
+			cmds.add(uiScaleOption);
+		}
+		cmds.add("-jar");
+		cmds.add(jarFile);
+		Util.println("SimulaCoder.doRunGeneratedJar: Option.rts.RUNTIME_USER_DIR: " + Option.rts.RUNTIME_USER_DIR);
+		if (Option.rts.RUNTIME_USER_DIR.length() > 0) {
+			cmds.add("-userDir");
+			cmds.add(Option.rts.RUNTIME_USER_DIR);
+		}
+		
+		addRTArguments(cmds);
+		
+		if(DocumentManager.noPopup)			cmds.add("-noPopup");			
+		if (Option.rts.SOURCE_FILE != null)	cmds.add(Option.rts.SOURCE_FILE);
+		
+		Thread vt = Thread.startVirtualThread(() -> {
+			doExecuteJarFile(jarFile, cmds);
+		});
+		
+		// Optional: wait for the virtual thread to finish
+		if(join) {
+			try { vt.join(); } catch (InterruptedException e) {}
+		}
+		
+		if (Option.internal.DEBUGGING)
+			Util.println("------------  CLEANING UP TEMP FILES  ------------");
+		DocumentManager.deleteTempFiles(this.simulaTempDir);
 	}
 
+    /// Add Runtime options to the argument vector.
+    /// @param args the argument vector
+	public static void addRTArguments(Vector<String> args) {
+		if(SimulaCoder.RTOption_VERBOSE) args.add("-verbose");
+		if(SimulaCoder.RTOption_BLOCK_TRACING) args.add("-blockTracing");
+		if(SimulaCoder.RTOption_GOTO_TRACING) args.add("-gotoTracing");
+		if(SimulaCoder.RTOption_QPS_TRACING) args.add("-qpsTracing");
+		if(SimulaCoder.RTOption_SML_TRACING) args.add("-smlTracing");
+//		if(SimulaCoder.RTOption_USER_DIR != null) {
+//			args.add("-userDir");
+//			args.add(SimulaCoder.RTOption_USER_DIR);
+//		}
+	}
+
+	/// Execute JarFile.
+	/// @param jarFile a jarFile
+	/// @param arg the arguments
+	/// @throws IOException if something went wrong.
+	private void doExecuteJarFile(String jarFile, Vector<String> arg) {// throws IOException {
+		ProgramModule programModule = this.documentManager.currentSimBuilder.syntaxTree;
+		if (!programModule.isExecutable()) {
+			if (DocumentManager.verbose)
+				Util.println("Separate Compilation - No Execution of .jar File: " + jarFile);
+		} else if (DocumentManager.noExecution) {
+			if (DocumentManager.verbose)
+				Util.println("Option 'noexec' ==> No Execution of .jar File: " + jarFile);
+		} else {
+			if (DocumentManager.verbose) {
+				Util.println("------------  EXECUTION SUMMARY  ------------");
+				Util.println("Execute .jar File");
+			}
+			int exitValue3 = Util.execute(arg);
+			if (DocumentManager.verbose)
+				Util.println("END Execute .jar File. Exit value=" + exitValue3);
+			if(exitValue3 != 0) {
+				Util.println("SimulaCompiler.doCompile: Exit value = " + exitValue3);
+		    	Util.doListDirectory("SimulaCompiler.doExecuteJarFile: ", ""+this.tempClassFileDir);
+		    	Util.doListDirectory("SimulaCompiler.doExecuteJarFile: ", ""+this.tempClassFileDir + "/" + DocumentManager.packetName);
+		    	JarFileBuilder.listJarFile("SimulaCompiler.doExecuteJarFile: ",new File(jarFile));
+				throw new RuntimeException("Execution of "+jarFile+" failed. ExitValue = "+exitValue3);
+			}
+		}
+	}
 
 	/// Debug utility: listGeneratedClassFiles.
 	private void listGeneratedClassFiles() {
@@ -209,7 +292,7 @@ public class SimulaCoder {
 		Util.println("TempDir .java:   \"" + tempJavaFileDir + "\"");
 		Util.println("TempDir .class:  \"" + tempClassFileDir + "\"");
 		Util.println("SimulaRtsLib:    \"" + DocumentManager.simulaRtsLib + "\"");
-		Util.println("JarFileDir:      \"" + DocumentManager.jarFileDir + "\"");
+		Util.println("JarFileDir:      \"" + documentManager.jarFileDir + "\"");
 	}
 
 	// ***************************************************************

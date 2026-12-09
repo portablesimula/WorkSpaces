@@ -37,7 +37,7 @@ public class LexTokenRange {
 
 	public SimulaCoder getSimCoder() {
 		if(firstParserToken == null) return null;
-		return firstParserToken.simBuilder.documentManager.simCoder;
+		return firstParserToken.simBuilder.documentManager.currentSimCoder;
 	}
 
 	public void setFirstParserToken(LexToken lexToken) {

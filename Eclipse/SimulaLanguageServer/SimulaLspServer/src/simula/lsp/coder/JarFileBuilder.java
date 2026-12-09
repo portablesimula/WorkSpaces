@@ -61,7 +61,7 @@ public class JarFileBuilder {
 	private JarOutputStream jarOutputStream;
 
 	/// Debug utility.
-	private final static boolean TESTING = false;//true;//false;
+	private final static boolean TESTING = false;// true;//false;
 	
 	/// Construct a new JarFileBuilder.
 	private JarFileBuilder() {
@@ -146,6 +146,7 @@ public class JarFileBuilder {
 	/// @return the outputJarFile
 	/// @throws IOException if something went wrong
 	private File close(final SimulaCoder simCoder) throws IOException {
+		Util.println("JarFileBuilder.close: BEGIN: ");
 		if(TESTING) {
 			Util.println("JarFileBuilder.close: BEGIN: ");
 	    	Util.doListDirectory("JarFileBuilder.close: BEGIN: ", ""+simCoder.tempClassFileDir + "/" + DocumentManager.packetName);
@@ -159,7 +160,8 @@ public class JarFileBuilder {
 		} else {
 			String id = programModule.getIdentifier().value;
 			String kind = (programModule.mainModule instanceof ClassDeclaration) ? "Class " : "Procedure ";
-			Util.generalWarning("No execution - Separate Compiled " + kind + id + " is written to: \"" + outputJarFile + "\"");
+//			Util.generalWarning("No execution - Separate Compiled " + kind + id + " is written to: \"" + outputJarFile + "\"");
+			Util.println("No execution - Separate Compiled " + kind + id + " is written to: \"" + outputJarFile + "\"");
 		}
         
         jarOutputStream.close();
@@ -172,7 +174,7 @@ public class JarFileBuilder {
 	    	Util.doListDirectory("JarFileBuilder.close: END: ", ""+simCoder.tempClassFileDir + "/" + DocumentManager.packetName);
 		}
 
-		LOG.trace("END Create .jar File: " + outputJarFile);
+		Util.println("JarFileBuilder.close: END Create .jar File: " + outputJarFile);
 		return (outputJarFile);
 	}
 

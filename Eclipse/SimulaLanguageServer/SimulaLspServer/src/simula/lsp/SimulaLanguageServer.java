@@ -23,6 +23,8 @@ import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -76,7 +78,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     		
     		DocumentManager.noPopup = true;
     		RunDebugManager.doOpen(documentUri);
-    		RunDebugManager.run(URI.create(documentUri), List.of(args));
+    		DocumentManager.run(URI.create(documentUri), List.of(args));
     		RunDebugManager.doClose(documentUri);
     		System.exit(0);
     	}
@@ -272,6 +274,18 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
 //		serverCapabilities.setHoverProvider(true);
         
         serverCapabilities.setSemanticTokensProvider(TokenManager.getSemanticOptions());
+
+        // Register the custom commands:
+        // I.e: declare your custom build command in the ServerCapabilities 
+        // so the client (Eclipse IDE, VS Code, etc.) knows it can trigger it.
+        ExecuteCommandOptions commandOptions = new ExecuteCommandOptions(
+        	Arrays.asList(
+        		"simula.command.build",
+        		"simula.command.run"
+        	)
+        );
+        // Register your custom command IDs
+        serverCapabilities.setExecuteCommandProvider(commandOptions);
 
         // 4. Return the capabilities wrapped in an InitializeResult object
         InitializeResult reply = new InitializeResult(serverCapabilities, new ServerInfo(LspGlobal.serverName, LspGlobal.serverVersion));

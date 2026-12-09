@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 import java.util.Map;
 import org.eclipse.lsp4j.ClientInfo;
 import org.eclipse.lsp4j.DidCloseTextDocumentParams;
@@ -18,13 +17,9 @@ import org.eclipse.lsp4j.TraceValue;
 
 import simula.lsp.DocumentManager;
 import simula.lsp.SimulaTextDocumentService;
-import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.coder.SimulaCoder;
-import simula.lsp.coder.SimulaExec;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.LspGlobal;
-import simula.lsp.utilities.Option;
-import simula.lsp.utilities.Util;
 
 public class RunDebugManager {
 
@@ -64,20 +59,16 @@ public class RunDebugManager {
 	            case "smlTracing":   SimulaCoder.RTOption_SML_TRACING = true; break;
             }
         });
-        
-//		if(SimulaCoder.RTOption_VERBOSE) args.add("-verbose");
-//		if(SimulaCoder.RTOption_BLOCK_TRACING) args.add("-blockTracing");
-//		if(SimulaCoder.RTOption_GOTO_TRACING) args.add("-gotoTracing");
-//		if(SimulaCoder.RTOption_QPS_TRACING) args.add("-qpsTracing");
-//		if(SimulaCoder.RTOption_SML_TRACING) args.add("-smlTracing");
 
         DocumentManager.simulaRtsLib = new File(simulaRtsLib);
         LOG.info("RunDebugManager.launch: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
 
-//    	doRun(documentUri);
-    	doRun(documentManager.getUri());
+        documentManager.doCodingAndGenerateJarfile();
+        documentManager.doRunGenerateJarfile(true);
 	}
 	
+	/// Called from SimulaLanguageServer.main when option: --debugRun
+	/// Otherwise: Not used
 	public static void doOpen(String documentUri) {
 		// Remove time, date, and headers from Logger output.
 		System.setProperty("java.util.logging.SimpleFormatter.format", "%4$s: %5$s%n");
@@ -123,48 +114,6 @@ public class RunDebugManager {
 			e.printStackTrace();
 		}
 
-	}
-	
-	// Generate code and execute simula program
-	// Called from: SimulaLanguageServer.main  when --debugRun
-	public static void run(final URI documentUri, List<String> argv) {
-//		Util.println("RunDebugManager.run(2): documentUri: " + documentUri);
-//		Util.println("RunDebugManager.run(2): DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
-    	if(argv != null) {
-	    	String[] args = argv.toArray(new String[0]);
-			Option.decodeArguments(args);
-    	}
-    	doRun(documentUri);
-	}
-
-	private static void doRun(final URI documentUri) {
-		Util.println("RunDebugManager.doRun: documentUri: " + documentUri);
-//		Util.println("RunDebugManager.doRun: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-		@SuppressWarnings("unused")
-		List<Integer> semtokens = DocumentManager.semanticTokensFull(documentUri);
-		
-    	SimulaBuilder simBuilder = documentManager.currentSimBuilder;
-    	if(simBuilder.nErrors != 0) {
-    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
-    	}
-    	SimulaCoder simCoder = null;
-    	try {
-			simCoder = new SimulaCoder(documentManager);
-			simCoder.doCodeGeneration(simBuilder.documentManager.getSyntaxTree());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-    	if(simBuilder.nErrors != 0) {
-    		Util.IERR("Can't run due to " + simBuilder.nErrors + " errors.");
-    	}
-    	try {
-			SimulaExec.doRun(simCoder);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
 	}
 
 	public static void doClose(String documentUri) {

@@ -172,7 +172,7 @@ public final class Option {
 				case "-keepJava":       Option.internal.keepJava = new File(argv[++i]); break;
 
 				case "-simulaRtsLib":   DocumentManager.simulaRtsLib = new File(argv[++i]); break;
-				case "-output":         DocumentManager.jarFileDir = new File(argv[++i]); break;
+//				case "-output":         DocumentManager.jarFileDir = new File(argv[++i]); break;
 				case "-extLib":         DocumentManager.extLib = new File(argv[++i]); break;
 				
 				// Special RT Options

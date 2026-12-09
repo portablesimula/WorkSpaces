@@ -3,17 +3,21 @@ package simula.lsp;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Vector;
 import java.util.concurrent.ConcurrentHashMap;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
 import org.eclipse.lsp4j.TextDocumentContentChangeEvent;
+
+import com.google.gson.JsonPrimitive;
 
 import simula.lsp.builder.DocumentTextUpdater;
 import simula.lsp.builder.SimulaBuilder;
@@ -46,7 +50,8 @@ public class DocumentManager {
 	public List<String> sourceLines;
 	
 	public SimulaBuilder currentSimBuilder;
-	public SimulaCoder simCoder;
+//	public SimulaCoder simCoder;
+	public SimulaCoder currentSimCoder;
 	
 
 	/// The Compiler mode.
@@ -64,7 +69,7 @@ public class DocumentManager {
 
 	// Specifies where to place generated executable .jar file;
 	// Also used to search for precompiled .jar attribute files
-	public static File jarFileDir = null;
+	public File jarFileDir = null;
 	
 	// Specifies where to search for precompiled classes and procedures
 	// If not found, jarFileDir is then searched
@@ -179,14 +184,15 @@ public class DocumentManager {
     	// Create output .jar-files Directory
 //		Util.println("DocumentManager.createJarFilesDirectory: sourceFileDir=" + documentManager.sourceFileDir);
 //		Util.println("DocumentManager.createJarFilesDirectory: jarFileDir=" + SimulaCoder.jarFileDir);
-    	if(DocumentManager.jarFileDir == null) {
-    		File userDir = new File(System.getProperty("user.dir"));
-    		DocumentManager.jarFileDir = new File(userDir,"bin");
+    	if(jarFileDir == null) {
+//    		File userDir = new File(System.getProperty("user.dir"));
+//    		DocumentManager.jarFileDir = new File(userDir,"bin");
+    		jarFileDir = new File(sourceFileDir,"jar");
     	}
-    	LOG.trace("DocumentManager.createJarFilesDirectory: jarFileDir=" + DocumentManager.jarFileDir);
-    	DocumentManager.jarFileDir.mkdirs();
-    	if (! DocumentManager.jarFileDir.canWrite()) {
-    		Util.IERR("SimulaCompiler.setOutputDir: Unable to write to " + DocumentManager.jarFileDir);
+    	LOG.trace("DocumentManager.createJarFilesDirectory: jarFileDir=" + jarFileDir);
+    	jarFileDir.mkdirs();
+    	if (! jarFileDir.canWrite()) {
+    		Util.IERR("SimulaCompiler.setOutputDir: Unable to write to " + jarFileDir);
     	}    	
     }
     private String getSourceName(String path) {
@@ -217,6 +223,28 @@ public class DocumentManager {
             Util.println(key.toString());
         }
     }
+
+	public SimulaBuilder doBuilding() {
+		Util.println("DocumentManager.doBuilding: documentUri: " + this.getUri());
+//		Util.println("DocumentManager.doBuilding: DocumentManager.simulaRtsLib: " + this);
+		@SuppressWarnings("unused")
+		List<Integer> semtokens = DocumentManager.semanticTokensFull(this.getUri());
+		
+    	SimulaBuilder simBuilder = this.currentSimBuilder;
+    	return simBuilder;
+	}
+
+	public SimulaCoder doCoding() {
+    	SimulaCoder simCoder = null;
+    	try {
+			simCoder = new SimulaCoder(this);
+			simCoder.doCodeGeneration(this.getSyntaxTree());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+    	return simCoder;
+	}
 
 	/// Get the text document's Token List.
 	public List<LexToken> getTokenList() {
@@ -424,6 +452,89 @@ public class DocumentManager {
 //    	LOG.trace("DocumentManager.semanticTokensFull: semanticTokens.size=" + semanticTokens.size());
 //		TokenManager.validateSemanticTokens(semanticTokens, TokenManager.STANDARD_TOKEN_TYPES.size() - 1);
 		return semanticTokens;
+	}
+
+
+	public static void doCoding(List<Object> args) throws URISyntaxException {
+		Util.println("DocumentManager.doCoding: " + args);
+		
+		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
+		Util.println("DocumentManager.doCoding: documentUri=" + documentUri);
+    	DocumentManager documentManager = getDocumentManager(documentUri);
+
+		// Parse remaining command line arguments.
+    	String simulaRtsLib = "UNDEFINED_RTS_LIB";
+		for(int i=2;i<args.size();i++) {
+			String key = ((JsonPrimitive) args.get(i)).getAsString();
+            switch(key) {
+	            case "-verbose":      SimulaCoder.RTOption_VERBOSE = true; break;
+	            case "-blockTracing": SimulaCoder.RTOption_BLOCK_TRACING = true; break;
+	            case "-gotoTracing":  SimulaCoder.RTOption_GOTO_TRACING = true; break;
+	            case "-qpsTracing":   SimulaCoder.RTOption_QPS_TRACING = true; break;
+	            case "-smlTracing":   SimulaCoder.RTOption_SML_TRACING = true; break;
+	            case "-simulaRtsLib": simulaRtsLib = ((JsonPrimitive) args.get(++i)).getAsString(); break;
+            }
+		}
+        
+        File sourceFileDir = documentManager.sourceFileDir;
+        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
+        
+        LOG.info("DocumentManager.doCoding: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
+//        LOG.info("DocumentManager.doCoding: programPath: " + programPath);
+        LOG.info("DocumentManager.doCoding: documentUri:   " + documentUri);
+        LOG.info("DocumentManager.doCoding: simulaRtsLib:  " + simulaRtsLib);
+        LOG.info("DocumentManager.doCoding: sourceFileDir: " + sourceFileDir);
+        
+        DocumentManager.simulaRtsLib = new File(simulaRtsLib);
+        LOG.info("DocumentManager.doCoding: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+
+        documentManager.doCodingAndGenerateJarfile();
+	}
+
+	public static void doRun(List<Object> args) throws URISyntaxException {
+		Util.println("DocumentManager.doRun: " + args);	
+		
+//		URI documentUri = new URI( (String) args.get(1));
+		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
+		Util.println("DocumentManager.doRun: documentUri=" + documentUri);
+    	DocumentManager documentManager = getDocumentManager(documentUri);
+    	documentManager.doRunGenerateJarfile(false);
+	}
+	
+	// Generate code and execute simula program
+	// Called from: SimulaLanguageServer.main  when --debugRun
+	public static void run(final URI documentUri, List<String> argv) {
+//		Util.println("RunDebugManager.run(2): documentUri: " + documentUri);
+//		Util.println("RunDebugManager.run(2): DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+    	if(argv != null) {
+	    	String[] args = argv.toArray(new String[0]);
+			Option.decodeArguments(args);
+    	}
+//    	doRun(documentUri);
+    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
+    	documentManager.doCodingAndGenerateJarfile();
+    	documentManager.doRunGenerateJarfile(true);
+	}
+
+	public void doCodingAndGenerateJarfile() {
+    	SimulaBuilder simBuilder = this.doBuilding();
+		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
+    	if(simBuilder.nErrors != 0)
+    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
+    	
+    	SimulaCoder simCoder = this.doCoding();
+		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
+    	if(simCoder.nErrors != 0)
+    		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
+	}
+
+	public void doRunGenerateJarfile(final boolean join) {
+    	ProgramModule programModule = this.getSyntaxTree();
+		Util.println("RunDebugManager.doCodeAndGenerateJarfile: programModule: " + programModule);
+    	
+    	if(programModule.isExecutable()) {
+    		currentSimCoder.doRunGeneratedJar(join);
+    	}
 	}
 
 	/// Delete temporary .class files.

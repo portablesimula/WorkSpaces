@@ -138,20 +138,16 @@ public class NewSimulaProjectWizard extends Wizard implements INewWizard {
     	}
     	
         SimulaPerspectiveListener.switchToSimulaPerspective();
-    	createFolder("src");  // Simula Source files
-//    	createFolder("jar");  // Generated .jar files
-//    	createFolder("java"); // Generated .java files
-//    	createFolder("bin");  // Generated .class files
+    	createFolder("src", monitor);  // Simula Source files
+    	createFolder("jar", monitor);  // Generated .jar files
+//    	createFolder("java", monitor); // Generated .java files
+//    	createFolder("bin", monitor);  // Generated .class files
 
         if(includeSamples) {
 	        // 3. Create the 'samples' directory
-	        IFolder samplesFolder = project.getFolder("samples");
-	        IFolder samplesDataFolder = project.getFolder("samples/data");
-	        if (!samplesFolder.exists()) {
-	            // force = true, local = true
-	            samplesFolder.create(true, true, monitor);
-	            samplesDataFolder.create(true, true, monitor);
-	        }
+	        IFolder samplesFolder = createFolder("samples", monitor);  // Samples Source files
+	        createFolder("samples/data", monitor);  // Samples Data files
+	        createFolder("samples/jar", monitor);   // Samples Jar files
 	        // 3. Copy files from plugin's platform resource path '/samples' into 'samples'
 	        try {
 	            copySamplesToSource(samplesFolder, monitor);
@@ -164,12 +160,11 @@ public class NewSimulaProjectWizard extends Wizard implements INewWizard {
         monitor.done();
     }
     
-    private void createFolder(String id) throws CoreException {
+    private IFolder createFolder(String id, IProgressMonitor monitor) throws CoreException {
     	IFolder folder = project.getFolder(id);
-    	if (!folder.exists()) {
+    	if (!folder.exists())
     		folder.create(IResource.FORCE, true, null);
-    	}
-    	
+    	return folder;
     }
 
     private void copySamplesToSource(IFolder targetFolder, IProgressMonitor monitor) throws Exception {
