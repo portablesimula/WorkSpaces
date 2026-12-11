@@ -8,6 +8,12 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.jar.JarEntry;
 import java.util.jar.JarInputStream;
 
@@ -18,13 +24,18 @@ import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.IAdaptable;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.debug.ui.ILaunchShortcut;
+import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.jface.viewers.ISelection;
 import org.eclipse.jface.viewers.IStructuredSelection;
+import org.eclipse.lsp4j.ExecuteCommandParams;
+import org.eclipse.lsp4j.services.WorkspaceService;
 import org.eclipse.ui.IEditorPart;
 import org.osgi.framework.Bundle;
 
 import com.simula.client.DEF;
 import com.simula.client.Option;
+import com.simula.client.SimulaPluginActivator;
+import com.simula.client.SimulaStreamConnectionProvider;
 import com.simula.dap.SimulaDapClient;
 
 
@@ -58,7 +69,6 @@ public class SimulaLaunchShortcut implements ILaunchShortcut {
 
     private void launchFile(IFile file, String mode) {
     	try {
-//    		if(Option.simulaRtsLib == null) copyRuntimeSystemToWorkspace();
     		if(Option.simulaRtsLib == null) unpackRuntimeSystemToWorkspace();
     		IO.println("SimulaLaunchShortcut.launchFile: simulaRtsLib=" + Option.simulaRtsLib);
     		
@@ -71,14 +81,69 @@ public class SimulaLaunchShortcut implements ILaunchShortcut {
             URI documentUri = java.nio.file.Path.of(file.getLocationURI()).toUri();
             IO.println("SimulaLaunchShortcut.launchFile: documentUri: " + documentUri);
 
-        	System.err.println("SimulaLaunchShortcut.launchFile: DETTE MÅ RETTES/IMPLEMENTERES SEINERE: ");
-        	
-        	SimulaDapClient simulaDapClient = new SimulaDapClient();
-        	simulaDapClient.launchSimula(documentUri, mode);
-
-        } catch (Exception e) {
+            System.err.println("SimulaLaunchShortcut.launchFile: DETTE MÅ RETTES/IMPLEMENTERES SEINERE: ");
+            doCodeGeneration(documentUri);
+            
+            if(mode.equals("debug")) {
+            	SimulaDapClient simulaDapClient = new SimulaDapClient();
+            	simulaDapClient.launchSimulaDAP(documentUri);
+            } else {
+            	doRunGeneratedJar(documentUri);
+            }
+    	} catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+    public static void doCodeGeneration(URI documentUri) {
+        IO.println("SimulaLaunchShortcut:doCodeGeneration: " + documentUri);
+        List<Object> arg = new ArrayList<>(); 
+        arg.add("-documentUri"); arg.add(documentUri.toString()); 
+        arg.add("-simulaRtsLib"); arg.add(Option.simulaRtsLib);
+    	IPreferenceStore preferenceStore = SimulaPluginActivator.getDefault().getPreferenceStore();
+    	if(preferenceStore.getBoolean(DEF.P_RTS_VERBOSE))       arg.add("-verbose");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_NOPOPUP))       arg.add("-noPopup");
+    	runSimulaCommand("simula.command.coder", arg, true);
+    }   
+    
+    
+    public static void doRunGeneratedJar(URI documentUri) {
+        IO.println("SimulaLaunchShortcut.doRunGeneratedJar: " + documentUri);
+        List<Object> arg = new ArrayList<>(); 
+        arg.add("-documentUri"); arg.add(documentUri.toString()); 
+    	IPreferenceStore preferenceStore = SimulaPluginActivator.getDefault().getPreferenceStore();
+    	if(preferenceStore.getBoolean(DEF.P_RTS_VERBOSE))       arg.add("-verbose");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_NOPOPUP))       arg.add("-noPopup");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_BLOCK_TRACING)) arg.add("-blockTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_GOTO_TRACING))  arg.add("-gotoTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_QPS_TRACING))   arg.add("-qpsTracing");
+    	if(preferenceStore.getBoolean(DEF.P_RTS_SML_TRACING))   arg.add("-smlTracing");
+    	String userDir = preferenceStore.getString(DEF.P_RTS_RUNTIME_USER_DIR);
+    	if(userDir != null && userDir.length() > 0) { arg.add("-userDir"); arg.add(userDir); }
+    	SimulaLaunchShortcut.runSimulaCommand("simula.command.run", arg, false);
+    }   
+
+    public static void runSimulaCommand(String commandId, List<Object> arg, boolean join) {
+    	WorkspaceService workspaceService = SimulaStreamConnectionProvider.getWorkspaceService();
+    	ExecuteCommandParams params = new ExecuteCommandParams(commandId, arg);
+        IO.println("SimulaLaunchShortcut.runSimulaCommand: join="+join + "  " + params);
+
+    	if(join) {
+			try {
+	    		CompletableFuture<Object> future = workspaceService.executeCommand(params);
+				// 2. Block and wait for completion (always use a timeout in production)
+				Object response = future.get(10, TimeUnit.SECONDS);    		
+    			System.out.println("SimulaDapClient.runSimulaCommand(1): result: " + response);
+			} catch (InterruptedException | TimeoutException | ExecutionException e) {
+				e.printStackTrace();
+			}
+    	} else {
+    		CompletableFuture<Object> future = workspaceService.executeCommand(params);
+    		future.thenAccept(response -> {
+    			// Handle the response returned by your Simula server
+    			System.out.println("SimulaDapClient.runSimulaCommand(2): result: " + response);
+    		});
+    	}
     }
 
 	private void unpackRuntimeSystemToWorkspace() throws IOException {

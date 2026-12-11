@@ -44,30 +44,6 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
         this.workspaceService = new SimulaWorkspaceService();
     }
 
-    public static void OLD_main(String[] argv) {
-		if(! LspGlobal.INLINE_CONNECTED) {
-			LspGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");
-			LspGlobal.debugConsole.popup("Simula LSP Server - Debug Console");
-			LspGlobal.debugConsole.write("SimulaLanguageServer.main: Started !\n");
-		}
-    	// Parse command line arguments.
-    	Option.decodeArguments(argv);
-//    	Util.println("SimulaLanguageServer.main: DocumentManager.noPopup="+DocumentManager.noPopup);
-    	
-    	SimulaLanguageServer server = new SimulaLanguageServer();
-        Util.println("SimulaLanguageServer.main: server: " + server);
-        
-        // Wire up the launcher to read from standard input/output streams 
-        // provided by the IntelliJ Client process
-        var launcher = LSPLauncher.createServerLauncher(server, System.in, System.out);
-
-        // Fetch the proxy client representing IntelliJ and pass it to your server
-        LanguageClient clientProxy = launcher.getRemoteProxy();
-        server.connect(clientProxy);
-
-        // Start listening to the input streams
-        launcher.startListening();
-    }
     private static final int DAP_PORT = 4711;
 
     public static void main(String[] args) {
@@ -82,18 +58,18 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     		RunDebugManager.doClose(documentUri);
     		System.exit(0);
     	}
-		if(! LspGlobal.INLINE_CONNECTED) {
-			LspGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");
-			LspGlobal.debugConsole.popup("Simula LSP Server - Debug Console");
-			LspGlobal.debugConsole.write("SimulaLanguageServer.main: Started !\n");
-		}
-    	for(String arg:args) {
-            Util.println("SimulaLanguageServer.main: arg: " + arg);    		
-    	}
+//		if(LspGlobal.useDebugConsole && (! LspGlobal.INLINE_CONNECTED) ) {
+//			LspGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");
+//			LspGlobal.debugConsole.popup("Simula LSP Server - Debug Console");
+//			LspGlobal.debugConsole.write("SimulaLanguageServer.main: Started !\n");
+//		}
+//    	for(String arg:args) {
+//            Util.println("SimulaLanguageServer.main: arg: " + arg);    		
+//    	}
+    	
     	// Parse command line arguments.
     	Option.decodeArguments(args);
-//    	Util.println("SimulaLanguageServer.main: DocumentManager.noPopup="+DocumentManager.noPopup);
-    	
+
     	SimulaLanguageServer server = new SimulaLanguageServer();
         Util.println("SimulaLanguageServer.main: server: " + server);
         
@@ -280,7 +256,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
         // so the client (Eclipse IDE, VS Code, etc.) knows it can trigger it.
         ExecuteCommandOptions commandOptions = new ExecuteCommandOptions(
         	Arrays.asList(
-        		"simula.command.build",
+        		"simula.command.coder",
         		"simula.command.run"
         	)
         );

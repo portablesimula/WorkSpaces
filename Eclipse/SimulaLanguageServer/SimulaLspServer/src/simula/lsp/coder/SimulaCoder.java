@@ -188,13 +188,17 @@ public class SimulaCoder {
 		
 //		if (DocumentManager.verbose) printSummary(simBuilder);
 //		deleteTempFiles(SimulaCoder.tempClassFileDir);
-		Util.println("SimulaCoder.doCodeGeneration: FINISHED: ");
+		Util.println("SimulaCoder.doCodeGeneration: FINISHED(2): generatedJarFile="+generatedJarFile);
 	}
 	
 	// ***************************************************************
 	// *** Run generated .jar File
 	// ***************************************************************
 	public void doRunGeneratedJar(final boolean join) {
+		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
+		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
+		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
+		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
 		Vector<String> cmds = new Vector<String>();
 		String jarFile = this.generatedJarFile.toString();
 		cmds.add("java");

@@ -20,6 +20,7 @@ public class DEF {
     public static final String P_CASE_SENSITIVE = "caseSensitive";
     public static final String P_LANUAGE_EXTENSIONS = "extension";
     public static final String P_WARNINGS = "warnings";
+    public static final String P_DEBUG_CONSOLE = "debugConsole";
     
     // The key used to store the user's choice
     public static final String SIMULA_COMPILER_MODE = "simulaCompilerMode";

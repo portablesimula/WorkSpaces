@@ -164,8 +164,13 @@ public final class Option {
 				case "-nowarn":         DocumentManager.WARNINGS = false; break;
 				case "-verbose":        DocumentManager.verbose = true; break;
 //				case "-version":        printVersion(); break;
-//				case "-select":         setSelectors(argv[++i]); break;				
-				
+//				case "-select":         setSelectors(argv[++i]); break;	
+				case "-debugConsole":
+							LspGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");
+							LspGlobal.debugConsole.popup("Simula LSP Server - Debug Console");
+							LspGlobal.debugConsole.write("SimulaLanguageServer.main: Started !\n");
+							break;
+
 				// Simula Compiler Options:
 				case "-compilerMode":   Option.setCompilerMode(argv[++i]); break;
 				case "-noexec":         DocumentManager.noExecution = true; break;

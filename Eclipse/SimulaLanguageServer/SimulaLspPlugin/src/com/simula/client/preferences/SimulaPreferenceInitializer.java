@@ -22,6 +22,7 @@ public class SimulaPreferenceInitializer extends AbstractPreferenceInitializer {
         store.setDefault(DEF.P_CASE_SENSITIVE, false);
         store.setDefault(DEF.P_LANUAGE_EXTENSIONS, true);
         store.setDefault(DEF.P_WARNINGS, true);
+        store.setDefault(DEF.P_DEBUG_CONSOLE, true);
 
         // Set Choice One as the default string choice
         store.setDefault(DEF.SIMULA_COMPILER_MODE, 

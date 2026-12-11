@@ -1,7 +1,6 @@
 package com.simula.client.preferences;
 
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
-import org.eclipse.jface.preference.FileFieldEditor;
 import org.eclipse.jface.preference.IPreferenceStore;
 import org.eclipse.jface.preference.RadioGroupFieldEditor;
 
@@ -38,6 +37,7 @@ public class SimulaPreferencePage extends FieldEditorPreferencePage implements I
     	addField(new BooleanFieldEditor(DEF.P_CASE_SENSITIVE, "&Case sensitive source files", parent));
     	addField(new BooleanFieldEditor(DEF.P_LANUAGE_EXTENSIONS, "&Add Simula language extensions", parent));
     	addField(new BooleanFieldEditor(DEF.P_WARNINGS, "&Show warning messages", parent));
+    	addField(new BooleanFieldEditor(DEF.P_DEBUG_CONSOLE, "&Enable LSP Debug Console", parent));
  
         addCompilerModeChooser();
 //        addTraceModeChooser();
@@ -50,6 +50,7 @@ public class SimulaPreferencePage extends FieldEditorPreferencePage implements I
 	    if(preferenceStore.getBoolean(DEF.P_CASE_SENSITIVE))       commands.add("-caseSensitive");
 	    if(! preferenceStore.getBoolean(DEF.P_LANUAGE_EXTENSIONS)) commands.add("-noextension");
 	    if(! preferenceStore.getBoolean(DEF.P_WARNINGS))           commands.add("-nowarn");
+	    if(preferenceStore.getBoolean(DEF.P_DEBUG_CONSOLE))		   commands.add("-debugConsole");
 	    
 	    String compilerMode = preferenceStore.getString(DEF.SIMULA_COMPILER_MODE);
 	    if(compilerMode.equals(DEF.CHOICE_DIRECT_CLASS_FILES)) {

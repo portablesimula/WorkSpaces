@@ -3,10 +3,14 @@ package simula.dap;
 import org.eclipse.lsp4j.debug.*;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolClient;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolServer;
+import org.eclipse.lsp4j.jsonrpc.ResponseErrorException;
+import org.eclipse.lsp4j.jsonrpc.messages.ResponseError;
+import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
 
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Util;
 
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /// DAP follows a strict initialization handshake:
@@ -36,14 +40,12 @@ public class SimulaDebugAdapter implements IDebugProtocolServer {
         capabilities.setSupportsConditionalBreakpoints(true);
 //		capabilities.setSupportsEvaluateForHovers(true);
         
-        if(TEST1) {
-            // Notify the clientProxy that initialization is complete and it can send breakpoints
-            CompletableFuture.runAsync(() -> {
-                if (clientProxy != null) {
-                    clientProxy.initialized();
-                }
-            });        	
-        }
+        // Notify the clientProxy that initialization is complete and it can send breakpoints
+        CompletableFuture.runAsync(() -> {
+            if (clientProxy != null) {
+                clientProxy.initialized();
+            }
+        });        	
 //		LOG.trace("SimulaDebugAdapter.initialize: capabilities: " + capabilities);
         Util.println("SimulaDebugAdapter.initialize: capabilities: " + capabilities);
         return CompletableFuture.completedFuture(capabilities);
@@ -54,18 +56,29 @@ public class SimulaDebugAdapter implements IDebugProtocolServer {
     public CompletableFuture<Void> launch(java.util.Map<String, Object> args) {
 //		LOG.trace("SimulaDebugAdapter.launch: " + args);
         Util.println("SimulaDebugAdapter.launch: " + args);
-        // Parse Simula runtime path, source folders, etc. from args
-        // Spawn your underlying Simula runtime process in debug mode
-    	RunDebugManager.launch(args);
-        
-    	if(! TEST1) {
-	        // Notify the clientProxy that the debugger is ready for configuration
-	        if (clientProxy != null) {
-	            clientProxy.initialized();
-	        }
-    	}
-        Util.println("SimulaDebugAdapter.launch: FINISHED: " + args);
-        return CompletableFuture.completedFuture(null);
+//        try {
+	    	RunDebugManager.launch(args);
+	        Util.println("SimulaDebugAdapter.launch: FINISHED: " + args);
+	        return CompletableFuture.completedFuture(null);
+//        } catch(Exception e) {
+////        	Message errorMessage = new Message();
+////        	errorMessage.setId(1001);
+////        	errorMessage.setFormat("Could not find executable at '{path}'.");
+////        	errorMessage.setVariables(Map.of("path", "/usr/local/bin/myapp"));
+////        	errorMessage.setShowUser(true);
+////
+////        	ResponseError responseError = new ResponseError(ResponseErrorCode.InternalError, "Launch failed", errorMessage);
+////        	return CompletableFuture.failedFuture(new ResponseErrorException(responseError));
+//        	
+//            ResponseError error = new ResponseError();
+//            error.setCode(ResponseErrorCode.RequestFailed); // Or a custom integer code
+//            error.setMessage("SimulaDebugAdapter.launch failed: " + e.getMessage());
+//            error.setData(e.getClass().getName()); // Optional additional details
+//
+////            throw new ResponseErrorException(error);
+//        	return CompletableFuture.failedFuture(new ResponseErrorException(error));
+//
+//        }
     }
     
     

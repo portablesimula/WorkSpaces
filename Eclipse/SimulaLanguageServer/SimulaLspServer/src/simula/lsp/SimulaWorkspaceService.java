@@ -52,31 +52,29 @@ public class SimulaWorkspaceService implements WorkspaceService {
     // Handles execution of custom server commands triggered by the client
     @Override
     public CompletableFuture<Object> executeCommand(ExecuteCommandParams params) {
-//        return CompletableFuture.supplyAsync(() -> {
-            String command = params.getCommand();
-            List<Object> args = params.getArguments();
-			Util.println("SimulaWorkspaceService.executeCommand: "+command+": arguments: " + args);
-            try {
-	            switch (command) {
-		            case "simula.command.build":
-						DocumentManager.doCoding(args);
-						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
-						return CompletableFuture.completedFuture(null);
-		            case "simula.command.run":
-						DocumentManager.doRun(args);
-						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
-						return CompletableFuture.completedFuture(null);
-		            default:
-						Util.println("SimulaWorkspaceService.executeCommand: "+command+": Default: Return ERROR");
-		                return CompletableFuture.failedFuture(
-		                    new UnsupportedOperationException("Unknown command: " + command) );
-	            }
-			} catch (URISyntaxException e) {
-				Util.println("SimulaWorkspaceService.executeCommand: "+command+": Exception: Return " + e);
-                return CompletableFuture.failedFuture(
-	                    new UnsupportedOperationException("Unknown command: " + command + " got " + e) );
-			}
-//        });
+    	String command = params.getCommand();
+    	List<Object> args = params.getArguments();
+    	Util.println("SimulaWorkspaceService.executeCommand: "+command+": arguments: " + args);
+    	try {
+    		switch (command) {
+	    		case "simula.command.coder":
+	    			DocumentManager.doCoding(args);
+	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
+	    			return CompletableFuture.completedFuture(null);
+	    		case "simula.command.run":
+	    			DocumentManager.doRun(args);
+	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
+	    			return CompletableFuture.completedFuture(null);
+	    		default:
+	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Default: Return ERROR");
+	    			return CompletableFuture.failedFuture(
+	    					new UnsupportedOperationException("Unknown command: " + command) );
+    		}
+    	} catch (URISyntaxException e) {
+    		Util.println("SimulaWorkspaceService.executeCommand: "+command+": Exception: Return " + e);
+    		return CompletableFuture.failedFuture(
+    				new UnsupportedOperationException("Unknown command: " + command + " got " + e) );
+    	}
     }
     
 

@@ -456,7 +456,7 @@ public class DocumentManager {
 
 
 	public static void doCoding(List<Object> args) throws URISyntaxException {
-		Util.println("DocumentManager.doCoding: " + args);
+		Util.println("\n\n\nDocumentManager.doCoding: " + args);
 		
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
 		Util.println("DocumentManager.doCoding: documentUri=" + documentUri);
@@ -492,7 +492,7 @@ public class DocumentManager {
 	}
 
 	public static void doRun(List<Object> args) throws URISyntaxException {
-		Util.println("DocumentManager.doRun: " + args);	
+		Util.println("\n\n\nDocumentManager.doRun: " + args);	
 		
 //		URI documentUri = new URI( (String) args.get(1));
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());

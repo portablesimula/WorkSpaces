@@ -5,6 +5,7 @@
 /// page: https://creativecommons.org/licenses/by/4.0/
 package simula.lsp.utilities;
 
+import java.io.Console;
 import java.io.File;
 import java.util.Stack;
 
