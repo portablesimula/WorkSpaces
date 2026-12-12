@@ -16,15 +16,13 @@ import org.eclipse.lsp4j.services.*;
 import simula.dap.RunDebugManager;
 import simula.dap.SimulaDebugAdapter;
 import simula.lsp.builder.token.TokenManager;
-import simula.lsp.utilities.Comn;
-import simula.lsp.utilities.ConsolePanel;
+import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -54,7 +52,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     		
     		DocumentManager.noPopup = true;
     		RunDebugManager.doOpen(documentUri);
-    		DocumentManager.run(URI.create(documentUri), List.of(args));
+    		SimulaExecutor.doBuildAndCodeAndRun(URI.create(documentUri), List.of(args));
     		RunDebugManager.doClose(documentUri);
     		System.exit(0);
     	}

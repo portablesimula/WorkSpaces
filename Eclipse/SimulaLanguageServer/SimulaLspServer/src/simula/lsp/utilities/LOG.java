@@ -52,7 +52,7 @@ public class LOG {
 	}
 
 	public static void trace(String message) {
-		if(DocumentManager.verbose) {
+		if(Option.verbose) {
 //			logger.info(message);
 //			SimulaLanguageServer.languageClient.logInfo(message);
 			if(LspGlobal.INLINE_CONNECTED)
@@ -67,7 +67,7 @@ public class LOG {
 	}
 
 	public static void info(String message) {
-//		if(DocumentManager.verbose) {
+//		if(Option.verbose) {
 //			logger.info(message);
 //			SimulaLanguageServer.languageClient.logInfo(message);
 		if(LspGlobal.INLINE_CONNECTED)

@@ -597,7 +597,7 @@ public final class Util {
 	/// @param cmdarray command array
 	/// @return exit value
 	public static int execute(final String... cmdarray) {
-		if (DocumentManager.verbose) {
+		if (Option.verbose) {
 			String line = "";
 			for (int i = 0; i < cmdarray.length; i++)
 				line = line + " " + cmdarray[i];

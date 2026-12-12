@@ -93,16 +93,16 @@ public final class LspGlobal {
 		currentScope = scopeStack.pop();
 	}
 
-	/// Returns a temp file directory.
-	/// @param subDir the wanted sub-directory name
-	/// @return a temp file directory
-	public static File getTempFileDir(String subDir) {
-		String tmp = System.getProperty("java.io.tmpdir");
-		File tempFileDir = new File(tmp, subDir);
-		tempFileDir.mkdirs();
-		setAccessRWX(tempFileDir);
-		return (tempFileDir);
-	}
+//	/// Returns a temp file directory.
+//	/// @param subDir the wanted sub-directory name
+//	/// @return a temp file directory
+//	public static File getTempFileDir(String subDir) {
+//		String tmp = System.getProperty("java.io.tmpdir");
+//		File tempFileDir = new File(tmp, subDir);
+//		tempFileDir.mkdirs();
+//		setAccessRWX(tempFileDir);
+//		return (tempFileDir);
+//	}
 
 	/// Utility: Set read-write-execute access on a directory
 	/// @param dir the directory

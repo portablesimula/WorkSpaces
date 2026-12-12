@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -24,6 +25,7 @@ import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.SourceTextReader;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
+import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.syntaxClass.declaration.StandardClass;
 import simula.lsp.syntaxClass.statement.ProgramModule;
 import simula.lsp.utilities.Comn;
@@ -95,8 +97,8 @@ public class DocumentManager {
 	/// Source file is case sensitive.
 	public static boolean CaseSensitive=false;
 	
-	/// Output messages about what the compiler is doing.
-	public static boolean verbose = false; 
+//	/// Output messages about what the compiler is doing.
+//	public static boolean verbose = false; 
 	
 	/// Generate warning messages
 	public static boolean WARNINGS=true;
@@ -454,118 +456,53 @@ public class DocumentManager {
 		return semanticTokens;
 	}
 
-
-	public static void doCoding(List<Object> args) throws URISyntaxException {
-		Util.println("\n\n\nDocumentManager.doCoding: " + args);
-		
-		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
-		Util.println("DocumentManager.doCoding: documentUri=" + documentUri);
-    	DocumentManager documentManager = getDocumentManager(documentUri);
-
-		// Parse remaining command line arguments.
-    	String simulaRtsLib = "UNDEFINED_RTS_LIB";
-		for(int i=2;i<args.size();i++) {
-			String key = ((JsonPrimitive) args.get(i)).getAsString();
-            switch(key) {
-	            case "-verbose":      SimulaCoder.RTOption_VERBOSE = true; break;
-	            case "-blockTracing": SimulaCoder.RTOption_BLOCK_TRACING = true; break;
-	            case "-gotoTracing":  SimulaCoder.RTOption_GOTO_TRACING = true; break;
-	            case "-qpsTracing":   SimulaCoder.RTOption_QPS_TRACING = true; break;
-	            case "-smlTracing":   SimulaCoder.RTOption_SML_TRACING = true; break;
-	            case "-simulaRtsLib": simulaRtsLib = ((JsonPrimitive) args.get(++i)).getAsString(); break;
-            }
-		}
-        
-        File sourceFileDir = documentManager.sourceFileDir;
-        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
-        
-        LOG.info("DocumentManager.doCoding: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
-//        LOG.info("DocumentManager.doCoding: programPath: " + programPath);
-        LOG.info("DocumentManager.doCoding: documentUri:   " + documentUri);
-        LOG.info("DocumentManager.doCoding: simulaRtsLib:  " + simulaRtsLib);
-        LOG.info("DocumentManager.doCoding: sourceFileDir: " + sourceFileDir);
-        
-        DocumentManager.simulaRtsLib = new File(simulaRtsLib);
-        LOG.info("DocumentManager.doCoding: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
-
-        documentManager.doCodingAndGenerateJarfile();
-	}
-
-	public static void doRun(List<Object> args) throws URISyntaxException {
-		Util.println("\n\n\nDocumentManager.doRun: " + args);	
-		
-//		URI documentUri = new URI( (String) args.get(1));
-		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
-		Util.println("DocumentManager.doRun: documentUri=" + documentUri);
-    	DocumentManager documentManager = getDocumentManager(documentUri);
-    	documentManager.doRunGenerateJarfile(false);
-	}
+//	/// Delete temporary .class files.
+//	/// @param dir temporary .class directory
+//	public static void deleteTempFiles(final File dir) {
+//		if(Option.verbose) {
+//			Util.println("DocumentManager.deleteTempFiles:  Delete: " + dir);
+////			Thread.dumpStack();
+//		}
+//        if (! dir.exists()) {
+//            Util.IERR("DocumentManager.deleteTempFiles: File does not exist: " + dir);
+//            return;
+//        }
+//		Path path = dir.toPath();
+//        try { Files.walk(path)
+//	             // Sorts in reverse order (subfolders and files first)
+//	             .sorted(Comparator.reverseOrder())
+//	             .forEach(p -> {
+//	                 try {
+//	             		if(Option.verbose) {
+//	             			Util.println("DocumentManager.deleteTempFiles: Delete: " + p);
+//	             		}
+//	                     Files.delete(p);
+//	                 } catch (IOException e) {
+//	                     Util.IERR("DocumentManager.deleteTempFiles: Could not delete: " + p + " - " + e.getMessage());
+//	                 }
+//	             });
+//		} catch (Exception e) {
+//			Util.IERR("DocumentManager.deleteTempFiles FAILED: ", e);
+//			e.printStackTrace();
+//		}
+//        try {
+//			if(! isDirectoryEmpty(path)) {
+//				Util.IERR("DocumentManager.deleteTempFiles FAILED: Resulting directory is NOT empty: " + path);				
+//			}
+//		} catch (IOException e) {
+//			Util.IERR("DocumentManager.deleteTempFiles FAILED: ", e);
+//			e.printStackTrace();
+//		}
+//    }
+//
+//	private static boolean isDirectoryEmpty(Path path) throws IOException {
+////	    if (!Files.isDirectory(path)) {
+////	        throw new IllegalArgumentException("Path must be a directory");
+////	    }
+//
+//	    try (DirectoryStream<Path> stream = Files.newDirectoryStream(path)) {
+//	        return !stream.iterator().hasNext();
+//	    }
+//	}
 	
-	// Generate code and execute simula program
-	// Called from: SimulaLanguageServer.main  when --debugRun
-	public static void run(final URI documentUri, List<String> argv) {
-//		Util.println("RunDebugManager.run(2): documentUri: " + documentUri);
-//		Util.println("RunDebugManager.run(2): DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
-    	if(argv != null) {
-	    	String[] args = argv.toArray(new String[0]);
-			Option.decodeArguments(args);
-    	}
-//    	doRun(documentUri);
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-    	documentManager.doCodingAndGenerateJarfile();
-    	documentManager.doRunGenerateJarfile(true);
-	}
-
-	public void doCodingAndGenerateJarfile() {
-    	SimulaBuilder simBuilder = this.doBuilding();
-		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
-    	if(simBuilder.nErrors != 0)
-    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
-    	
-    	SimulaCoder simCoder = this.doCoding();
-		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
-    	if(simCoder.nErrors != 0)
-    		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
-	}
-
-	public void doRunGenerateJarfile(final boolean join) {
-    	ProgramModule programModule = this.getSyntaxTree();
-		Util.println("RunDebugManager.doCodeAndGenerateJarfile: programModule: " + programModule);
-    	
-    	if(programModule.isExecutable()) {
-    		currentSimCoder.doRunGeneratedJar(join);
-    	}
-	}
-
-	/// Delete temporary .class files.
-	/// @param dir temporary .class directory
-	public static void deleteTempFiles(final File dir) {
-		if(DocumentManager.verbose) {
-			Util.println("SimulaCompiler.deleteTempFiles:  Delete: " + dir);
-//			Thread.dumpStack();
-		}
-        if (! dir.exists()) {
-            Util.IERR("File does not exist: " + dir);
-            return;
-        }
-		Path path = dir.toPath();
-        try { Files.walk(path)
-	             // Sorts in reverse order (subfolders and files first)
-	             .sorted(Comparator.reverseOrder())
-	             .forEach(p -> {
-	                 try {
-	             		if(DocumentManager.verbose) {
-	             			Util.println("SimulaCompiler.deleteTempFiles: Delete: " + p);
-	             		}
-	                     Files.delete(p);
-	                 } catch (IOException e) {
-	                     Util.IERR("Could not delete: " + p + " - " + e.getMessage());
-	                 }
-	             });
-		} catch (Exception e) {
-			Util.IERR("SimulaCompiler.deleteFiles FAILED: ", e);
-			e.printStackTrace();
-		}
-    }
-
 }

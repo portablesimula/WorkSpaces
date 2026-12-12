@@ -168,7 +168,7 @@ public final class ProgramModule extends Statement {
 				if(! textAfterEnd.equals(";")) Util.warning(simBuilder, start, end, "Text after Program end: \"" + textAfterEnd + '"');
 			}
 			
-			if(DocumentManager.verbose) Util.TRACE("ProgramModule: END NEW SimulaProgram: "+toString());
+			if(Option.verbose) Util.TRACE("ProgramModule: END NEW SimulaProgram: "+toString());
 //		} catch(Throwable e) {
 //			e.printStackTrace();
 //			Util.IERR();

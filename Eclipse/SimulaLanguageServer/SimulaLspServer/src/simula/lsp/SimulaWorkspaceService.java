@@ -6,8 +6,16 @@ import org.eclipse.lsp4j.DidChangeWorkspaceFoldersParams;
 import org.eclipse.lsp4j.ExecuteCommandParams;
 import org.eclipse.lsp4j.services.WorkspaceService;
 
+import com.google.gson.JsonPrimitive;
+
+import simula.lsp.coder.SimulaCoder;
+import simula.lsp.exec.SimulaExecutor;
+import simula.lsp.utilities.LOG;
+import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
+import java.io.File;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -58,12 +66,11 @@ public class SimulaWorkspaceService implements WorkspaceService {
     	try {
     		switch (command) {
 	    		case "simula.command.coder":
-	    			DocumentManager.doCoding(args);
+	    			SimulaWorkspaceService.doCoding(args);
 	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
 	    			return CompletableFuture.completedFuture(null);
 	    		case "simula.command.run":
-	    			DocumentManager.doRun(args);
-	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Return null");
+	    			SimulaWorkspaceService.doRun(args);
 	    			return CompletableFuture.completedFuture(null);
 	    		default:
 	    			Util.println("SimulaWorkspaceService.executeCommand: "+command+": Default: Return ERROR");
@@ -76,6 +83,69 @@ public class SimulaWorkspaceService implements WorkspaceService {
     				new UnsupportedOperationException("Unknown command: " + command + " got " + e) );
     	}
     }
+
+	/// Called from: SimulaWorkspaceService.executeCommand
+	private static void doRun(List<Object> args) throws URISyntaxException {
+		Util.println("\n\n\nSimulaWorkspaceService.doRun: " + args);	
+		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
+		Util.println("SimulaWorkspaceService.doRun: documentUri=" + documentUri);
+    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
+    	SimulaExecutor.doRunGenerateJarfile(documentManager, false);
+	}
     
+	private static void doCoding(List<Object> args) throws URISyntaxException {
+		Util.println("\n\n\nSimulaWorkspaceService.doCoding: " + args);
+		
+		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
+		Util.println("SimulaWorkspaceService.doCoding: documentUri=" + documentUri);
+    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
+
+		// Parse remaining command line arguments.
+    	String simulaRtsLib = "UNDEFINED_RTS_LIB";
+		for(int i=2;i<args.size();i++) {
+			String key = ((JsonPrimitive) args.get(i)).getAsString();
+            switch(key) {
+	            case "-simulaRtsLib": simulaRtsLib = ((JsonPrimitive) args.get(++i)).getAsString(); break;
+	        	
+	        	// Java Coder Options
+	            case "-traceCoding":       Option.coder.TRACE_CODING = true; break;  // Only when .java output
+	            case "-generateLineCalls": Option.coder.GNERATE_LINE_CALLS = true; break;  // Only when .java output
+
+	        	// Byte code engineering Options
+	            case "-traceBytecodeOutput": Option.coder.TRACE_BYTECODE_OUTPUT = true; break;
+				case "-listRepairedInstructionList": Option.coder.LIST_REPAIRED_INSTRUCTION_LIST = true; break;
+				case "-traceRrepairing": Option.coder.TRACE_REPAIRING = true; break;
+				case "-listInputInstructuionList": Option.coder.LIST_INPUT_INSTRUCTION_LIST = true; break;
+				case "-traceRepairingInput": Option.coder.TRACE_REPAIRING_INPUT = true; break;
+				case "-traceRepairingOutput": Option.coder.TRACE_REPAIRING_OUTPUT = true; break;
+
+	            default: Util.println("SimulaWorkspaceService.doCoding: Unknown option: " + key);
+            }
+		}
+        
+        File sourceFileDir = documentManager.sourceFileDir;
+        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
+        
+        LOG.info("SimulaWorkspaceService.doCoding: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
+//        LOG.info("SimulaWorkspaceService.doCoding: programPath: " + programPath);
+        LOG.info("SimulaWorkspaceService.doCoding: documentUri:   " + documentUri);
+        LOG.info("SimulaWorkspaceService.doCoding: simulaRtsLib:  " + simulaRtsLib);
+        LOG.info("SimulaWorkspaceService.doCoding: sourceFileDir: " + sourceFileDir);
+        
+        DocumentManager.simulaRtsLib = new File(simulaRtsLib);
+        LOG.info("SimulaWorkspaceService.doCoding: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+
+//        documentManager.doCodingAndGenerateJarfile();
+//    	SimulaBuilder simBuilder = documentManager.doBuilding();
+//		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
+//    	if(simBuilder.nErrors != 0)
+//    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
+    	
+    	SimulaCoder simCoder = documentManager.doCoding();
+		Util.println("SimulaWorkspaceService.doCoding: simCoder DONE: nErrors=" + simCoder.nErrors);
+    	if(simCoder.nErrors != 0)
+    		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
+	}
+
 
 }

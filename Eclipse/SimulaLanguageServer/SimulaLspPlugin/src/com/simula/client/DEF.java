@@ -72,7 +72,7 @@ public class DEF {
 
 	// Byte code engineering Options
 	public static final String  P_TRACE_BYTECODE_OUTPUT = "-trace-bytecode-output";
-	public static final String  P_LIST_REPAIRED_INSTRUCTION_LIST = "-trace-repaired-instruction-list";
+	public static final String  P_LIST_REPAIRED_INSTRUCTION_LIST = "-list-repaired-instruction-list";
 	public static final String  P_TRACE_REPAIRING = "-trace-repairing";
 	public static final String  P_LIST_INPUT_INSTRUCTION_LIST = "-list-input-instructuion-list";
 	public static final String  P_TRACE_REPAIRING_INPUT = "-trace-repairing-input";

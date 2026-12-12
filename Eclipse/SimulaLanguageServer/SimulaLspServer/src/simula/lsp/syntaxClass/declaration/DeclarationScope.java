@@ -391,9 +391,9 @@ public abstract class DeclarationScope extends Declaration  {
 	/// @throws IOException  if something went wrong.
     public void createJavaClassFile(final SimulaCoder simCoder) throws IOException {
     	if (this.isPreCompiledFromFile != null) {
-			if(DocumentManager.verbose) Util.println("Skip  buildClassFile: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);			
+			if(Option.verbose) Util.println("Skip  buildClassFile: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);			
     	} else if (CLASSFILE_ALREADY_GENERATED) {
-			if(DocumentManager.verbose) Util.println("Skip  buildClassFile: " + this.identifierValue() + " -- It is already generated");			
+			if(Option.verbose) Util.println("Skip  buildClassFile: " + this.identifierValue() + " -- It is already generated");			
     	} else {
     		CLASSFILE_ALREADY_GENERATED = true;
     		buildAndLoadOrAddClassFile(simCoder);
@@ -405,7 +405,7 @@ public abstract class DeclarationScope extends Declaration  {
     /// @throws IOException if something went wrong.
     protected void buildAndLoadOrAddClassFile(final SimulaCoder simCoder) throws IOException {
 		if (this.isPreCompiledFromFile != null) {
-			if(DocumentManager.verbose) Util.println("Skip  buildClassFile: "+this.identifierValue());
+			if(Option.verbose) Util.println("Skip  buildClassFile: "+this.identifierValue());
 		} else {
 	    	byte[] bytes = doBuildClassFile(simCoder);
 	    	writeClassFile(simCoder, bytes);
@@ -461,7 +461,7 @@ public abstract class DeclarationScope extends Declaration  {
         try (FileOutputStream oupt = new FileOutputStream(outputFile)) {
 			oupt.write(bytes); //oupt.flush(); oupt.close();
 		}
-        if(DocumentManager.verbose) Util.println("ClassFile written to: " + outputFile + "  nBytes="+bytes.length);
+        if(Option.verbose) Util.println("ClassFile written to: " + outputFile + "  nBytes="+bytes.length);
 
         Util.doListClassFile("" + outputFile); // List generated .class file
         outputFile.delete();

@@ -61,7 +61,7 @@ public class SimulaBuilder {
     	lexer = new SimulaLexer(this);
 
 		File desktop = new File(System.getProperty("user.home"), "Desktop");
-		if (DocumentManager.verbose) {
+		if (Option.verbose) {
 			// https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html
 			Util.println("------------  SIMULA ENVIRONMENT SUMMARY  ------------");
 			Util.println("Java Home            " + System.getProperty("java.home"));
@@ -174,7 +174,7 @@ public class SimulaBuilder {
 			if (Option.internal.TRACE_CHECKER_OUTPUT && programModule != null)
 				programModule.print(0);
 		}
-		if(DocumentManager.verbose) Util.println("SimulaBuilder.doChecking: " + documentManager.currentSimBuilder.documentManager.sourceName + ": Semantic Checker completed");
+		if(Option.verbose) Util.println("SimulaBuilder.doChecking: " + documentManager.currentSimBuilder.documentManager.sourceName + ": Semantic Checker completed");
 		documentManager.currentSimBuilder.duringChecking = false;
 		if(Option.internal.PRINT_SYNTAX_TREE > 0) {
 			Util.println("\nSimulaCompiler.doCompile: =========== Resulting Syntax Tree after Checking ================");

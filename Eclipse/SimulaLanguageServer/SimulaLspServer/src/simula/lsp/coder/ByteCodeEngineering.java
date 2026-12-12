@@ -14,7 +14,7 @@ public class ByteCodeEngineering {
 	/// @throws IOException if something went wrong.
 	static void doByteCodeEngineering(final SimulaCoder simCoder) throws IOException {
 		if (Option.internal.keepJava == null) {
-			if (Option.internal.TRACE_BYTECODE_OUTPUT) {
+			if (Option.coder.TRACE_BYTECODE_OUTPUT) {
 				Util.println("------------  LIST ByteCode Before Engineering  ------------");
 				for (JavaSourceFileCoder javaClass : simCoder.javaSourceFileCoders) {
 					String classFile = javaClass.getClassOutputFileName(simCoder);
@@ -25,10 +25,10 @@ public class ByteCodeEngineering {
 				if (javaClass.mustDoByteCodeEngineering) {
 					String classFileName = javaClass.getClassOutputFileName(simCoder);
 					ClassFileTransform.doRepairSingleByteCode(classFileName,classFileName);
-					if(DocumentManager.verbose) Util.println("SimulaCompiler.doByteCodeEngineering: " + simCoder.documentManager.sourceName + ": Class File " + classFileName + " is repaired");
+					if(Option.verbose) Util.println("SimulaCompiler.doByteCodeEngineering: " + simCoder.documentManager.sourceName + ": Class File " + classFileName + " is repaired");
 				}
 			}
-			if (Option.internal.TRACE_BYTECODE_OUTPUT) {
+			if (Option.coder.TRACE_BYTECODE_OUTPUT) {
 				Util.println("------------  LIST ByteCode After Engineering  ------------");
 				for (JavaSourceFileCoder javaClass : simCoder.javaSourceFileCoders) {
 					String classFile = javaClass.getClassOutputFileName(simCoder);

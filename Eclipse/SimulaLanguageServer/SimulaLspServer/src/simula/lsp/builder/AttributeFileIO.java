@@ -15,7 +15,6 @@ import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.zip.ZipEntry;
 
-import simula.lsp.DocumentManager;
 import simula.lsp.coder.JarFileBuilder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -29,6 +28,7 @@ import simula.lsp.syntaxClass.statement.ProgramModule;
 import simula.lsp.utilities.ClassHierarchy;
 import simula.lsp.utilities.DeclarationList;
 import simula.lsp.utilities.ObjectKind;
+import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
 /// Simula attribute file input/output.
@@ -113,7 +113,7 @@ public final class AttributeFileIO {
 				Util.generalWarning("Multiple declarations with the same name: "+module+" and "+d);
 			} else {
 				declarationList.add(module);
-				if (DocumentManager.verbose)
+				if (Option.verbose)
 					Util.println("***       Read External " + ObjectKind.edit(module.declarationKind) + ' ' + module.identifier
 							+ '[' + module.externalIdent + ']' +"  ==>  "+declarationList.debugName);
 			}
@@ -173,7 +173,7 @@ public final class AttributeFileIO {
 		else if(declarationKind == ObjectKind.Class) module = ClassDeclaration.readObject(inpt);
 		else Util.IERR();
 		inpt.close();
-		if (DocumentManager.verbose)	Util.TRACE("*** ENDOF Read SimulaAttributeFile: " + fileID);
+		if (Option.verbose)	Util.TRACE("*** ENDOF Read SimulaAttributeFile: " + fileID);
 		module.isPreCompiledFromFile = fileID;
 		return module;
 	}

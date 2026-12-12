@@ -63,7 +63,7 @@ public class SimulaPreferenceInitializer extends AbstractPreferenceInitializer {
 
     	// Byte code engineering Options
     	store.setDefault(DEF.P_TRACE_BYTECODE_OUTPUT, false); // "trace-bytecode-output";
-    	store.setDefault(DEF.P_LIST_REPAIRED_INSTRUCTION_LIST, false); // "trace-repaired-instruction-list";
+    	store.setDefault(DEF.P_LIST_REPAIRED_INSTRUCTION_LIST, false); // "list-repaired-instruction-list";
     	store.setDefault(DEF.P_TRACE_REPAIRING, false); // "trace-repairing";
     	store.setDefault(DEF.P_LIST_INPUT_INSTRUCTION_LIST, false); // "list-input-instructuion-list";
     	store.setDefault(DEF.P_TRACE_REPAIRING_INPUT, false); // "trace-repairing-input";

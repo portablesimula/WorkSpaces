@@ -2,10 +2,19 @@ package simula.lsp.coder;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
 import java.util.Vector;
 
 import org.eclipse.lsp4j.Diagnostic;
+
+import com.google.gson.JsonPrimitive;
 
 import simula.lsp.DocumentManager;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -51,12 +60,6 @@ public class SimulaCoder {
 	// ***************************************************************
 	// *** Static variables used during Code Generation
 	// ***************************************************************
-
-	public static boolean RTOption_VERBOSE;
-	public static boolean RTOption_BLOCK_TRACING;
-	public static boolean RTOption_GOTO_TRACING;
-	public static boolean RTOption_QPS_TRACING;
-	public static boolean RTOption_SML_TRACING;
 	public static String RTOption_USER_DIR;
 
 	public SimulaCoder(DocumentManager documentManager) {
@@ -65,9 +68,7 @@ public class SimulaCoder {
     	// INIT:
 
 		// Get an empty Temp Directory:
-		simulaTempDir = LspGlobal.getTempFileDir("simula/");
-		deleteTempFiles(simulaTempDir);
-
+		simulaTempDir = getTempFileDir("simula-");
 		// Create temp .class-Files Directory:
 		File tmpClassDir = new File(simulaTempDir, "classes/" + DocumentManager.packetName);
 		tmpClassDir.mkdirs();
@@ -87,38 +88,12 @@ public class SimulaCoder {
 		}
 	}
 
-
-	public void addError(Diagnostic diagnostic) {
-		diagnostics.add(diagnostic);
-		nErrors++;
-	}
-
 	public void addDiagnostic(Diagnostic diagnostic) {
 		diagnostics.add(diagnostic);
 	}
 
-	/// Delete temporary .class files.
-	/// @param dir temporary .class directory
-	private void deleteTempFiles(final File dir) {
-		try {
-			File[] elt = dir.listFiles();
-			if (elt == null)
-				return;
-			for (File f : elt) {
-				if (Option.internal.DEBUGGING) {
-					if (f.isFile())
-						Util.println("Delete: " + f);
-				}
-				if (f.isDirectory())
-					deleteTempFiles(f);
-				f.delete();
-			}
-		} catch (Exception e) {
-			Util.IERR("SimulaBuilder.deleteFiles FAILED: ", e);
-			e.printStackTrace();
-		}
-	}
 	
+
 	// ***************************************************************
 	// *** Code Generation
 	// ***************************************************************
@@ -144,12 +119,12 @@ public class SimulaCoder {
 			if (Option.internal.TRACING) Util.println("BEGIN Generate .class Output Code");
 			// *** Generate .class files
 			programModule.createJavaClassFile(this);
-			if(DocumentManager.verbose) Util.println(documentManager.sourceName + ": Class Files Generated - Directly");
+			if(Option.verbose) Util.println(documentManager.sourceName + ": Class Files Generated - Directly");
 		} else {
 			if (Option.internal.TRACING) Util.println("BEGIN Generate .java Output Code");
 			// *** Generate .java intermediate code
 			programModule.doJavaCoding(this);
-			if(DocumentManager.verbose) Util.println("SimulaCompiler.doCompile: " + documentManager.sourceName + ": Java Source Files Generated");
+			if(Option.verbose) Util.println("SimulaCompiler.doCompile: " + documentManager.sourceName + ": Java Source Files Generated");
 			if (Option.internal.TRACING) {
 				Util.println("END Generate .java Output Code");
 				for (JavaSourceFileCoder javaClass : this.javaSourceFileCoders)
@@ -162,7 +137,7 @@ public class SimulaCoder {
 			throw new RuntimeException(msg);
 		}
 
-		if (DocumentManager.verbose) fileSummary();
+		if (Option.verbose) fileSummary();
 		if (Option.internal.DEBUGGING) {
 			Util.println("------------  CLASSPATH DETAILS  ------------");
 			Util.println("Java PathSeparator " + System.getProperty("path.separator"));
@@ -186,98 +161,72 @@ public class SimulaCoder {
 //		// ***************************************************************
 		this.generatedJarFile = JarFileBuilder.writeAttributeFile(this, programModule);
 		
-//		if (DocumentManager.verbose) printSummary(simBuilder);
+//		if (Option.verbose) printSummary(simBuilder);
 //		deleteTempFiles(SimulaCoder.tempClassFileDir);
-		Util.println("SimulaCoder.doCodeGeneration: FINISHED(2): generatedJarFile="+generatedJarFile);
-	}
-	
-	// ***************************************************************
-	// *** Run generated .jar File
-	// ***************************************************************
-	public void doRunGeneratedJar(final boolean join) {
-		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+generatedJarFile);
-		Vector<String> cmds = new Vector<String>();
-		String jarFile = this.generatedJarFile.toString();
-		cmds.add("java");
-		if(Option.editorUIScale != null  && !Option.editorUIScale.equals("1")) {
-			// java -Dsun.java2d.uiScale=2 -jar application.jar
-			String uiScaleOption = "-Dsun.java2d.uiScale=" + Option.editorUIScale;
-			cmds.add(uiScaleOption);
-		}
-		cmds.add("-jar");
-		cmds.add(jarFile);
-		Util.println("SimulaCoder.doRunGeneratedJar: Option.rts.RUNTIME_USER_DIR: " + Option.rts.RUNTIME_USER_DIR);
-		if (Option.rts.RUNTIME_USER_DIR.length() > 0) {
-			cmds.add("-userDir");
-			cmds.add(Option.rts.RUNTIME_USER_DIR);
-		}
-		
-		addRTArguments(cmds);
-		
-		if(DocumentManager.noPopup)			cmds.add("-noPopup");			
-		if (Option.rts.SOURCE_FILE != null)	cmds.add(Option.rts.SOURCE_FILE);
-		
-		Thread vt = Thread.startVirtualThread(() -> {
-			doExecuteJarFile(jarFile, cmds);
-		});
-		
-		// Optional: wait for the virtual thread to finish
-		if(join) {
-			try { vt.join(); } catch (InterruptedException e) {}
-		}
 		
 		if (Option.internal.DEBUGGING)
 			Util.println("------------  CLEANING UP TEMP FILES  ------------");
-		DocumentManager.deleteTempFiles(this.simulaTempDir);
-	}
+        deleteDirectoryRecursively(simulaTempDir.toPath());
 
-    /// Add Runtime options to the argument vector.
-    /// @param args the argument vector
-	public static void addRTArguments(Vector<String> args) {
-		if(SimulaCoder.RTOption_VERBOSE) args.add("-verbose");
-		if(SimulaCoder.RTOption_BLOCK_TRACING) args.add("-blockTracing");
-		if(SimulaCoder.RTOption_GOTO_TRACING) args.add("-gotoTracing");
-		if(SimulaCoder.RTOption_QPS_TRACING) args.add("-qpsTracing");
-		if(SimulaCoder.RTOption_SML_TRACING) args.add("-smlTracing");
-//		if(SimulaCoder.RTOption_USER_DIR != null) {
-//			args.add("-userDir");
-//			args.add(SimulaCoder.RTOption_USER_DIR);
-//		}
+		Util.println("SimulaCoder.doCodeGeneration: FINISHED(2): generatedJarFile="+generatedJarFile);
 	}
+	
 
-	/// Execute JarFile.
-	/// @param jarFile a jarFile
-	/// @param arg the arguments
-	/// @throws IOException if something went wrong.
-	private void doExecuteJarFile(String jarFile, Vector<String> arg) {// throws IOException {
-		ProgramModule programModule = this.documentManager.currentSimBuilder.syntaxTree;
-		if (!programModule.isExecutable()) {
-			if (DocumentManager.verbose)
-				Util.println("Separate Compilation - No Execution of .jar File: " + jarFile);
-		} else if (DocumentManager.noExecution) {
-			if (DocumentManager.verbose)
-				Util.println("Option 'noexec' ==> No Execution of .jar File: " + jarFile);
-		} else {
-			if (DocumentManager.verbose) {
-				Util.println("------------  EXECUTION SUMMARY  ------------");
-				Util.println("Execute .jar File");
-			}
-			int exitValue3 = Util.execute(arg);
-			if (DocumentManager.verbose)
-				Util.println("END Execute .jar File. Exit value=" + exitValue3);
-			if(exitValue3 != 0) {
-				Util.println("SimulaCompiler.doCompile: Exit value = " + exitValue3);
-		    	Util.doListDirectory("SimulaCompiler.doExecuteJarFile: ", ""+this.tempClassFileDir);
-		    	Util.doListDirectory("SimulaCompiler.doExecuteJarFile: ", ""+this.tempClassFileDir + "/" + DocumentManager.packetName);
-		    	JarFileBuilder.listJarFile("SimulaCompiler.doExecuteJarFile: ",new File(jarFile));
-				throw new RuntimeException("Execution of "+jarFile+" failed. ExitValue = "+exitValue3);
-			}
+	/// Returns an empty temp file directory which is automatically deleted on JVM exit.
+	/// @param prefix the wanted directory prefix name
+	/// @return an empty temp file directory
+	/// @throws IOException 
+	private static File getTempFileDir(String prefix) {
+        // 1. Create the temporary directory
+        Path tempDir;
+		try {
+			tempDir = Files.createTempDirectory("Simula-");
+		} catch (IOException e) {
+			Util.IERR("SimulaCoder.getTempFileDir: FAILED");
+			return null;
 		}
+        System.out.println("Created temp dir: " + tempDir);
+
+        // 2. Register a shutdown hook to recursively delete it on JVM exit
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            deleteDirectoryRecursively(tempDir);
+			System.out.println("SimulaCoder.getTempFileDir: ShutdownHook: Deleted temp dir: " + tempDir);
+        }));
+		return (tempDir.toFile());
 	}
 
+	
+    private static void deleteDirectoryRecursively(Path path) {
+        if (Files.notExists(path)) {
+//			System.out.println("SimulaCoder.deleteDirectoryRecursively: NOT EXISTS: " + path);
+        	return;
+        }
+
+        try {
+			Files.walkFileTree(path, new SimpleFileVisitor<>() {
+			    @Override
+			    public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+			        Files.delete(file);
+			        return FileVisitResult.CONTINUE;
+			    }
+
+			    @Override
+			    public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
+			        Files.delete(dir);
+			        return FileVisitResult.CONTINUE;
+			    }
+			});
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+    }
+
+	public void addError(Diagnostic diagnostic) {
+		diagnostics.add(diagnostic);
+		nErrors++;
+	}
+	
 	/// Debug utility: listGeneratedClassFiles.
 	private void listGeneratedClassFiles() {
 		File classFiles = new File(tempClassFileDir, DocumentManager.packetName);

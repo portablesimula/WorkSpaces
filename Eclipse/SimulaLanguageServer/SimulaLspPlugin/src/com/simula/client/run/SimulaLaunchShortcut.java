@@ -101,8 +101,21 @@ public class SimulaLaunchShortcut implements ILaunchShortcut {
         arg.add("-documentUri"); arg.add(documentUri.toString()); 
         arg.add("-simulaRtsLib"); arg.add(Option.simulaRtsLib);
     	IPreferenceStore preferenceStore = SimulaPluginActivator.getDefault().getPreferenceStore();
-    	if(preferenceStore.getBoolean(DEF.P_RTS_VERBOSE))       arg.add("-verbose");
-    	if(preferenceStore.getBoolean(DEF.P_RTS_NOPOPUP))       arg.add("-noPopup");
+    	if(preferenceStore.getBoolean(DEF.P_VERBOSE))       arg.add("-verbose");
+//    	if(preferenceStore.getBoolean(DEF.P_NOPOPUP))       arg.add("-noPopup");
+    	
+    	// Java Coder Options
+//    	public static final String  P_TRACE_CODING = "-trace-coding";         // Only when .java output
+//    	public static final String  P_GNERATE_LINE_CALLS = "-generate-line-calls";   // Only when .java output
+
+    	// Byte code engineering Options
+//    	public static final String  P_TRACE_BYTECODE_OUTPUT = "-trace-bytecode-output";
+//    	public static final String  P_LIST_REPAIRED_INSTRUCTION_LIST = "-list-repaired-instruction-list";
+//    	public static final String  P_TRACE_REPAIRING = "-trace-repairing";
+//    	public static final String  P_LIST_INPUT_INSTRUCTION_LIST = "-list-input-instructuion-list";
+//    	public static final String  P_TRACE_REPAIRING_INPUT = "-trace-repairing-input";
+//    	public static final String  P_TRACE_REPAIRING_OUTPUT = "-trace-repairing-output";
+
     	runSimulaCommand("simula.command.coder", arg, true);
     }   
     

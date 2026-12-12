@@ -166,7 +166,7 @@ public class JarFileBuilder {
         
         jarOutputStream.close();
 		if(TESTING) Util.println("JarFileBuilder.close: "+jarOutputStream);
-		if(DocumentManager.verbose) Util.println("JarFileBuilder.close: " + simCoder.documentManager.sourceName + ": JarFile " + outputJarFile);
+		if(Option.verbose) Util.println("JarFileBuilder.close: " + simCoder.documentManager.sourceName + ": JarFile " + outputJarFile);
 		
 		if(TESTING) {
 			Util.println("JarFileBuilder.close: END: ");

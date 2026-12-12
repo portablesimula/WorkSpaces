@@ -18,6 +18,7 @@ import org.eclipse.lsp4j.TraceValue;
 import simula.lsp.DocumentManager;
 import simula.lsp.SimulaTextDocumentService;
 import simula.lsp.coder.SimulaCoder;
+import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.LspGlobal;
 
@@ -52,11 +53,11 @@ public class RunDebugManager {
         	System.out.println(key + ": " + value);
             LOG.info("RunDebugManager.launch: " + key + ": " + value);
             switch(key) {
-	            case "verbose":      SimulaCoder.RTOption_VERBOSE = true; break;
-	            case "blockTracing": SimulaCoder.RTOption_BLOCK_TRACING = true; break;
-	            case "gotoTracing":  SimulaCoder.RTOption_GOTO_TRACING = true; break;
-	            case "qpsTracing":   SimulaCoder.RTOption_QPS_TRACING = true; break;
-	            case "smlTracing":   SimulaCoder.RTOption_SML_TRACING = true; break;
+	            case "verbose":      SimulaExecutor.RTOption_VERBOSE = true; break;
+	            case "blockTracing": SimulaExecutor.RTOption_BLOCK_TRACING = true; break;
+	            case "gotoTracing":  SimulaExecutor.RTOption_GOTO_TRACING = true; break;
+	            case "qpsTracing":   SimulaExecutor.RTOption_QPS_TRACING = true; break;
+	            case "smlTracing":   SimulaExecutor.RTOption_SML_TRACING = true; break;
             }
         });
 
@@ -72,7 +73,7 @@ public class RunDebugManager {
         if(documentManager.currentSimCoder.generatedJarFile == null)
         	throw new RuntimeException("Missing generatedJarFile, can't run: currentSimCoder: " + documentManager.currentSimCoder);
         
-        documentManager.doRunGenerateJarfile(true);
+        SimulaExecutor.doRunGenerateJarfile(documentManager, true);
 	}
 	
 	/// Called from SimulaLanguageServer.main when option: --debugRun

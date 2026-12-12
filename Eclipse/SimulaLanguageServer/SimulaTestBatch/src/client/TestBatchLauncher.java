@@ -13,9 +13,8 @@ import org.eclipse.lsp4j.InitializeResult;
 import org.eclipse.lsp4j.TextDocumentItem;
 import org.eclipse.lsp4j.TraceValue;
 
-import simula.dap.RunDebugManager;
-import simula.lsp.DocumentManager;
 import simula.lsp.SimulaTextDocumentService;
+import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 
@@ -69,6 +68,7 @@ public class TestBatchLauncher {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		DocumentManager.run(URI.create(documentUri), argv);
+//		DocumentManager.run(URI.create(documentUri), argv);
+		SimulaExecutor.doBuildAndCodeAndRun(URI.create(documentUri), argv);
 	}
 }

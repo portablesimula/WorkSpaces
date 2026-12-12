@@ -862,7 +862,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	public void doJavaCoding(final SimulaCoder simCoder) {
 		ASSERT_SEMANTICS_CHECKED();
 		if (this.isPreCompiledFromFile != null) {
-			if(DocumentManager.verbose) Util.println("Skip  doJavaCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);	
+			if(Option.verbose) Util.println("Skip  doJavaCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);	
 			return;
 		}
 		LspGlobal.sourceLineNumber = firstLineNumber();
@@ -1083,7 +1083,7 @@ public class ClassDeclaration extends BlockDeclaration {
 		int count = 5;
 		while((count--) > 0) {
 			try {
-				if(DocumentManager.verbose)
+				if(Option.verbose)
 					Util.println("ClassDeclaration.buildClassFile: TRY: "+CD_ThisClass+" extends "+CD_SuperClass);
 				return tryBuildClassFile(simCoder, CD_ThisClass, CD_SuperClass);
 			} catch(IllegalArgumentException e) {
@@ -1148,7 +1148,7 @@ public class ClassDeclaration extends BlockDeclaration {
 								codeBuilder -> buildIsMethodDetachUsed(codeBuilder));
 				}
 		);
-		if(DocumentManager.verbose)
+		if(Option.verbose)
 			Util.println("ClassDeclaration.buildClassFile: DONE: "+CD_ThisClass+" extends "+CD_SuperClass);
 		return(bytes);
 	}

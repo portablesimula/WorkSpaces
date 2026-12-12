@@ -37,14 +37,14 @@ public abstract class ClassFileTransform {
 	/// @param outputFileName the output .class file name
 	/// @throws IOException if an I/O error occurs
 	public static void doRepairSingleByteCode(final String inputFileName, final String outputFileName) throws IOException {
-		if (Option.internal.TRACE_REPAIRING)
+		if (Option.coder.TRACE_REPAIRING)
 			Util.TRACE("ClassFileTransform.doRepairSingleByteCode: Input = " + inputFileName);
-		if (Option.internal.LIST_INPUT_INSTRUCTION_LIST)
+		if (Option.coder.LIST_INPUT_INSTRUCTION_LIST)
 			Util.doListClassFile(inputFileName);
 		FileInputStream inpt = new FileInputStream(inputFileName);
 		byte[] bytes = inpt.readAllBytes();
 		inpt.close();
-		if (Option.internal.TRACE_REPAIRING_INPUT)
+		if (Option.coder.TRACE_REPAIRING_INPUT)
 			Util.TRACE("ClassFileTransform.doRepairSingleByteCode: Input=" + inputFileName);
 		ClassFile cf = ClassFile.of();
 		ClassModel classModel = cf.parse(bytes);
@@ -53,7 +53,7 @@ public abstract class ClassFileTransform {
 		ClassTransform transform = ClassTransform.transformingMethodBodies(filter, new SimulaCodeTransform());
 		if (transform != null) {
 			byte[] bytes2 = cf.transformClass(classModel, transform);
-			if (Option.internal.TRACE_REPAIRING_OUTPUT)
+			if (Option.coder.TRACE_REPAIRING_OUTPUT)
 				Util.TRACE("ClassFileTransform.doRepairSingleByteCode: Output=" + outputFileName);
 			FileOutputStream oupt = new FileOutputStream(outputFileName);
 			oupt.write(bytes2);
@@ -61,7 +61,7 @@ public abstract class ClassFileTransform {
 			oupt.close();
 		} else
 			Util.IERR("ClassFileTransform.doRepairSingleByteCode: _STM Method not found");
-		if (Option.internal.LIST_REPAIRED_INSTRUCTION_LIST)
+		if (Option.coder.LIST_REPAIRED_INSTRUCTION_LIST)
 			Util.doListClassFile(outputFileName);
 	}
 

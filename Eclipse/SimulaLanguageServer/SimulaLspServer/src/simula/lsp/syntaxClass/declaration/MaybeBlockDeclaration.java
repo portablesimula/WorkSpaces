@@ -208,7 +208,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		if (declarationKind == ObjectKind.CompoundStatement)
 			doCompoundStatementCoding(simCoder);
 		else if (this.isPreCompiledFromFile != null) {
-			if(DocumentManager.verbose) Util.println("Skip  doJavaCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);		
+			if(Option.verbose) Util.println("Skip  doJavaCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);		
 		} else doSubBlockCoding(simCoder);
 	}
 
@@ -315,7 +315,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	public byte[] buildClassFile(final SimulaCoder simCoder) {
 		labelList.setLabelIdexes();
 		ClassDesc CD_ThisClass = currentClassDesc();
-		if(DocumentManager.verbose) Util.println("SubBlock.buildClassFile: "+CD_ThisClass); 
+		if(Option.verbose) Util.println("SubBlock.buildClassFile: "+CD_ThisClass); 
 		ClassHierarchy.addClassToSuperClass(CD_ThisClass, RTS.CD.RTS_BASICIO);
 		
 		byte[] bytes = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(ClassHierarchy.getResolver())).build(CD_ThisClass,
@@ -413,7 +413,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		}
 		LspGlobal.enterScope(this);
 		if (this.isPreCompiledFromFile != null) {
-			if(DocumentManager.verbose) Util.println("Skip  buildClassFile: "+this.identifierValue());			
+			if(Option.verbose) Util.println("Skip  buildClassFile: "+this.identifierValue());			
 		} else {
 			try { createJavaClassFile(simCoder); } catch (IOException e) { e.printStackTrace();	}
 		}

@@ -59,7 +59,7 @@ public final class JavaSourceFileCoder {
 		LOG.trace("JavaSourceFileCoder: javaOutputFile: " + javaOutputFile);
 		try {
 			javaOutputFile.getParentFile().mkdirs();
-			if (DocumentManager.verbose)
+			if (Option.verbose)
 				Util.TRACE("Output: " + javaOutputFile.getCanonicalPath());
 //			writer = new OutputStreamWriter(new FileOutputStream(javaOutputFile), CoreGlobal._CHARSET);
 			writer = new OutputStreamWriter(new FileOutputStream(javaOutputFile));
@@ -141,7 +141,7 @@ public final class JavaSourceFileCoder {
 			if (prevLineNumber != sourceLineNumber) {
 				String s0 = edIndent() + edLineNumberLine(simCoder, sourceLineNumber, modid);
 				appendLine(currentJavaLineNumber, sourceLineNumber);
-				if (Option.internal.TRACE_CODING)
+				if (Option.coder.TRACE_CODING)
 					Util.println("CODE " + sourceLineNumber + ": " + s0);
 				currentJavaLineNumber++;
 				writer.write(s0 + '\n');
@@ -154,7 +154,7 @@ public final class JavaSourceFileCoder {
 			String s = edIndent() + line;
 			if (line.contains("{"))
 				indent++;
-			if (Option.internal.TRACE_CODING)
+			if (Option.coder.TRACE_CODING)
 				Util.println("CODE " + sourceLineNumber + ": " + s);
 			Util.ASSERT(writer != null, "Can't Output Code - writer==null");
 			writer.write(s + '\n');
@@ -174,7 +174,7 @@ public final class JavaSourceFileCoder {
 	/// @return the resulting Java source line
 	private String edLineNumberLine(final SimulaCoder simCoder, final int simulaLine, final String modid) {
 		StringBuilder sb = new StringBuilder();
-		if (simCoder.duringSTM_Coding && Option.internal.GNERATE_LINE_CALLS) {
+		if (simCoder.duringSTM_Coding && Option.coder.GNERATE_LINE_CALLS) {
 			sb.append("RTS_UTIL._LINE(\"").append(modid).append("\",").append(simulaLine).append("); ");
 		}
 		sb.append("// JavaLine ").append(currentJavaLineNumber).append(" <== SourceLine ").append(simulaLine);
@@ -221,7 +221,7 @@ public final class JavaSourceFileCoder {
 	/// Write a code line to the Java output writer.
 	/// @param s the code line string
 	private void writeCode(String s) {
-		if (Option.internal.TRACE_CODING)
+		if (Option.coder.TRACE_CODING)
 			Util.println("CODE " + LspGlobal.sourceLineNumber + ": " + s);
 		Util.ASSERT(writer != null, "Can't Output Code - writer==null");
 		try {

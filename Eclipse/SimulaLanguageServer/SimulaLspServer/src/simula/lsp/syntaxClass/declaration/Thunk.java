@@ -105,7 +105,7 @@ public final class Thunk extends DeclarationScope {
 	// ***********************************************************************************************
 	@Override
 	public byte[] buildClassFile(final SimulaCoder simCoder) {
-		if(DocumentManager.verbose) Util.println("Begin buildClassFile: "+CD_ThisClass);
+		if(Option.verbose) Util.println("Begin buildClassFile: "+CD_ThisClass);
 		ClassHierarchy.addClassToSuperClass(CD_ThisClass, RTS.CD.RTS_NAME);
 		
 		byte[] bytes = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(ClassHierarchy.getResolver())).build(CD_ThisClass,

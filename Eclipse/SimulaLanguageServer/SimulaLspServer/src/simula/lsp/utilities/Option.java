@@ -30,6 +30,7 @@ public final class Option {
 	
 	public static int lspTrace;
 
+	public static boolean verbose;
 	public static boolean noPopup;
 
 	public static boolean caseSensitive;
@@ -91,19 +92,6 @@ public final class Option {
 		/** Debug option */	public static int TRACE_NEW_SEMTOKEN = 0;
 		/** Debug option */	public static int TRACE_VERIFY_TOKEN = 0;
 		
-
-		// Java Coder Options
-		/** Debug option */	public static boolean TRACE_CODING = false;         // Only when .java output
-		/** Debug option */	public static boolean GNERATE_LINE_CALLS = false;   // Only when .java output
-
-		// Byte code engineering Options
-		/** Debug option */	public static boolean TRACE_BYTECODE_OUTPUT = false;
-		/** Debug option */	public static boolean LIST_REPAIRED_INSTRUCTION_LIST = false;
-		/** Debug option */	public static boolean TRACE_REPAIRING = false;
-		/** Debug option */	public static boolean LIST_INPUT_INSTRUCTION_LIST = false;
-		/** Debug option */	public static boolean TRACE_REPAIRING_INPUT = false;
-		/** Debug option */	public static boolean TRACE_REPAIRING_OUTPUT = false;
-		
 		/// Initiate Compiler options
 		public static void InitCompilerOptions() {
 
@@ -122,9 +110,26 @@ public final class Option {
 			Option.internal.TRACE_CHECKER_OUTPUT = false;
 
 			// Coder Trace Options
-			Option.internal.TRACE_CODING = false;
+			Option.coder.TRACE_CODING = false;
 		}
 
+	}
+	
+	public static class coder {
+
+		// Java Coder Options
+		/** Debug option */	public static boolean TRACE_CODING = false;         // Only when .java output
+		/** Debug option */	public static boolean GNERATE_LINE_CALLS = false;   // Only when .java output
+
+		// Byte code engineering Options
+		/** Debug option */	public static boolean TRACE_BYTECODE_OUTPUT = false;
+		/** Debug option */	public static boolean LIST_REPAIRED_INSTRUCTION_LIST = false;
+		/** Debug option */	public static boolean TRACE_REPAIRING = false;
+		/** Debug option */	public static boolean LIST_INPUT_INSTRUCTION_LIST = false;
+		/** Debug option */	public static boolean TRACE_REPAIRING_INPUT = false;
+		/** Debug option */	public static boolean TRACE_REPAIRING_OUTPUT = false;
+		
+		
 	}
 	
 	/// The default constructor
@@ -148,7 +153,7 @@ public final class Option {
 	/// Kalles før parsing og checking
 	public static void decodeArguments(String[] argv) {
 //		Util.println("Option.decodeArguments: ");
-		DocumentManager.verbose = false;
+		Option.verbose = false;
 		DocumentManager.WARNINGS = true;
 		DocumentManager.EXTENSIONS = true;
 
@@ -162,7 +167,7 @@ public final class Option {
 				case "-noextension":    DocumentManager.EXTENSIONS = false; break;
 				case "-noPopup":        DocumentManager.noPopup = true; break;
 				case "-nowarn":         DocumentManager.WARNINGS = false; break;
-				case "-verbose":        DocumentManager.verbose = true; break;
+				case "-verbose":        Option.verbose = true; break;
 //				case "-version":        printVersion(); break;
 //				case "-select":         setSelectors(argv[++i]); break;	
 				case "-debugConsole":
@@ -220,61 +225,10 @@ public final class Option {
 				case "-lexer-verifyer": Option.LEX_VERIFY = true; break;
 				case "-change-verifyer": Option.CHG_VERIFY = true; break;
 				
-
-				// Java Coder Options
-				case "-trace-coding": Option.internal.TRACE_CODING = true; break;         // Only when .java output
-				case "-generate-line-calls": Option.internal.GNERATE_LINE_CALLS = true; break;   // Only when .java output
-
-				// Byte code engineering Options
-				case "-trace-bytecode-output": Option.internal.TRACE_BYTECODE_OUTPUT = true; break;
-				case "-trace-repaired-instruction-list": Option.internal.LIST_REPAIRED_INSTRUCTION_LIST = true; break;
-				case "-trace-repairing": Option.internal.TRACE_REPAIRING = true; break;
-				case "-list-input-instructuion-list": Option.internal.LIST_INPUT_INSTRUCTION_LIST = true; break;
-				case "-trace-repairing-input": Option.internal.TRACE_REPAIRING_INPUT = true; break;
-				case "-trace-repairing-output": Option.internal.TRACE_REPAIRING_OUTPUT = true; break;
-
-				
 //				default: Util.println("Simula ERROR: Unknown option " + arg);
 			}
 		}
 	}
-
-//	/// Kalles av 'run' før coding og exec
-//	public static void decodeArguments2(DocumentManager documentManager, String[] argv) {
-////		Util.println("Option.decodeArguments2: ");
-//
-//		// Parse command line arguments.
-//		for(int i=0;i<argv.length;i++) {
-//			String arg=argv[i];
-//			if (arg.charAt(0) == '-') { // command line option
-//				if (arg.equalsIgnoreCase("--debugRun")) i++; // Skip it
-//				else if (arg.equalsIgnoreCase("-compilerMode")) Option.setCompilerMode(documentManager, argv[++i]);
-//				else if (arg.equalsIgnoreCase("-noexec")) DocumentManager.noExecution = true;
-////				else if (arg.equalsIgnoreCase("-noextension")) SimulaCompiler.EXTENSIONS=false;
-//				else if (arg.equalsIgnoreCase("-noPopup")) DocumentManager.noPopup = true;
-//				else if (arg.equalsIgnoreCase("-nowarn")) DocumentManager.WARNINGS = false;
-//				else if (arg.equalsIgnoreCase("-verbose")) DocumentManager.verbose = true;
-////				else if (arg.equalsIgnoreCase("-version")) printVersion();
-////				else if (arg.equalsIgnoreCase("-select")) setSelectors(argv[++i]);				
-//				else if (arg.equalsIgnoreCase("-keepJava")) Option.internal.keepJava = new File(argv[++i]);
-//
-//				else if (arg.equalsIgnoreCase("-simulaRtsLib")) DocumentManager.simulaRtsLib = new File(argv[++i]);
-//				else if (arg.equalsIgnoreCase("-output")) DocumentManager.jarFileDir = new File(argv[++i]);
-//				else if (arg.equalsIgnoreCase("-extLib")) DocumentManager.extLib = new File(argv[++i]);
-//				
-//				// Special RT Options
-////				else if (arg.equalsIgnoreCase("-source")) Option.SOURCE_FILE=argv[++i];
-////				else if (arg.equalsIgnoreCase("-sourceFileDir")) sourceFileDir=argv[++i];
-//				else if (arg.equalsIgnoreCase("-runtimeUserDir")) Option.internal.RUNTIME_USER_DIR=argv[++i];
-//				else {
-////					Util.println("Simula ERROR: Unknown option " + arg);
-////					help();
-//				}
-//			} else Util.IERR(arg);
-//		}
-////		Util.IERR("STOP HER INTILL VIDERE");
-//	}
-
 	
 	/// Initiate Compiler options.
 	public static void InitCompilerOptions() {
@@ -283,7 +237,7 @@ public final class Option {
 //		CompilerMode compilerMode=CompilerMode.viaJavaSource;
 //		DocumentManager.compilerMode = DocumentManager.CompilerMode.directClassFiles;
 		DocumentManager.CaseSensitive = false;
-		DocumentManager.verbose = false;
+		Option.verbose = false;
 		DocumentManager.noExecution = false;
 		DocumentManager.WARNINGS = true;
 		DocumentManager.EXTENSIONS = true;

@@ -55,7 +55,7 @@ public class JavaCoding {
 				Util.println(javaClass.getClassOutputFileName(simCoder));
 //			list(SimulaCoder.tempClassFileDir);
 		}
-		if(DocumentManager.verbose) Util.println("JavaCoding.doCompile: " + simCoder.documentManager.sourceName + ": Class Files Generated - From Java Source");
+		if(Option.verbose) Util.println("JavaCoding.doCompile: " + simCoder.documentManager.sourceName + ": Class Files Generated - From Java Source");
 		if (exitValue != 0) {
 			Util.generalError("Java " + msg + " Compiler returns exit=" + exitValue + "\n");
 			Util.println("\nCompiler terminated after error(s) during Java Compilation");
