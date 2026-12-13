@@ -25,55 +25,21 @@ import simula.lsp.utilities.LspGlobal;
 public class RunDebugManager {
 
 	public static void launch(Map<String, Object> launchArgs) {
-        // 1. Extract and validate parameters from client configuration
-//        String programPath = (String) launchArgs.get("program");
-//        @SuppressWarnings("unchecked")
-//		List<String> args = (List<String>) launchArgs.get("args");
-        Boolean stopOnEntry = (Boolean) launchArgs.getOrDefault("stopOnEntry", false);
-//        String simulaRtsLib = (String) launchArgs.get("simulaRtsLib");
-
-//        launchArgs.put("documentUri", documentUri.toString());
-//        launchArgs.put("mode", mode);
         String documentUri = (String) launchArgs.get("documentUri");
-//        String mode = (String) launchArgs.get("mode");
-        
         DocumentManager documentManager = DocumentManager.getDocumentManager(URI.create(documentUri));
-        File sourceFileDir = documentManager.sourceFileDir;
-        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
         
-        LOG.info("RunDebugManager.launch: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
-//        LOG.info("RunDebugManager.launch: programPath: " + programPath);
-        LOG.info("RunDebugManager.launch: documentUri:   " + documentUri);
-//        LOG.info("RunDebugManager.launch: mode:          " + mode);
-        LOG.info("RunDebugManager.launch: stopOnEntry:   " + stopOnEntry);
-//        LOG.info("RunDebugManager.launch: simulaRtsLib:  " + simulaRtsLib);
-        LOG.info("RunDebugManager.launch: sourceFileDir: " + sourceFileDir);
+//        LOG.info("RunDebugManager.launch: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
+//        LOG.info("RunDebugManager.launch: documentUri:   " + documentUri);
+//        LOG.info("RunDebugManager.launch: stopOnEntry:   " + stopOnEntry);
+//        LOG.info("RunDebugManager.launch: sourceFileDir: " + sourceFileDir);
+//                
+//        LOG.info("RunDebugManager.launch: currentSimCoder: " + documentManager.currentSimCoder);
+//        LOG.info("RunDebugManager.launch: generatedJarFile: " + documentManager.currentSimCoder.generatedJarFile);
+//        
+//        if(documentManager.currentSimCoder.generatedJarFile == null)
+//        	throw new RuntimeException("Missing generatedJarFile, can't run: currentSimCoder: " + documentManager.currentSimCoder);
         
-        launchArgs.forEach((key, value) -> {
-        	System.out.println(key + ": " + value);
-            LOG.info("RunDebugManager.launch: " + key + ": " + value);
-            switch(key) {
-	            case "verbose":      SimulaExecutor.RTOption_VERBOSE = true; break;
-	            case "blockTracing": SimulaExecutor.RTOption_BLOCK_TRACING = true; break;
-	            case "gotoTracing":  SimulaExecutor.RTOption_GOTO_TRACING = true; break;
-	            case "qpsTracing":   SimulaExecutor.RTOption_QPS_TRACING = true; break;
-	            case "smlTracing":   SimulaExecutor.RTOption_SML_TRACING = true; break;
-            }
-        });
-
-//        DocumentManager.simulaRtsLib = new File(simulaRtsLib);
-//        LOG.info("RunDebugManager.launch: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
-
-//        documentManager.doCodingAndGenerateJarfile();
-        
-        
-        LOG.info("RunDebugManager.launch: currentSimCoder: " + documentManager.currentSimCoder);
-        LOG.info("RunDebugManager.launch: generatedJarFile: " + documentManager.currentSimCoder.generatedJarFile);
-        
-        if(documentManager.currentSimCoder.generatedJarFile == null)
-        	throw new RuntimeException("Missing generatedJarFile, can't run: currentSimCoder: " + documentManager.currentSimCoder);
-        
-        SimulaExecutor.doRunGenerateJarfile(documentManager, true);
+        SimulaExecutor.doRunGenerateJarfile(documentManager, launchArgs, true);
 	}
 	
 	/// Called from SimulaLanguageServer.main when option: --debugRun

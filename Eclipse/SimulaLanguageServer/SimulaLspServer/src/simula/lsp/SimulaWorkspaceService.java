@@ -90,13 +90,14 @@ public class SimulaWorkspaceService implements WorkspaceService {
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
 		Util.println("SimulaWorkspaceService.doRun: documentUri=" + documentUri);
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-    	SimulaExecutor.doRunGenerateJarfile(documentManager, false);
+    	SimulaExecutor.doRunGenerateJarfile(documentManager, args, false);
 	}
     
 	private static void doCoding(List<Object> args) throws URISyntaxException {
 		Util.println("\n\n\nSimulaWorkspaceService.doCoding: " + args);
 		
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
+//		URI documentUri = new URI(args.get(1).toString());
 		Util.println("SimulaWorkspaceService.doCoding: documentUri=" + documentUri);
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
 
@@ -104,8 +105,10 @@ public class SimulaWorkspaceService implements WorkspaceService {
     	String simulaRtsLib = "UNDEFINED_RTS_LIB";
 		for(int i=2;i<args.size();i++) {
 			String key = ((JsonPrimitive) args.get(i)).getAsString();
+//			String key = args.get(i).toString();
             switch(key) {
-	            case "-simulaRtsLib": simulaRtsLib = ((JsonPrimitive) args.get(++i)).getAsString(); break;
+            	case "-simulaRtsLib": simulaRtsLib = ((JsonPrimitive) args.get(++i)).getAsString(); break;
+//	            case "-simulaRtsLib": simulaRtsLib = args.get(++i).toString(); break;
 	        	
 	        	// Java Coder Options
 	            case "-traceCoding":       Option.coder.TRACE_CODING = true; break;  // Only when .java output

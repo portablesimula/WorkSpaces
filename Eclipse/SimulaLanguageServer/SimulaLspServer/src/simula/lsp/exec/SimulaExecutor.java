@@ -3,8 +3,8 @@ package simula.lsp.exec;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.List;
+import java.util.Map;
 import java.util.Vector;
 
 import com.google.gson.JsonPrimitive;
@@ -14,6 +14,7 @@ import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.coder.JarFileBuilder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
+import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
@@ -47,8 +48,50 @@ public class SimulaExecutor {
 	// *** Run generated .jar File
 	// ***************************************************************
 
-	public static void doRunGenerateJarfile(final DocumentManager documentManager, final boolean join) {
+	/// Called from:
+	/// - SimulaWorkspaceService.doRun
+	/// - SimulaExecutor.doCodeAndGenerateJarfile
+//	public static void doRunGenerateJarfile(final DocumentManager documentManager, final List<Object> args, final boolean join) {
+	public static void doRunGenerateJarfile(final DocumentManager documentManager, final List<?> args, final boolean join) {
     	ProgramModule programModule = documentManager.getSyntaxTree();
+		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: programModule: " + programModule);
+    	
+//		for(Object arg:args) {
+		for(int i=0;i<args.size();i++) {
+//			String key = ((JsonPrimitive) args.get(i)).getAsString();
+			String arg = args.get(i).toString();
+			Util.println("SimulaExecutor.doCodeAndGenerateJarfile: arg: " + arg.getClass().getSimpleName() + "  " + arg);
+			
+		}
+		
+    	if(programModule.isExecutable()) {
+    		SimulaExecutor.doRunGeneratedJar(documentManager.currentSimCoder, join);
+    	}
+	}
+
+	/// Called from RunDebugManager.launch.
+	public static void doRunGenerateJarfile(final DocumentManager documentManager, final Map<String, Object> launchArgs, final boolean join) {
+        Boolean stopOnEntry = (Boolean) launchArgs.getOrDefault("stopOnEntry", false);
+        File sourceFileDir = documentManager.sourceFileDir;
+        SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
+        launchArgs.forEach((key, value) -> {
+        	System.out.println(key + ": " + value);
+            LOG.info("SimulaExecutor.doRunGenerateJarfile: " + key + ": " + value);
+            switch(key) {
+	            case "verbose":      SimulaExecutor.RTOption_VERBOSE = true; break;
+	            case "blockTracing": SimulaExecutor.RTOption_BLOCK_TRACING = true; break;
+	            case "gotoTracing":  SimulaExecutor.RTOption_GOTO_TRACING = true; break;
+	            case "qpsTracing":   SimulaExecutor.RTOption_QPS_TRACING = true; break;
+	            case "smlTracing":   SimulaExecutor.RTOption_SML_TRACING = true; break;
+            }
+        });
+		
+        LOG.info("SimulaExecutor.doRunGenerateJarfile: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
+        LOG.info("SimulaExecutor.doRunGenerateJarfile: documentUri:   " + documentManager.getUri());
+        LOG.info("SimulaExecutor.doRunGenerateJarfile: stopOnEntry:   " + stopOnEntry);
+        LOG.info("SimulaExecutor.doRunGenerateJarfile: sourceFileDir: " + sourceFileDir);
+
+		ProgramModule programModule = documentManager.getSyntaxTree();
 		Util.println("RunDebugManager.doCodeAndGenerateJarfile: programModule: " + programModule);
     	
     	if(programModule.isExecutable()) {
@@ -58,9 +101,10 @@ public class SimulaExecutor {
 
 	public static void doRunGeneratedJar(final SimulaCoder simCoder, final boolean join) {
 		Util.println("doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
-		Util.println("doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
+
+		if(simCoder.generatedJarFile == null)
+			throw new RuntimeException("Missing generatedJarFile, can't run: simCoder: " + simCoder);
+
 		Vector<String> cmds = new Vector<String>();
 		String jarFile = simCoder.generatedJarFile.toString();
 		cmds.add("java");
@@ -134,24 +178,24 @@ public class SimulaExecutor {
 	/// 	SimulaTestBatch'TestBatchLauncher
 	/// 	SimulaLanguageServer.main  when --debugRun
 	public static void doBuildAndCodeAndRun(final URI documentUri, List<String> argv) {
-//		Util.println("RunDebugManager.run(2): documentUri: " + documentUri);
-//		Util.println("RunDebugManager.run(2): DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+//		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: documentUri: " + documentUri);
+//		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
     	if(argv != null) {
 	    	String[] args = argv.toArray(new String[0]);
 			Option.decodeArguments(args);
     	}
     	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
     	SimulaBuilder simBuilder = documentManager.doBuilding();
-		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
+		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
     	if(simBuilder.nErrors != 0)
     		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
     	
     	SimulaCoder simCoder = documentManager.doCoding();
-		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
+		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
     	if(simCoder.nErrors != 0)
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
     	
-    	SimulaExecutor.doRunGenerateJarfile(documentManager, true);
+    	SimulaExecutor.doRunGenerateJarfile(documentManager, argv, true);
 	}
 
 }

@@ -2,8 +2,6 @@ package simula.lsp.coder;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,14 +12,11 @@ import java.util.Vector;
 
 import org.eclipse.lsp4j.Diagnostic;
 
-import com.google.gson.JsonPrimitive;
-
 import simula.lsp.DocumentManager;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
 import simula.lsp.utilities.LOG;
-import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.ObjectKind;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
@@ -164,7 +159,7 @@ public class SimulaCoder {
 //		if (Option.verbose) printSummary(simBuilder);
 //		deleteTempFiles(SimulaCoder.tempClassFileDir);
 		
-		if (Option.internal.DEBUGGING)
+		if (Option.verbose)
 			Util.println("------------  CLEANING UP TEMP FILES  ------------");
         deleteDirectoryRecursively(simulaTempDir.toPath());
 
