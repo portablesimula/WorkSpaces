@@ -26,6 +26,7 @@ public final class RunSingleClassTest2 {
 	private static final File rtsDir=new File("C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaRuntimeSystem");
 	private static final String userDir = "C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaTestBatch";
 	private static final String sourceDir = userDir+"/src/simulaTestBatch/";
+	private static final String sourceURI = "file:///" + userDir + "/src/simulaTestBatch/";
 
 	public static void main(String[] argv) {
 
@@ -63,7 +64,7 @@ public final class RunSingleClassTest2 {
 		
 		names.add("SimulaTest.sim"); // Simula TestBatch Framework
 		names.add("simtst00.sim"); // OK:  Empty test
-//		names.add("simtst01.sim"); // OK:  Meaningless test of conditional statements,
+		names.add("simtst01.sim"); // OK:  Meaningless test of conditional statements,
 //		names.add("simtst02.sim"); // OK:  Test boolean operators/expressions
 //		names.add("simtst03.sim"); // OK:  Test Text Value Relations
 //		names.add("simtst04.sim"); // OK:  To test putint and putreal.
@@ -106,10 +107,10 @@ public final class RunSingleClassTest2 {
 //		names.add("simtst37.sim"); // OK:  Parameter by name and type conversion
 //		names.add("simtst38.sim"); // OK:  Test the value of type procedures.
 //		names.add("simtst39.sim"); // OK:  Check that a formal parameter is global to the procedure body.
-		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
+//		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
 //
 //		names.add("p41.sim");      // OK:  Precompile this for Simtst 41.
 //		names.add("simtst41.sim"); // OK:  Name parameter in external procedure.
@@ -282,7 +283,8 @@ public final class RunSingleClassTest2 {
 		
 		
 		for(String name:names) {
-			String fileName = sourceDir+name;
+//			String fileName = sourceDir + name;
+			String fileName = sourceURI + name;
 			TestBatchLauncher2.run(fileName, args);
 		}
 	}

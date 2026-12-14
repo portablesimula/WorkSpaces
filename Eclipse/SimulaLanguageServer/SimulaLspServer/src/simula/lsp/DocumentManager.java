@@ -116,7 +116,7 @@ public class DocumentManager {
     	Path documentPath = this.getDocumentPath();
     	File documentFile = this.getDocumentFile();
     	File parentFile = documentFile.getParentFile();
-    	Option.rts.RUNTIME_USER_DIR = parentFile.toString();
+//    	Option.rts.RUNTIME_USER_DIR = parentFile.toString();
     	
     	Util.println("NEW DocumentManager: documentUri: " + documentUri);
     	Util.println("NEW DocumentManager: documentPath: " + documentPath);

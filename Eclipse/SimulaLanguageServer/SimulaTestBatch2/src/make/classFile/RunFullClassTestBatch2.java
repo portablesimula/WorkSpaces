@@ -25,7 +25,8 @@ public final class RunFullClassTestBatch2 {
 	
 	private static final File rtsDir=new File("C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaRuntimeSystem");
 	private static final String userDir = "C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaTestBatch";
-	private static final String sourceDir = userDir+"/src/simulaTestBatch/";
+	private static final String sourceDir = userDir + "/src/simulaTestBatch/";
+	private static final String sourceURI = "file:///" + userDir + "/src/simulaTestBatch/";
 
 	private static final String testBatchJarDir = userDir+"/bin/simulaTestBatch/bin";
 	private static long startTimeMs = System.currentTimeMillis( );
@@ -275,7 +276,7 @@ public final class RunFullClassTestBatch2 {
 		names.add("single_tst08.sim"); // OK: Single test: while ...
 
 		for(String name:names) {
-			String fileName = sourceDir+name;
+			String fileName = sourceURI+name;
 			TestBatchLauncher2.run(fileName, args);
 		}
 

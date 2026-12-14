@@ -3,45 +3,43 @@ package simula.lsp.exec;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Vector;
 
-import com.google.gson.JsonPrimitive;
+import org.eclipse.lsp4j.ClientInfo;
+import org.eclipse.lsp4j.DidCloseTextDocumentParams;
+import org.eclipse.lsp4j.DidOpenTextDocumentParams;
+import org.eclipse.lsp4j.InitializeParams;
+import org.eclipse.lsp4j.InitializeResult;
+import org.eclipse.lsp4j.TextDocumentIdentifier;
+import org.eclipse.lsp4j.TextDocumentItem;
+import org.eclipse.lsp4j.TraceValue;
 
+import simula.dap.TestBatchClient;
 import simula.lsp.DocumentManager;
+import simula.lsp.SimulaTextDocumentService;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.coder.JarFileBuilder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
 import simula.lsp.utilities.LOG;
+import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
 public class SimulaExecutor {
 
-	// ***************************************************************
-	// *** Static variables used during Run Generated Jar
-	// ***************************************************************
-	public static boolean RTOption_VERBOSE;
-	public static boolean RTOption_BLOCK_TRACING;
-	public static boolean RTOption_GOTO_TRACING;
-	public static boolean RTOption_QPS_TRACING;
-	public static boolean RTOption_SML_TRACING;
-
-
     /// Add Runtime options to the argument vector.
     /// @param args the argument vector
 	public static void addRTArguments(Vector<String> args) {
-		if(SimulaExecutor.RTOption_VERBOSE) args.add("-verbose");
-		if(SimulaExecutor.RTOption_BLOCK_TRACING) args.add("-blockTracing");
-		if(SimulaExecutor.RTOption_GOTO_TRACING) args.add("-gotoTracing");
-		if(SimulaExecutor.RTOption_QPS_TRACING) args.add("-qpsTracing");
-		if(SimulaExecutor.RTOption_SML_TRACING) args.add("-smlTracing");
-//		if(SimulaExecutor.RTOption_USER_DIR != null) {
-//			args.add("-userDir");
-//			args.add(SimulaExecutor.RTOption_USER_DIR);
-//		}
+		if(Option.rts.VERBOSE) args.add("-verbose");
+		if(Option.rts.BLOCK_TRACING) args.add("-blockTracing");
+		if(Option.rts.GOTO_TRACING) args.add("-gotoTracing");
+		if(Option.rts.QPS_TRACING) args.add("-qpsTracing");
+		if(Option.rts.SML_TRACING) args.add("-smlTracing");
 	}
 
 	// ***************************************************************
@@ -51,22 +49,28 @@ public class SimulaExecutor {
 	/// Called from:
 	/// - SimulaWorkspaceService.doRun
 	/// - SimulaExecutor.doCodeAndGenerateJarfile
-//	public static void doRunGenerateJarfile(final DocumentManager documentManager, final List<Object> args, final boolean join) {
 	public static void doRunGenerateJarfile(final DocumentManager documentManager, final List<?> args, final boolean join) {
     	ProgramModule programModule = documentManager.getSyntaxTree();
 		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: programModule: " + programModule);
-    	
-//		for(Object arg:args) {
 		for(int i=0;i<args.size();i++) {
-//			String key = ((JsonPrimitive) args.get(i)).getAsString();
-			String arg = args.get(i).toString();
-			Util.println("SimulaExecutor.doCodeAndGenerateJarfile: arg: " + arg.getClass().getSimpleName() + "  " + arg);
-			
+			String key = args.get(i).toString();
+            setRuntimeOption(key, true);			
 		}
 		
     	if(programModule.isExecutable()) {
     		SimulaExecutor.doRunGeneratedJar(documentManager.currentSimCoder, join);
     	}
+	}
+	
+	private static void setRuntimeOption(String key, boolean value) {
+//		Util.println("SimulaExecutor.setRuntimeOption: key=" + key + ", value=" + value);
+        switch(key) {
+	        case "verbose":      Option.rts.VERBOSE = value; break;
+	        case "blockTracing": Option.rts.BLOCK_TRACING = value; break;
+	        case "gotoTracing":  Option.rts.GOTO_TRACING = value; break;
+	        case "qpsTracing":   Option.rts.QPS_TRACING = value; break;
+	        case "smlTracing":   Option.rts.SML_TRACING = value; break;
+	    }
 	}
 
 	/// Called from RunDebugManager.launch.
@@ -77,13 +81,7 @@ public class SimulaExecutor {
         launchArgs.forEach((key, value) -> {
         	System.out.println(key + ": " + value);
             LOG.info("SimulaExecutor.doRunGenerateJarfile: " + key + ": " + value);
-            switch(key) {
-	            case "verbose":      SimulaExecutor.RTOption_VERBOSE = true; break;
-	            case "blockTracing": SimulaExecutor.RTOption_BLOCK_TRACING = true; break;
-	            case "gotoTracing":  SimulaExecutor.RTOption_GOTO_TRACING = true; break;
-	            case "qpsTracing":   SimulaExecutor.RTOption_QPS_TRACING = true; break;
-	            case "smlTracing":   SimulaExecutor.RTOption_SML_TRACING = true; break;
-            }
+            setRuntimeOption(key, true);			
         });
 		
         LOG.info("SimulaExecutor.doRunGenerateJarfile: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
@@ -115,16 +113,20 @@ public class SimulaExecutor {
 		}
 		cmds.add("-jar");
 		cmds.add(jarFile);
-		Util.println("SimulaCoder.doRunGeneratedJar: Option.rts.RUNTIME_USER_DIR: " + Option.rts.RUNTIME_USER_DIR);
-		if (Option.rts.RUNTIME_USER_DIR.length() > 0) {
+		
+    	File sourceFileDir = simCoder.documentManager.sourceFileDir;
+    	String RUNTIME_USER_DIR = sourceFileDir.toString();
+
+		Util.println("SimulaCoder.doRunGeneratedJar: RUNTIME_USER_DIR: " + RUNTIME_USER_DIR);
+		if (RUNTIME_USER_DIR.length() > 0) {
 			cmds.add("-userDir");
-			cmds.add(Option.rts.RUNTIME_USER_DIR);
+			cmds.add(RUNTIME_USER_DIR);
 		}
 		
 		addRTArguments(cmds);
 		
 		if(DocumentManager.noPopup)			cmds.add("-noPopup");			
-		if (Option.rts.SOURCE_FILE != null)	cmds.add(Option.rts.SOURCE_FILE);
+//		if (Option.rts.SOURCE_FILE != null)	cmds.add(Option.rts.SOURCE_FILE);
 		
 		Thread vt = Thread.startVirtualThread(() -> {
 			doExecuteJarFile(simCoder, jarFile, cmds);
@@ -170,16 +172,67 @@ public class SimulaExecutor {
 		}
 	}
 
+	// ============================== Simula Testbatch Utilities =============================
+
 	
-	/// Testing Utility.
+	/// Simula Testbatch Utility.
+	/// 
+	/// Called from SimulaLanguageServer.main when option: --debugRun
+	/// Otherwise: Not used
+	public static void doOpen(URI documentUri) {
+		// Remove time, date, and headers from Logger output.
+		System.setProperty("java.util.logging.SimpleFormatter.format", "%4$s: %5$s%n");
+
+		// Start SimulaLanguageServer and Connect
+		LspGlobal.initiate();
+		LspGlobal.INLINE_CONNECTED = true;
+//		Util.println("TestBatchLauncher.run: before CoreGlobal.simulaLanguageServer.connect");
+		LspGlobal.simulaLanguageServer.connect(new TestBatchClient());
+			
+		// Initialize SimulaLanguageServer
+//		ClientCapabilities capabilities = null;
+		ClientInfo clientInfo = new ClientInfo("SimulaEditor");
+		String trace = TraceValue.Off;      // No Tracing
+//		String trace = TraceValue.Messages; // Single message trace
+//		String trace = TraceValue.Verbose;  // Full systematic trace
+
+		InitializeParams initializeParams = new InitializeParams();
+//		initializeParams.setCapabilities(capabilities);
+		initializeParams.setClientInfo(clientInfo);
+		initializeParams.setTrace(trace);
+		@SuppressWarnings("unused")
+		InitializeResult result = LspGlobal.simulaLanguageServer.initialize_local(initializeParams);
+			
+//		SimulaCoreInitialize.initiate(argv);
+		
+//		String documentUri = documentUri;
+		int version = 1;
+		try {
+			Util.println("SimulaExecutor.doOpen: documentUri: " + documentUri);
+			String content = Files.readString(Path.of(documentUri));
+			SimulaTextDocumentService simulaTextDocumentService = LspGlobal.getSimulaTextDocumentService();
+			TextDocumentItem textDocument = new TextDocumentItem(documentUri.toString(), "Simula", version, content);
+
+			DidOpenTextDocumentParams params = new DidOpenTextDocumentParams();
+			params.setTextDocument(textDocument);
+//			IO.println("SourceModule.doOpenSimulaModule: " + params);
+			simulaTextDocumentService.didOpen(params);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	/// Simula Testbatch Utility.
 	/// 
 	/// Generate code and execute simula program
 	/// Called from:
 	/// 	SimulaTestBatch'TestBatchLauncher
 	/// 	SimulaLanguageServer.main  when --debugRun
 	public static void doBuildAndCodeAndRun(final URI documentUri, List<String> argv) {
-//		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: documentUri: " + documentUri);
-//		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: documentUri: " + documentUri);
+		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+    	
     	if(argv != null) {
 	    	String[] args = argv.toArray(new String[0]);
 			Option.decodeArguments(args);
@@ -196,6 +249,18 @@ public class SimulaExecutor {
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
     	
     	SimulaExecutor.doRunGenerateJarfile(documentManager, argv, true);
+	}
+
+
+	/// Simula Testbatch Utility.
+	/// 
+	/// Called from SimulaLanguageServer.main when option: --debugRun
+	/// Otherwise: Not used
+	public static void doClose(URI documentUri) {
+		SimulaTextDocumentService simulaTextDocumentService = LspGlobal.getSimulaTextDocumentService();
+		TextDocumentIdentifier textDocument = new TextDocumentIdentifier(documentUri.toString());
+		DidCloseTextDocumentParams params = new DidCloseTextDocumentParams(textDocument);		
+		simulaTextDocumentService.didClose(params);
 	}
 
 }

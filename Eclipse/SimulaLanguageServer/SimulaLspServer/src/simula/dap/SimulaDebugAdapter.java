@@ -7,9 +7,12 @@ import org.eclipse.lsp4j.jsonrpc.ResponseErrorException;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseError;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
 
+import simula.lsp.DocumentManager;
+import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Util;
 
+import java.net.URI;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -55,30 +58,12 @@ public class SimulaDebugAdapter implements IDebugProtocolServer {
     @Override
     public CompletableFuture<Void> launch(java.util.Map<String, Object> args) {
 //		LOG.trace("SimulaDebugAdapter.launch: " + args);
-        Util.println("SimulaDebugAdapter.launch: " + args);
-//        try {
-	    	RunDebugManager.launch(args);
-	        Util.println("SimulaDebugAdapter.launch: FINISHED: " + args);
-	        return CompletableFuture.completedFuture(null);
-//        } catch(Exception e) {
-////        	Message errorMessage = new Message();
-////        	errorMessage.setId(1001);
-////        	errorMessage.setFormat("Could not find executable at '{path}'.");
-////        	errorMessage.setVariables(Map.of("path", "/usr/local/bin/myapp"));
-////        	errorMessage.setShowUser(true);
-////
-////        	ResponseError responseError = new ResponseError(ResponseErrorCode.InternalError, "Launch failed", errorMessage);
-////        	return CompletableFuture.failedFuture(new ResponseErrorException(responseError));
-//        	
-//            ResponseError error = new ResponseError();
-//            error.setCode(ResponseErrorCode.RequestFailed); // Or a custom integer code
-//            error.setMessage("SimulaDebugAdapter.launch failed: " + e.getMessage());
-//            error.setData(e.getClass().getName()); // Optional additional details
-//
-////            throw new ResponseErrorException(error);
-//        	return CompletableFuture.failedFuture(new ResponseErrorException(error));
-//
-//        }
+    	Util.println("SimulaDebugAdapter.launch: " + args);
+    	String documentUri = (String) args.get("documentUri");
+    	DocumentManager documentManager = DocumentManager.getDocumentManager(URI.create(documentUri));
+    	SimulaExecutor.doRunGenerateJarfile(documentManager, args, true);
+    	Util.println("SimulaDebugAdapter.launch: FINISHED: " + args);
+    	return CompletableFuture.completedFuture(null);
     }
     
     

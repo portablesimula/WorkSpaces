@@ -13,7 +13,6 @@ import org.eclipse.lsp4j.jsonrpc.Launcher;
 import org.eclipse.lsp4j.launch.LSPLauncher;
 import org.eclipse.lsp4j.services.*;
 
-import simula.dap.RunDebugManager;
 import simula.dap.SimulaDebugAdapter;
 import simula.lsp.builder.token.TokenManager;
 import simula.lsp.exec.SimulaExecutor;
@@ -47,13 +46,14 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     public static void main(String[] args) {
     	if(args.length > 1 && args[0].equals("--debugRun")) {
     		LspGlobal.INLINE_CONNECTED = true;
-    		String documentUri = args[1];
-    		IO.println("Simula LSP Server - Debug RUN: " + documentUri);
+    		String documentName = args[1];
+    		IO.println("Simula LSP Server - Debug RUN: " + documentName);
     		
     		DocumentManager.noPopup = true;
-    		RunDebugManager.doOpen(documentUri);
-    		SimulaExecutor.doBuildAndCodeAndRun(URI.create(documentUri), List.of(args));
-    		RunDebugManager.doClose(documentUri);
+    		URI documentUri = URI.create(documentName);
+    		SimulaExecutor.doOpen(documentUri);
+    		SimulaExecutor.doBuildAndCodeAndRun(documentUri, List.of(args));
+    		SimulaExecutor.doClose(documentUri);
     		System.exit(0);
     	}
 //		if(LspGlobal.useDebugConsole && (! LspGlobal.INLINE_CONNECTED) ) {
@@ -224,14 +224,20 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
         ///  'verbose':  The server logs granular execution details,
         ///              full JSON-RPC payload messages, performance metrics, and deep debugging information.
         /// 
+        /// NOTES:
+        ///  • LSP4E client limitation. Eclipse's LanguageClientImpl (used by LSP4E) does not implement logTrace,
+        ///    meaning any $/logTrace notification sent from your server triggers a warning in Eclipse's logs.
+        ///  • LSP specification rules. Per the Language Server Protocol specification, a server is only supposed
+        ///    to send $/logTrace notifications if the client specifically requested tracing (via InitializeParams.getTrace()
+        ///    or a $/setTrace notification with a value other than "off").
+        /// 
+        /// THUS: Set Option.verbose in both cases.
         String trace = params.getTrace();
-        if(trace == null) {
-        	Option.lspTrace = 0;
-        } else switch(trace) {
-	        case TraceValue.Off -> Option.lspTrace = 0;
-	        case TraceValue.Messages -> Option.lspTrace = 1;
-	        case TraceValue.Verbose -> Option.lspTrace = 2;
-        }
+        //if(trace != null) LOG.setTraceLevel(trace);
+		switch(trace) {
+			case TraceValue.Messages: //Option.detailed = true;
+			case TraceValue.Verbose:  Option.verbose = true;
+		}
         
 //        CALL: SimulaCoreInitialize.initiate(...);
         

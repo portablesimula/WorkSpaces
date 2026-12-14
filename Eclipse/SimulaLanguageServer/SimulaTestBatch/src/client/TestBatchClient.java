@@ -65,6 +65,7 @@ public class TestBatchClient implements LanguageClient {
 	/// the server should send window/logMessage notifications.
 	@Override
 	public void logTrace(LogTraceParams params) {
+		IO.println("TestBatchClient.logTrace: " + params.getMessage());
 		throw new UnsupportedOperationException();
 	}
 
