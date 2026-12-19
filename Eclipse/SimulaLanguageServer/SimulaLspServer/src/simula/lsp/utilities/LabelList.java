@@ -14,7 +14,7 @@ import java.lang.classfile.instruction.SwitchCase;
 import java.util.List;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.syntaxClass.SyntaxElement;

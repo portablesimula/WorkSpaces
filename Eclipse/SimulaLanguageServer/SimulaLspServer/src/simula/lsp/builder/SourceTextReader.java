@@ -64,7 +64,7 @@ public class SourceTextReader {
     /// whitespaces but including the newline (LF) at the end of each line.
     /// 
     /// Note: A single character line containing EOF_MARK was added
-    ///       to List<String> sourceLines in DocumentManager.
+    ///       to List<String> sourceLines in LspDocument.
     /// 
     /// @return The next character, or EOF_MARK if the end of the input is reached.
     public int getNext() {

@@ -137,7 +137,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private HiddenSpecification() {
-//		super(documentManager);
+//		super(lspDocument);
 	}
 	
 	@Override

@@ -7,7 +7,7 @@ package simula.lsp.syntaxClass.statement;
 
 import java.lang.classfile.CodeBuilder;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
@@ -126,7 +126,7 @@ public abstract class Statement extends SyntaxElement {
 		    case KeyWord.FOR:		 statement = ForStatement.of(simBuilder); break;
 		    case KeyWord.WHILE:		 statement = WhileStatement.of(simBuilder); break;
 		    case KeyWord.INSPECT:	 statement = ConnectionStatement.of(simBuilder); break;
-		    case KeyWord.SWITCH:	 if(DocumentManager.EXTENSIONS) {
+		    case KeyWord.SWITCH:	 if(LspDocument.EXTENSIONS) {
 		    							 statement = SwitchStatement.of(simBuilder);
 		    						 } break;
 		    case KeyWord.ACTIVATE,

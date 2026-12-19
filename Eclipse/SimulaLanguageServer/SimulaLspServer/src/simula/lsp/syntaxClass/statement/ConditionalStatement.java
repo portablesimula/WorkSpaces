@@ -164,8 +164,8 @@ public final class ConditionalStatement extends Statement {
 	// *** Attribute File I/O
 	// ***********************************************************************************************
 //	/// Default constructor used by Attribute File I/O
-//	private ConditionalStatement(final DocumentManager documentManager) {
-//		super(documentManager);
+//	private ConditionalStatement(final LspDocument lspDocument) {
+//		super(lspDocument);
 //	}
 
 	@Override

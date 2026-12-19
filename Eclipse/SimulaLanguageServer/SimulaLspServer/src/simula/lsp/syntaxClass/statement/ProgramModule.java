@@ -8,7 +8,7 @@ package simula.lsp.syntaxClass.statement;
 import java.io.IOException;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
@@ -83,8 +83,8 @@ public final class ProgramModule extends Statement {
 	/// Returns the relative file name.
 	/// @return the relative file name
 	public String getRelativeAttributeFileName() {
-		if(mainModule.declarationKind==ObjectKind.Class) return(DocumentManager.packetName+"/CLASS.AF");
-		if(mainModule.declarationKind==ObjectKind.Procedure) return(DocumentManager.packetName+"/PROCEDURE.AF");
+		if(mainModule.declarationKind==ObjectKind.Class) return(LspDocument.packetName+"/CLASS.AF");
+		if(mainModule.declarationKind==ObjectKind.Procedure) return(LspDocument.packetName+"/PROCEDURE.AF");
 		else return(null);
 	}
 	  
@@ -178,10 +178,10 @@ public final class ProgramModule extends Statement {
 	/// Parse Simula Program by expecting a Statement.
 	/// @return the Program Statement.
 	private DeclarationScope doParseProgram(SimulaBuilder simBuilder) {
-//		DocumentManager documentManager = this.getDocumentManager();
+//		LspDocument lspDocument = this.getDocumentManager();
 //		SimulaBuilder simBuilder = getSimBuilder();
-//		String sourceName = documentManager.sourceName;
-		String sourceName = simBuilder.documentManager.sourceName;
+//		String sourceName = lspDocument.sourceName;
+		String sourceName = simBuilder.lspDocument.sourceName;
 		BlockDeclaration mainBlock = new MaybeBlockDeclaration(new Identifier(sourceName));
 		
 		mainBlock.isMainModule = true;

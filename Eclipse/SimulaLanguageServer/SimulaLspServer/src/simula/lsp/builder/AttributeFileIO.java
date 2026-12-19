@@ -90,8 +90,8 @@ public final class AttributeFileIO {
 		try (JarFile jarFile = new JarFile(file)) {
 //			JarFileBuilder.listJarFile("AttributeFileIO.readAttributeFile: ", file);
 			
-			simBuilder.documentManager.externalJarFileNames.add(file.toString());
-//			Util.println("AttributeFileIO.readAttributeFile: " + DocumentManager.externalJarFileNames);
+			simBuilder.lspDocument.externalJarFileNames.add(file.toString());
+//			Util.println("AttributeFileIO.readAttributeFile: " + LspDocument.externalJarFileNames);
 			
 			Manifest manifest = jarFile.getManifest();
 			Attributes mainAttributes = manifest.getMainAttributes();
@@ -130,7 +130,7 @@ public final class AttributeFileIO {
 	/// @return false: if the jarFile is already included.
 	public static boolean checkJarFiles(final SimulaBuilder simBuilder, final String jarFileName) {
 //		for(File f:SimulaCompiler.externalJarFiles) if(f.equals(jarFile)) {
-		for(String f:simBuilder.documentManager.externalJarFileNames) if(f.equals(jarFileName)) {
+		for(String f:simBuilder.lspDocument.externalJarFileNames) if(f.equals(jarFileName)) {
 			Util.generalWarning("External already included: "+jarFileName);
 			return(false);
 		}

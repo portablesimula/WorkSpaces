@@ -13,7 +13,7 @@ import java.io.Writer;
 import java.util.Date;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.declaration.BlockDeclaration;
 import simula.lsp.utilities.LOG;
@@ -63,8 +63,8 @@ public final class JavaSourceFileCoder {
 				Util.TRACE("Output: " + javaOutputFile.getCanonicalPath());
 //			writer = new OutputStreamWriter(new FileOutputStream(javaOutputFile), CoreGlobal._CHARSET);
 			writer = new OutputStreamWriter(new FileOutputStream(javaOutputFile));
-			JavaSourceFileCoder.code(simCoder,"package " + DocumentManager.packetName + ";");
-			JavaSourceFileCoder.code(simCoder,"// " + DocumentManager.simulaReleaseID + " Compiled at " + new Date());
+			JavaSourceFileCoder.code(simCoder,"package " + LspDocument.packetName + ";");
+			JavaSourceFileCoder.code(simCoder,"// " + LspDocument.simulaReleaseID + " Compiled at " + new Date());
 			JavaSourceFileCoder.code(simCoder,"import simula.runtime.*;");
 		} catch (IOException e) {
 			throw new RuntimeException("Writing .java output failed", e);
@@ -81,7 +81,7 @@ public final class JavaSourceFileCoder {
 	/// Returns the output file for generated Java code.
 	/// @return the output file for generated Java code
 	public String getClassOutputFileName(final SimulaCoder simCoder) {
-		return (simCoder.tempClassFileDir + "/" + DocumentManager.packetName + '/' + blockDeclaration.getJavaIdentifier() + ".class");
+		return (simCoder.tempClassFileDir + "/" + LspDocument.packetName + '/' + blockDeclaration.getJavaIdentifier() + ".class");
 	}
 
 	/// Close Java output file.
@@ -206,7 +206,7 @@ public final class JavaSourceFileCoder {
 		// RTS_PROGINFO("file.sim","MainProgram",1,4,12,5,14,12,32,14,37,16);
 		StringBuilder s = new StringBuilder();
 		s.append(edIndent() + "public static RTS_PROGINFO _INFO=new RTS_PROGINFO(\"");
-		s.append(simCoder.documentManager.sourceFileName);
+		s.append(simCoder.lspDocument.sourceFileName);
 		s.append("\",\"");
 		s.append(ObjectKind.edit(blockDeclaration.declarationKind) + " " + blockDeclaration.identifierValue());
 		s.append('"');

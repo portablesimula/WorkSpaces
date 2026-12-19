@@ -11,7 +11,8 @@ import org.eclipse.lsp4j.SemanticTokenTypes;
 import org.eclipse.lsp4j.SemanticTokensLegend;
 import org.eclipse.lsp4j.SemanticTokensWithRegistrationOptions;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
+import simula.lsp.DocumentSet;
 import simula.lsp.utilities.Comn;
 import simula.lsp.utilities.KeyWord;
 import simula.lsp.utilities.LOG;
@@ -90,13 +91,13 @@ public class TokenManager {
      }
     
 	public static List<LexToken> getTokenList(URI documentUri) {
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-		return documentManager.getTokenList();
+    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
+		return lspDocument.getTokenList();
 	}
 
 	public static List<Diagnostic> getDiagnostics(URI documentUri) {
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-		return documentManager.getDiagnostics();
+    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
+		return lspDocument.getDiagnostics();
 	}
 
 

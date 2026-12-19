@@ -25,7 +25,7 @@ import java.lang.constant.MethodTypeDesc;
 import java.util.List;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -147,7 +147,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		ProcedureDeclaration proc = new ProcedureDeclaration(null, ObjectKind.Procedure);
 		proc.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		proc.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
-		proc.sourceFileName = simBuilder.documentManager.sourceFileName;
+		proc.sourceFileName = simBuilder.lspDocument.sourceFileName;
 //		proc.OLD_lineNumber = simBuilder.getSourceLineNumber();
 		proc.type = type;
 		if (Option.internal.TRACE_PARSE)
@@ -629,7 +629,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		byte[] bytes = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(ClassHierarchy.getResolver())).build(CD_ThisClass,
 				classBuilder -> {
 					classBuilder
-						.with(SourceFileAttribute.of(simCoder.documentManager.sourceFileName))
+						.with(SourceFileAttribute.of(simCoder.lspDocument.sourceFileName))
 						.withFlags(ClassFile.ACC_PUBLIC + ClassFile.ACC_FINAL + ClassFile.ACC_SUPER)
 						.withSuperclass(RTS.CD.RTS_PROCEDURE);
 					

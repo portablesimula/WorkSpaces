@@ -68,7 +68,7 @@ public class TestBatchLauncher {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-//		DocumentManager.run(URI.create(documentUri), argv);
-		SimulaExecutor.doBuildAndCodeAndRun(URI.create(documentUri), argv);
+//		SimulaExecutor.doBuildAndCodeAndRun(URI.create(documentUri), argv);
+		SimulaExecutor.doCodeAndRun(URI.create(documentUri), argv);
 	}
 }

@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
 import java.lang.constant.ClassDesc;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -109,11 +109,11 @@ public final class ConnectionBlock extends DeclarationScope {
 
 	@Override
 	public Meaning findMeaning(final Identifier identifier) {
-		DocumentManager documentManager = this.getDocumentManager();
+		LspDocument lspDocument = this.getDocumentManager();
 
 		if(Option.internal.TRACE_FIND_MEANING > 0)
 			LOG.trace("ConnectionBlock.findMeaning("+identifierValue()+"): BEGIN Search "+identifierValue());
-		if (classDeclaration == null && documentManager.currentSimBuilder.duringParsing) {
+		if (classDeclaration == null && lspDocument.currentSimBuilder.duringParsing) {
 			return (null); // Still in Pass1(Parser)
 		}
 		Meaning result = null;

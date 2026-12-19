@@ -17,7 +17,7 @@ import java.lang.constant.ClassDesc;
 import java.lang.constant.ConstantDescs;
 import java.lang.constant.MethodTypeDesc;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
@@ -52,7 +52,7 @@ public final class Thunk extends DeclarationScope {
 	/// @param kind the kind code
 	/// @param expr the Thunk expression.
 	private Thunk(final SimulaCoder simCoder, final int kind, final Expression expr) {
-		super(new Identifier(simCoder.documentManager.sourceName + "$THUNK$" + (++OBJECT_SEQU)));
+		super(new Identifier(simCoder.lspDocument.sourceName + "$THUNK$" + (++OBJECT_SEQU)));
 		this.declarationKind = ObjectKind.Thunk;
 		this.kind = kind;
 		this.expr = expr;
@@ -111,7 +111,7 @@ public final class Thunk extends DeclarationScope {
 		byte[] bytes = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(ClassHierarchy.getResolver())).build(CD_ThisClass,
 				classBuilder -> {
 					classBuilder
-						.with(SourceFileAttribute.of(simCoder.documentManager.sourceFileName))
+						.with(SourceFileAttribute.of(simCoder.lspDocument.sourceFileName))
 						.withFlags(ClassFile.ACC_PUBLIC + ClassFile.ACC_SUPER + ClassFile.ACC_FINAL)
 						.withSuperclass(RTS.CD.RTS_NAME)
 						.with(SignatureAttribute.of(ClassSignature.parseFrom("Lsimula/runtime/RTS_NAME<"+Type.toJVMClassType(expr.type,kind)+">;")))

@@ -319,7 +319,7 @@ public final class Constant extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private Constant() {
-//		super(documentManager);
+//		super(lspDocument);
 	}
 
 	@Override

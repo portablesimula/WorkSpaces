@@ -2,7 +2,7 @@ package simula.lsp.coder;
 
 import java.io.IOException;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.transform.ClassFileTransform;
 import simula.lsp.utilities.Option;
@@ -25,7 +25,7 @@ public class ByteCodeEngineering {
 				if (javaClass.mustDoByteCodeEngineering) {
 					String classFileName = javaClass.getClassOutputFileName(simCoder);
 					ClassFileTransform.doRepairSingleByteCode(classFileName,classFileName);
-					if(Option.verbose) Util.println("SimulaCompiler.doByteCodeEngineering: " + simCoder.documentManager.sourceName + ": Class File " + classFileName + " is repaired");
+					if(Option.verbose) Util.println("SimulaCompiler.doByteCodeEngineering: " + simCoder.lspDocument.sourceName + ": Class File " + classFileName + " is repaired");
 				}
 			}
 			if (Option.coder.TRACE_BYTECODE_OUTPUT) {

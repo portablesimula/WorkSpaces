@@ -150,7 +150,7 @@ public final class ProcedureSpecification extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	public ProcedureSpecification() {
-//		super(documentManager);
+//		super(lspDocument);
 	}
 
 	/// Write a ProcedureSpecification.

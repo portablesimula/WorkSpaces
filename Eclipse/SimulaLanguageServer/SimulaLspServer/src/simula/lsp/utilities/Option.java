@@ -7,7 +7,7 @@ package simula.lsp.utilities;
 
 import java.io.File;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 
 /// Compile Time Options.
 /// 
@@ -16,6 +16,7 @@ import simula.lsp.DocumentManager;
 /// 
 /// @author Øystein Myhre Andersen
 public final class Option {
+	public static boolean TESTING_BUILDING = true;
 	public static boolean TESTING_TYPE = true;
 	
 	public static boolean LEX_VERIFY = true;
@@ -135,8 +136,8 @@ public final class Option {
 
 	public static void print(String title) {
 		Util.println("------------  Option.print: " + title + "  ------------");
-		Util.println("DocumentManager.packetName      " + DocumentManager.packetName);
-		Util.println("DocumentManager.simulaRtsLib    " + DocumentManager.simulaRtsLib);
+		Util.println("LspDocument.packetName      " + LspDocument.packetName);
+		Util.println("LspDocument.simulaRtsLib    " + LspDocument.simulaRtsLib);
 		
 //		Util.println("SimulaBuilder.jarFileDir         " + SimulaCoder.jarFileDir);
 //		Util.println("SimulaBuilder.simulaTempDir     " + SimulaCoder.simulaTempDir);
@@ -151,8 +152,8 @@ public final class Option {
 	public static void decodeArguments(String[] argv) {
 //		Util.println("Option.decodeArguments: ");
 		Option.verbose = false;
-		DocumentManager.WARNINGS = true;
-		DocumentManager.EXTENSIONS = true;
+		LspDocument.WARNINGS = true;
+		LspDocument.EXTENSIONS = true;
 
 		// Parse command line arguments.
 		for(int i=0;i<argv.length;i++) {
@@ -160,10 +161,10 @@ public final class Option {
 //			Util.println("Option.decodeArguments: arg: " + arg);
 			switch(arg) {
 				case "--debugRun":      i++; break; // Skip it. Treated by SimulaLanguageServer.main
-				case "-caseSensitive":  DocumentManager.CaseSensitive = true; break;
-				case "-noextension":    DocumentManager.EXTENSIONS = false; break;
-				case "-noPopup":        DocumentManager.noPopup = true; break;
-				case "-nowarn":         DocumentManager.WARNINGS = false; break;
+				case "-caseSensitive":  LspDocument.CaseSensitive = true; break;
+				case "-noextension":    LspDocument.EXTENSIONS = false; break;
+				case "-noPopup":        LspDocument.noPopup = true; break;
+				case "-nowarn":         LspDocument.WARNINGS = false; break;
 				case "-verbose":        Option.verbose = true; break;
 //				case "-version":        printVersion(); break;
 //				case "-select":         setSelectors(argv[++i]); break;	
@@ -175,12 +176,12 @@ public final class Option {
 
 				// Simula Compiler Options:
 				case "-compilerMode":   Option.setCompilerMode(argv[++i]); break;
-				case "-noexec":         DocumentManager.noExecution = true; break;
+				case "-noexec":         LspDocument.noExecution = true; break;
 				case "-keepJava":       Option.internal.keepJava = new File(argv[++i]); break;
 
-				case "-simulaRtsLib":   DocumentManager.simulaRtsLib = new File(argv[++i]); break;
-//				case "-output":         DocumentManager.jarFileDir = new File(argv[++i]); break;
-				case "-extLib":         DocumentManager.extLib = new File(argv[++i]); break;
+				case "-simulaRtsLib":   LspDocument.simulaRtsLib = new File(argv[++i]); break;
+//				case "-output":         LspDocument.jarFileDir = new File(argv[++i]); break;
+				case "-extLib":         LspDocument.extLib = new File(argv[++i]); break;
 				
 			    // Detailed Preferences
 				case "-tracing": Option.internal.TRACING = true; break;
@@ -217,12 +218,12 @@ public final class Option {
 		Option.editorUIScale = "1.0";
 //		Option.selectedTheme = Palette.themeNames[0];
 //		CompilerMode compilerMode=CompilerMode.viaJavaSource;
-//		DocumentManager.compilerMode = DocumentManager.CompilerMode.directClassFiles;
-		DocumentManager.CaseSensitive = false;
+//		LspDocument.compilerMode = LspDocument.CompilerMode.directClassFiles;
+		LspDocument.CaseSensitive = false;
 		Option.verbose = false;
-		DocumentManager.noExecution = false;
-		DocumentManager.WARNINGS = true;
-		DocumentManager.EXTENSIONS = true;
+		LspDocument.noExecution = false;
+		LspDocument.WARNINGS = true;
+		LspDocument.EXTENSIONS = true;
 		
 		Option.internal.InitCompilerOptions();
 	}
@@ -231,9 +232,9 @@ public final class Option {
 	/// @param id the mode String.
 	public static void setCompilerMode(String id) {
 		if(id.equals("viaJavaSource")) {
-			DocumentManager.compileViaJavaSource = true;
+			LspDocument.compileViaJavaSource = true;
 		} else if(id.equals("directClassFiles")) {
-			DocumentManager.compileViaJavaSource = false;
+			LspDocument.compileViaJavaSource = false;
 		}
 	}
 

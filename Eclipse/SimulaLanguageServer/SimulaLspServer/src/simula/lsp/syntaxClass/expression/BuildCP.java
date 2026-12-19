@@ -9,7 +9,7 @@ import java.lang.constant.ClassDesc;
 import java.lang.constant.MethodTypeDesc;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -155,7 +155,7 @@ public class BuildCP {
 			} else beforeDot.buildEvaluation(simCoder, null, codeBuilder);
 		} else beforeDot.buildEvaluation(simCoder, null, codeBuilder);
 		// PUSH Parameter values onto the stack
-		checkForExtraParameter(simCoder.documentManager, variable);
+		checkForExtraParameter(simCoder.lspDocument, variable);
 		if(variable.checkedParams != null) for(Expression par:variable.checkedParams) {
 			par.buildEvaluation(simCoder, null, codeBuilder);
 		}
@@ -180,7 +180,7 @@ public class BuildCP {
 			callRemoteStandardProcedure(simCoder, inspectedVariable, pro, variable, codeBuilder);
 		} else {
 			// PUSH Parameter values onto the stack
-			boolean xpar = checkForExtraParameter(simCoder.documentManager, variable);
+			boolean xpar = checkForExtraParameter(simCoder.lspDocument, variable);
 			boolean withFollowSL = meaning.declaredIn.buildCTX(codeBuilder);
 			if(withFollowSL) codeBuilder.checkcast(meaning.declaredIn.getClassDesc());
 			if (variable.checkedParams != null) {
@@ -244,7 +244,7 @@ public class BuildCP {
 	/// Check for Extra Parameter sourceLineNumber
 	/// @param variable the variable
 	/// @return true: if extra parameter 'sourceLineNumber' is pushed.
-	private static boolean checkForExtraParameter(final DocumentManager documentManager, final VariableExpression variable) {
+	private static boolean checkForExtraParameter(final LspDocument lspDocument, final VariableExpression variable) {
 		Identifier id = variable.identifier;
 		if (id.equalsIgnoreCase("detach")) {
 			variable.checkedParams = new Vector<Expression>();

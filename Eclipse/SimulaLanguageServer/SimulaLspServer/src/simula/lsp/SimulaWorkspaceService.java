@@ -89,8 +89,8 @@ public class SimulaWorkspaceService implements WorkspaceService {
 		Util.println("\n\n\nSimulaWorkspaceService.doRun: " + args);	
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
 		Util.println("SimulaWorkspaceService.doRun: documentUri=" + documentUri);
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
-    	SimulaExecutor.doRunGenerateJarfile(documentManager, args, false);
+    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
+    	SimulaExecutor.doRunGenerateJarfile(lspDocument, args, false);
 	}
     
 	private static void doCoding(List<Object> args) throws URISyntaxException {
@@ -99,7 +99,7 @@ public class SimulaWorkspaceService implements WorkspaceService {
 		URI documentUri = new URI(((JsonPrimitive) args.get(1)).getAsString());
 //		URI documentUri = new URI(args.get(1).toString());
 		Util.println("SimulaWorkspaceService.doCoding: documentUri=" + documentUri);
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(documentUri);
+    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
 
 		// Parse remaining command line arguments.
     	String simulaRtsLib = "UNDEFINED_RTS_LIB";
@@ -126,7 +126,7 @@ public class SimulaWorkspaceService implements WorkspaceService {
             }
 		}
         
-        File sourceFileDir = documentManager.sourceFileDir;
+        File sourceFileDir = lspDocument.sourceFileDir;
         SimulaCoder.RTOption_USER_DIR = sourceFileDir.getAbsolutePath();
         
         LOG.info("SimulaWorkspaceService.doCoding: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
@@ -135,16 +135,16 @@ public class SimulaWorkspaceService implements WorkspaceService {
         LOG.info("SimulaWorkspaceService.doCoding: simulaRtsLib:  " + simulaRtsLib);
         LOG.info("SimulaWorkspaceService.doCoding: sourceFileDir: " + sourceFileDir);
         
-        DocumentManager.simulaRtsLib = new File(simulaRtsLib);
-        LOG.info("SimulaWorkspaceService.doCoding: DocumentManager.simulaRtsLib: " + DocumentManager.simulaRtsLib);
+        LspDocument.simulaRtsLib = new File(simulaRtsLib);
+        LOG.info("SimulaWorkspaceService.doCoding: LspDocument.simulaRtsLib: " + LspDocument.simulaRtsLib);
 
-//        documentManager.doCodingAndGenerateJarfile();
-//    	SimulaBuilder simBuilder = documentManager.doBuilding();
+//        lspDocument.doCodingAndGenerateJarfile();
+//    	SimulaBuilder simBuilder = lspDocument.doBuilding();
 //		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
 //    	if(simBuilder.nErrors != 0)
 //    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
     	
-    	SimulaCoder simCoder = documentManager.doCoding();
+    	SimulaCoder simCoder = lspDocument.doCoding();
 		Util.println("SimulaWorkspaceService.doCoding: simCoder DONE: nErrors=" + simCoder.nErrors);
     	if(simCoder.nErrors != 0)
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");

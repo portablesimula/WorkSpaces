@@ -19,7 +19,7 @@ import java.lang.constant.MethodTypeDesc;
 import java.util.Iterator;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -192,8 +192,8 @@ public class ClassDeclaration extends BlockDeclaration {
 		ClassDeclaration cls = new ClassDeclaration(null);
 		cls.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		cls.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
-//		cls.sourceFileName = simBuilder.documentManager.documentUri;
-		cls.sourceFileName = simBuilder.documentManager.getDocumentPath().toString();
+//		cls.sourceFileName = simBuilder.lspDocument.documentUri;
+		cls.sourceFileName = simBuilder.lspDocument.getDocumentPath().toString();
 		if(identifier != null) cls.prefix = identifier;
 		cls.declaredIn.hasLocalClasses = true;
 		if (cls.prefix == null)
@@ -1115,7 +1115,7 @@ public class ClassDeclaration extends BlockDeclaration {
 		byte[] bytes = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(ClassHierarchy.getResolver())).build(CD_ThisClass,
 				classBuilder -> {
 					classBuilder
-						.with(SourceFileAttribute.of(simCoder.documentManager.sourceFileName))
+						.with(SourceFileAttribute.of(simCoder.lspDocument.sourceFileName))
 						.withFlags(ClassFile.ACC_PUBLIC + ClassFile.ACC_SUPER)
 						.withSuperclass(CD_SuperClass);
 	

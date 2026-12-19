@@ -3,7 +3,7 @@ package simula.lsp.builder.token;
 import org.eclipse.lsp4j.Position;
 import org.eclipse.lsp4j.Range;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.utilities.Util;
@@ -25,9 +25,9 @@ public class LexTokenRange {
 		this.lastParserToken = lastParserToken;
 	}
 
-	public DocumentManager getDocumentManager() {
+	public LspDocument getDocumentManager() {
 		if(firstParserToken == null) return null;
-		return firstParserToken.simBuilder.documentManager;
+		return firstParserToken.simBuilder.lspDocument;
 	}
 	
 	public SimulaBuilder getSimBuilder() {
@@ -37,7 +37,7 @@ public class LexTokenRange {
 
 	public SimulaCoder getSimCoder() {
 		if(firstParserToken == null) return null;
-		return firstParserToken.simBuilder.documentManager.currentSimCoder;
+		return firstParserToken.simBuilder.lspDocument.currentSimCoder;
 	}
 
 	public void setFirstParserToken(LexToken lexToken) {

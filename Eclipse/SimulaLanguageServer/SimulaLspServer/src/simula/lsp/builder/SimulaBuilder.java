@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.eclipse.lsp4j.Diagnostic;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.SimpleString;
 import simula.lsp.builder.token.TokenManager;
@@ -22,12 +22,12 @@ import simula.lsp.utilities.Util;
 
 public class SimulaBuilder {
 
-	final public DocumentManager documentManager;
+	final public LspDocument lspDocument;
 	
     public SimulaLexer lexer;
 //	public List<String> sourceLines;
     
-//    public DocumentManager simulaCompiler;
+//    public LspDocument simulaCompiler;
     
 	/// Compiler state: True while Parsing
 	public boolean duringParsing;
@@ -50,8 +50,8 @@ public class SimulaBuilder {
 	public List<LexToken> lexTokenList;
 	public List<Integer> semTokenList;
 	
-	public SimulaBuilder(DocumentManager documentManager) {
-		this.documentManager = documentManager;
+	public SimulaBuilder(LspDocument lspDocument) {
+		this.lspDocument = lspDocument;
     	// INIT:
 		this.nErrors = 0;
     	this.diagnostics  = new ArrayList<>();
@@ -63,7 +63,7 @@ public class SimulaBuilder {
 		File desktop = new File(System.getProperty("user.home"), "Desktop");
 		if (Option.verbose) {
 			// https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html
-			Util.println("------------  SIMULA ENVIRONMENT SUMMARY  ------------");
+			Util.println("------------ NEW SimulaBuilder:  SIMULA ENVIRONMENT SUMMARY  ------------");
 			Util.println("Java Home            " + System.getProperty("java.home"));
 			Util.println("User Home            " + System.getProperty("user.home"));
 			Util.println("Working Directory    " + System.getProperty("user.dir"));
@@ -84,18 +84,24 @@ public class SimulaBuilder {
 			// This will list the current system properties
 			// System.getProperties().list(System.out);
 
-			Util.println("------------  SIMULA VARIABLES SUMMARY  ------------");
-			Util.println("DocumentManager.sourceFileName     " + documentManager.documentUri);
-			Util.println("DocumentManager.sourceFileDir   " + documentManager.sourceFileDir);
-			Util.println("DocumentManager.documentVersion " + documentManager.documentVersion);
+			Util.println("------------ NEW SimulaBuilder:  SIMULA VARIABLES SUMMARY  ------------");
+			Util.println("LspDocument.sourceFileName     " + lspDocument.documentUri);
+			Util.println("LspDocument.sourceFileDir   " + lspDocument.sourceFileDir);
+			Util.println("LspDocument.documentVersion " + lspDocument.documentVersion);
 
 			Option.print(" SIMULA VARIABLES SUMMARY");
+			
+			Util.println("NEW SimulaBuilder: DONE\n\n");
 		}
 	}
 	
 	public void doBuilding() {
+		if (Option.verbose) Util.println("SimulaBuilder.doBuilding: BEGIN");
 		boolean builderTerminateNormally = this.doParsing(this);
-		List<String> sourceLines = documentManager.sourceLines;
+		if(Option.TESTING_BUILDING) {
+			if(! diagnostics.isEmpty() ) builderTerminateNormally = false;
+		}
+		List<String> sourceLines = lspDocument.sourceLines;
 		
 		boolean TESTING = false;//true;
 		
@@ -114,15 +120,19 @@ public class SimulaBuilder {
 		
 		if(builderTerminateNormally) {	
 			this.doChecking();
-		} else {
-			Util.IERR("");
+//		} else {
+//			Util.IERR("");
 		}
     	this.semTokenList = TokenManager.generateSemanticTokens(sourceLines, lexTokenList);
 		if(Option.LEX_VERIFY) {
 			TokenManager.tokenListVerifyer(sourceLines, semTokenList);
 		}
-//		Util.IERR("STOP HER INTILL VIDERE: BYGG og CHECK SemTokenList ??");	
-		documentManager.publishDiagnostics(diagnostics);
+		if(Option.verbose)
+			Util.println("SimulaBuilder.doBuilding: DONE: nErrors=" + nErrors);
+
+		
+		if(! Option.TESTING_BUILDING)
+			lspDocument.publishDiagnostics(diagnostics);
 	}
 
 	// ***************************************************************
@@ -130,7 +140,7 @@ public class SimulaBuilder {
 	// ***************************************************************
 	public boolean doParsing(SimulaBuilder simBuilder) {
 		boolean builderTerminateNormally = false;
-		documentManager.currentSimBuilder.duringParsing = true;
+		lspDocument.currentSimBuilder.duringParsing = true;
     	LOG.trace("SimulaBuilder.doParsing: BEGIN");
     	
         // Do the actual Building
@@ -161,11 +171,11 @@ public class SimulaBuilder {
 	public void doChecking() {
 		if (Option.internal.TRACING)
 			Util.println("BEGIN Semantic Checker");
-		documentManager.currentSimBuilder.duringParsing = false;
-		documentManager.currentSimBuilder.duringChecking = true;
+		lspDocument.currentSimBuilder.duringParsing = false;
+		lspDocument.currentSimBuilder.duringChecking = true;
     	LOG.trace("SimulaBuilder.doChecking: BEGIN");
 		StandardClass.ENVIRONMENT.doChecking();
-		ProgramModule programModule = documentManager.currentSimBuilder.syntaxTree;
+		ProgramModule programModule = lspDocument.currentSimBuilder.syntaxTree;
 		programModule.doChecking();
 		
 //		programModule.doChecking();
@@ -174,15 +184,15 @@ public class SimulaBuilder {
 			if (Option.internal.TRACE_CHECKER_OUTPUT && programModule != null)
 				programModule.print(0);
 		}
-		if(Option.verbose) Util.println("SimulaBuilder.doChecking: " + documentManager.currentSimBuilder.documentManager.sourceName + ": Semantic Checker completed");
-		documentManager.currentSimBuilder.duringChecking = false;
+		if(Option.verbose) Util.println("SimulaBuilder.doChecking: " + lspDocument.currentSimBuilder.lspDocument.sourceName + ": Semantic Checker completed");
+		lspDocument.currentSimBuilder.duringChecking = false;
 		if(Option.internal.PRINT_SYNTAX_TREE > 0) {
 			Util.println("\nSimulaCompiler.doCompile: =========== Resulting Syntax Tree after Checking ================");
 			programModule.printTree(1);
 		}
 		
 		if (nErrors > 0) {
-			String msg="Compiler terminate " + documentManager.sourceName + " after " + nErrors + " errors during semantic checking";
+			String msg="Compiler terminate " + lspDocument.sourceName + " after " + nErrors + " errors during semantic checking";
 //			Thread.dumpStack();
 			Util.println(msg);
 //			Thread.dumpStack();

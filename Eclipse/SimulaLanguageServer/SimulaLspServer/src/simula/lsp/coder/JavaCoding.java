@@ -6,7 +6,7 @@ import java.util.Vector;
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Option;
@@ -17,8 +17,8 @@ public class JavaCoding {
 	/// Call Java compiler 'javac'
 	/// @throws IOException if something went wrong.
 	static void doCallJavaCompiler(SimulaCoder simCoder) throws IOException {
-		String classPath = DocumentManager.simulaRtsLib.toString();
-		File rtsLib = new File(DocumentManager.simulaRtsLib, "simula/runtime");
+		String classPath = LspDocument.simulaRtsLib.toString();
+		File rtsLib = new File(LspDocument.simulaRtsLib, "simula/runtime");
 		boolean rtsExist = rtsLib.exists();
 		boolean rtsCread = rtsLib.canRead();
 		if (!(rtsExist && rtsCread)) {
@@ -55,7 +55,7 @@ public class JavaCoding {
 				Util.println(javaClass.getClassOutputFileName(simCoder));
 //			list(SimulaCoder.tempClassFileDir);
 		}
-		if(Option.verbose) Util.println("JavaCoding.doCompile: " + simCoder.documentManager.sourceName + ": Class Files Generated - From Java Source");
+		if(Option.verbose) Util.println("JavaCoding.doCompile: " + simCoder.lspDocument.sourceName + ": Class Files Generated - From Java Source");
 		if (exitValue != 0) {
 			Util.generalError("Java " + msg + " Compiler returns exit=" + exitValue + "\n");
 			Util.println("\nCompiler terminated after error(s) during Java Compilation");
@@ -70,7 +70,7 @@ public class JavaCoding {
 	/// @return return value from the Java compiler
 	/// @throws IOException if something went wrong
 	private static int callJavaSystemCompiler(final SimulaCoder simCoder, final JavaCompiler compiler, final String classPath) throws IOException {
-//    	Util.println("JavaCoding.callJavaSystemCompiler: sourceFileDir=" + documentManager.sourceFileDir);
+//    	Util.println("JavaCoding.callJavaSystemCompiler: sourceFileDir=" + lspDocument.sourceFileDir);
 //    	Util.println("JavaCoding.callJavaSystemCompiler: jarFileDir=" + SimulaCoder.jarFileDir);
 //    	Util.println("JavaCoding.callJavaSystemCompiler: tempClassFileDir=" + SimulaCoder.tempClassFileDir);
 //    	Util.println("JavaCoding.callJavaSystemCompiler: tempClassFileDir=" + JavaCoding.simulaRtsLib);
@@ -96,13 +96,13 @@ public class JavaCoding {
 		}
 		
 
-		String rtsLib = DocumentManager.simulaRtsLib.toString();
+		String rtsLib = LspDocument.simulaRtsLib.toString();
 		clazzPath = clazzPath + ';' + rtsLib;
 		arguments.add("-classpath");
 		arguments.add(clazzPath);
 		arguments.add("-d");
 		arguments.add(simCoder.tempClassFileDir.toString()); // Specifies output directory.
-		if (!DocumentManager.WARNINGS)
+		if (!LspDocument.WARNINGS)
 			arguments.add("-nowarn");
 		for (JavaSourceFileCoder javaClass : simCoder.javaSourceFileCoders)
 			arguments.add(javaClass.javaOutputFile.toString()); // Add .java Files
@@ -132,14 +132,14 @@ public class JavaCoding {
 		if (Option.internal.TRACING)
 			Util.println("JavaCoding.callJavacCompiler: classPath=\"" + classPath + "\"");
 		String clazzPath = simCoder.tempClassFileDir.toString();
-		String rtsLib = DocumentManager.simulaRtsLib.toString();
+		String rtsLib = LspDocument.simulaRtsLib.toString();
 		clazzPath = clazzPath + ';' + rtsLib;
 		cmds.add("-classpath");
 		cmds.add(clazzPath);
 
 		cmds.add("-d");
 		cmds.add(simCoder.tempClassFileDir.toString()); // Specifies output directory.
-		if (!DocumentManager.WARNINGS)
+		if (!LspDocument.WARNINGS)
 			cmds.add("-nowarn");
 		for (JavaSourceFileCoder javaClass : simCoder.javaSourceFileCoders) {
 			cmds.add(javaClass.javaOutputFile.toString()); // Add .java Files

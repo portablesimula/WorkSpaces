@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 
 import org.eclipse.lsp4j.Range;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -93,7 +93,7 @@ import simula.lsp.utilities.Util;
 public abstract class SyntaxElement {
 
 	/// The associated Document Manager
-//	public final DocumentManager documentManager;
+//	public final LspDocument lspDocument;
 	
 	/// Not present for System or External modules
 	public LexTokenRange tokenRange;
@@ -114,7 +114,7 @@ public abstract class SyntaxElement {
 		tokenRange = new LexTokenRange();
 	}
 	
-	public DocumentManager getDocumentManager() {
+	public LspDocument getDocumentManager() {
 		if(tokenRange == null) return null;
 		return tokenRange.getDocumentManager();
 	}

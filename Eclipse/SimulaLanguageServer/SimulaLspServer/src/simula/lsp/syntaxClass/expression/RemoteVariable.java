@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.classfile.constantpool.FieldRefEntry;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.token.Identifier;
@@ -118,7 +118,7 @@ public final class RemoteVariable extends Expression {
 			if(objType.keyWord != Type.T_UNDEF)
 				Util.diagnosticError(obj, "Object Expression (" + obj + ") is not a ref() type");
 		} else if (qual.hasLocalClasses) {
-			if (DocumentManager.EXTENSIONS)
+			if (LspDocument.EXTENSIONS)
 				 Util.warning(obj, "Illegal remote access into object of class with local classes.");
 			else Util.diagnosticError(obj, "Illegal remote access into object of class with local classes.");
 		}

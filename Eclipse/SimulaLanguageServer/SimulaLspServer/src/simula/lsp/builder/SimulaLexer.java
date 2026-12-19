@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.CharacterConst;
 import simula.lsp.builder.token.CommentToken;
 import simula.lsp.builder.token.Identifier;
@@ -84,7 +84,7 @@ public final class SimulaLexer {
 	/// @param editorMode true: delivers tokens to the SimulaEditor
 	public SimulaLexer(final SimulaBuilder simBuilder) {
 		this.simBuilder = simBuilder;
-		this.sourceLines = simBuilder.documentManager.sourceLines;
+		this.sourceLines = simBuilder.lspDocument.sourceLines;
 		this.reader = new SourceTextReader(sourceLines);
 		LspGlobal.sourceLineNumber=1;
 	}
@@ -299,7 +299,7 @@ public final class SimulaLexer {
 	private LexToken scanIdentifier() {
 		String name=scanName();
 	    if(Option.internal.TRACE_LEXER > 0) Util.TRACE("scanIdentifier: name=\""+name+"\"");
-	    String ident=(DocumentManager.CaseSensitive)?name:name.toLowerCase();
+	    String ident=(LspDocument.CaseSensitive)?name:name.toLowerCase();
 	    switch(Character.toLowerCase(ident.charAt(0))) {
 	        case 'a':
 		        if(ident.equals("abstract"))	 return(javaKeyword(name)); // Java KeyWord

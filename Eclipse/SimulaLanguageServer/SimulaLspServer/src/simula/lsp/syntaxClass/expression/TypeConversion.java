@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
 import java.lang.constant.MethodTypeDesc;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.token.Identifier;
@@ -121,7 +121,7 @@ public final class TypeConversion extends Expression {
 				Constant c=new Constant(toType, val); c.doChecking();
 				return(c);
 			}
-			if(! DocumentManager.compileViaJavaSource) {
+			if(! LspDocument.compileViaJavaSource) {
 				if(toType instanceof OverLoad otp) {
 					return (new TypeConversion(otp.type[0], expression));
 				}				
@@ -138,7 +138,7 @@ public final class TypeConversion extends Expression {
 	private static boolean testCastNeccessary(final Type toType, final Expression expression) {
 		if (toType == null)	return false;
 		if(expression instanceof MissingExpression) return false;
-		if(! DocumentManager.compileViaJavaSource) {
+		if(! LspDocument.compileViaJavaSource) {
 			if(toType instanceof OverLoad otp) {
 				if(!otp.contains(expression.type)) {
 					return(true); // Ad'Hoc
@@ -224,7 +224,7 @@ public final class TypeConversion extends Expression {
 					case Type.T_INTEGER: codeBuilder.i2f(); break;
 					case Type.T_LONG_REAL: codeBuilder.d2f(); break;
 					default:
-						if((! DocumentManager.compileViaJavaSource) && fromType instanceof OverLoad otp) {
+						if((! LspDocument.compileViaJavaSource) && fromType instanceof OverLoad otp) {
 							if(!otp.contains(Type.Real)) Util.IERR();
 						} else if (fromType.keyWord != Type.T_REAL) Util.IERR();
 				} break;
@@ -234,7 +234,7 @@ public final class TypeConversion extends Expression {
 					case Type.T_INTEGER: codeBuilder.i2d(); break;
 					case Type.T_REAL: codeBuilder.f2d(); break;
 					default:
-						if((! DocumentManager.compileViaJavaSource) && fromType instanceof OverLoad otp) {
+						if((! LspDocument.compileViaJavaSource) && fromType instanceof OverLoad otp) {
 							if(!otp.contains(Type.LongReal)) Util.IERR();
 						} else if (fromType.keyWord != Type.T_LONG_REAL) Util.IERR();
 				}
@@ -256,7 +256,7 @@ public final class TypeConversion extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private TypeConversion() {
-//		super(documentManager);
+//		super(lspDocument);
 	}
 
 	@Override

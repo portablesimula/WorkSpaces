@@ -35,7 +35,6 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     public ClientCapabilities clientCapabilities;
 
     
-    
     public SimulaLanguageServer() {
         this.textDocumentService = new SimulaTextDocumentService(this);
         this.workspaceService = new SimulaWorkspaceService();
@@ -49,10 +48,10 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     		String documentName = args[1];
     		IO.println("Simula LSP Server - Debug RUN: " + documentName);
     		
-    		DocumentManager.noPopup = true;
+    		LspDocument.noPopup = true;
     		URI documentUri = URI.create(documentName);
     		SimulaExecutor.doOpen(documentUri);
-    		SimulaExecutor.doBuildAndCodeAndRun(documentUri, List.of(args));
+    		SimulaExecutor.doCodeAndRun(documentUri, List.of(args));
     		SimulaExecutor.doClose(documentUri);
     		System.exit(0);
     	}

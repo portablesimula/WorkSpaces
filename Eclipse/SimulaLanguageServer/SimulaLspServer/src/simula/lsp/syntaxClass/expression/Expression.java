@@ -101,8 +101,8 @@ public abstract class Expression extends SyntaxElement {
 	public SyntaxElement backLink;
 
 	/// Expression.
-//	public Expression(final DocumentManager documentManager){
-//		super(documentManager);
+//	public Expression(final LspDocument lspDocument){
+//		super(lspDocument);
 //	}
 	
 	/// Expect expression.

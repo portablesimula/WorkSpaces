@@ -76,8 +76,8 @@ public final class MissingExpression extends Expression {
 	// *** Attribute File I/O
 	// ***********************************************************************************************
 //	/// Default constructor used by Attribute File I/O
-//	private MissingExpression(final DocumentManager documentManager) {
-//		super(documentManager);
+//	private MissingExpression(final LspDocument lspDocument) {
+//		super(lspDocument);
 //	}
 
 	@Override

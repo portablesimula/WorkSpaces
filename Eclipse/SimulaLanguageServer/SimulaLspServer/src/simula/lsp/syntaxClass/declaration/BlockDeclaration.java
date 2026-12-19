@@ -307,7 +307,7 @@ public abstract class BlockDeclaration extends DeclarationScope {
     	//	 RTS_UTIL.RUN_STM(new adHoc04(_CTX));
     	// } // End of main
 //    	String progid = this.externalIdent;
-    	String progid = simCoder.documentManager.sourceFileName;
+    	String progid = simCoder.lspDocument.sourceFileName;
 		JavaSourceFileCoder.code(simCoder,"");
 		JavaSourceFileCoder.code(simCoder,"public static void main(String[] args) {");
 		JavaSourceFileCoder.debug(simCoder,"//System.setProperty(\"file.encoding\",\"UTF-8\");");
@@ -533,7 +533,7 @@ public abstract class BlockDeclaration extends DeclarationScope {
 		// RTS_UTIL.BPRG(progid, argv);
 		codeBuilder
 //			.ldc(pool.stringEntry(this.externalIdent))
-			.ldc(pool.stringEntry(simCoder.documentManager.sourceFileName))
+			.ldc(pool.stringEntry(simCoder.lspDocument.sourceFileName))
 			.aload(0); // argv
 		RTS.invokestatic_UTIL_BPRG(codeBuilder);
 		

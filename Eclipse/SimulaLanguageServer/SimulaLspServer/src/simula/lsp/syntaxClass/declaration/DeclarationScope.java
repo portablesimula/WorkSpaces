@@ -12,7 +12,7 @@ import java.lang.classfile.CodeBuilder;
 import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.constant.ClassDesc;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.utilities.DeclarationList;
@@ -169,8 +169,8 @@ public abstract class DeclarationScope extends Declaration  {
 //				Util.println("DeclarationScope.findMeaning: Undefined variable: " + identifierValue());
 //				Util.error("Undefined variable: " + identifierValue());
 //			}
-			if(DocumentManager.CaseSensitive) {
-				DocumentManager.WARNINGS = true;
+			if(LspDocument.CaseSensitive) {
+				LspDocument.WARNINGS = true;
 				Util.warning(this, "Undefined variable: " + identifierValue() + "  Could be because SimulaCompiler.CaseSensitive == true");
 			}
 			UndefinedDeclaration undef = new UndefinedDeclaration(this, identifier);
@@ -440,7 +440,7 @@ public abstract class DeclarationScope extends Declaration  {
     /// @throws IOException if something went wrong
     protected void writeClassFile(final SimulaCoder simCoder, final byte[] bytes) throws IOException {
     	if(bytes != null) {
-    		String entryName = DocumentManager.packetName + "/" + externalIdent + ".class";
+    		String entryName = LspDocument.packetName + "/" + externalIdent + ".class";
     		String fileName = simCoder.tempClassFileDir.toString() + '/' + entryName;
 //    		Util.println("DeclarationScope.writeClassFile: " + entryName);
 //    		Util.println("DeclarationScope.writeClassFile: " + fileName);
@@ -456,7 +456,7 @@ public abstract class DeclarationScope extends Declaration  {
     /// @param bytes the classFile bytes.
     /// @throws IOException if something went wrong.
 	private void listGeneratedClassFile(final SimulaCoder simCoder, final byte[] bytes) throws IOException {
-        File outputFile = new File(simCoder.tempClassFileDir + "\\" + DocumentManager.packetName + "\\" + externalIdent + ".class");
+        File outputFile = new File(simCoder.tempClassFileDir + "\\" + LspDocument.packetName + "\\" + externalIdent + ".class");
         outputFile.getParentFile().mkdirs();
         try (FileOutputStream oupt = new FileOutputStream(outputFile)) {
 			oupt.write(bytes); //oupt.flush(); oupt.close();

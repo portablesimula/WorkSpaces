@@ -27,7 +27,7 @@ import java.util.jar.JarInputStream;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeFileIO;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.syntaxClass.declaration.ClassDeclaration;
@@ -96,7 +96,7 @@ public class JarFileBuilder {
 		String programID = programModule.getIdentifier().tokenText;
 		if (Option.internal.TRACING)
 			Util.println("BEGIN Create .jar File: " + programID);
-		outputJarFile = new File(simCoder.documentManager.jarFileDir, programID + ".jar");
+		outputJarFile = new File(simCoder.lspDocument.jarFileDir, programID + ".jar");
 		outputJarFile.getParentFile().mkdirs();
 
 		if(outputJarFile.exists()) {
@@ -105,13 +105,13 @@ public class JarFileBuilder {
 		}
 
 		Manifest manifest = new Manifest();
-		String packetName = DocumentManager.packetName;
+		String packetName = LspDocument.packetName;
 		mainEntry = packetName + '/' + programID;
 		mainEntry = mainEntry.replace('/', '.');
 		if (Option.internal.TRACING)
 			Util.println("Output " + outputJarFile + " MANIFEST'mainEntry=\"" + mainEntry + "\"");
 		manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, "1.0");
-		manifest.getMainAttributes().putValue("Created-By", DocumentManager.simulaReleaseID + " (Portable Simula)");
+		manifest.getMainAttributes().putValue("Created-By", LspDocument.simulaReleaseID + " (Portable Simula)");
 		if (programModule.isExecutable()) {
 			manifest.getMainAttributes().put(Attributes.Name.MAIN_CLASS, mainEntry);
 		} else {
@@ -122,7 +122,7 @@ public class JarFileBuilder {
 		jarOutputStream = new JarOutputStream(new FileOutputStream(outputJarFile), manifest);
 		if(TESTING) Util.println("JarFileBuilder.open: "+jarOutputStream);
 		
-		if(! simCoder.documentManager.compileViaJavaSource) {
+		if(! simCoder.lspDocument.compileViaJavaSource) {
 			// Add initial entry: 
 			String entryName = packetName + '/';
 			writeEntryToJarOutput(entryName, null);
@@ -149,14 +149,14 @@ public class JarFileBuilder {
 		Util.println("JarFileBuilder.close: BEGIN: ");
 		if(TESTING) {
 			Util.println("JarFileBuilder.close: BEGIN: ");
-	    	Util.doListDirectory("JarFileBuilder.close: BEGIN: ", ""+simCoder.tempClassFileDir + "/" + DocumentManager.packetName);
+	    	Util.doListDirectory("JarFileBuilder.close: BEGIN: ", ""+simCoder.tempClassFileDir + "/" + LspDocument.packetName);
 		}
-		writeFileToJarFile(new File(simCoder.tempClassFileDir, DocumentManager.packetName), simCoder.tempClassFileDir.toString().length());			
+		writeFileToJarFile(new File(simCoder.tempClassFileDir, LspDocument.packetName), simCoder.tempClassFileDir.toString().length());			
 		if (programModule.isExecutable()) {
 			if(TESTING) Util.println("JarFileBuilder.close: Executable "+programModule);
 			// Add the Runtime System
-			File rtsHome = new File(DocumentManager.simulaRtsLib, "simula/runtime");
-			writeFileToJarFile(rtsHome, DocumentManager.simulaRtsLib.toString().length());
+			File rtsHome = new File(LspDocument.simulaRtsLib, "simula/runtime");
+			writeFileToJarFile(rtsHome, LspDocument.simulaRtsLib.toString().length());
 		} else {
 			String id = programModule.getIdentifier().value;
 			String kind = (programModule.mainModule instanceof ClassDeclaration) ? "Class " : "Procedure ";
@@ -166,12 +166,12 @@ public class JarFileBuilder {
         
         jarOutputStream.close();
 		if(TESTING) Util.println("JarFileBuilder.close: "+jarOutputStream);
-		if(Option.verbose) Util.println("JarFileBuilder.close: " + simCoder.documentManager.sourceName + ": JarFile " + outputJarFile);
+		if(Option.verbose) Util.println("JarFileBuilder.close: " + simCoder.lspDocument.sourceName + ": JarFile " + outputJarFile);
 		
 		if(TESTING) {
 			Util.println("JarFileBuilder.close: END: ");
 			listJarFile("JarFileBuilder.close: END: ", outputJarFile);
-	    	Util.doListDirectory("JarFileBuilder.close: END: ", ""+simCoder.tempClassFileDir + "/" + DocumentManager.packetName);
+	    	Util.doListDirectory("JarFileBuilder.close: END: ", ""+simCoder.tempClassFileDir + "/" + LspDocument.packetName);
 		}
 
 		Util.println("JarFileBuilder.close: END Create .jar File: " + outputJarFile);
@@ -190,7 +190,7 @@ public class JarFileBuilder {
 			LOOP2:while ((entry = jarInputStream.getNextJarEntry()) != null) {
 
 				String entryName = entry.getName();
-				if (!entryName.startsWith(DocumentManager.packetName)) continue LOOP2;
+				if (!entryName.startsWith(LspDocument.packetName)) continue LOOP2;
 				if (!entryName.endsWith(".class"))				      continue LOOP2;
 
 				// Write entry to tempClassFileDir
@@ -243,21 +243,21 @@ public class JarFileBuilder {
 	/// @param externalIdentifier the external identifier if any
 	/// @return the resulting File or null
 	public static File findJarFile(final SimulaBuilder simBuilder, final String identifier, final String externalIdentifier) {
-		DocumentManager documentManager = simBuilder.documentManager;
+		LspDocument lspDocument = simBuilder.lspDocument;
 		File jarFile = null;
 		try {
 			if (externalIdentifier == null || externalIdentifier.length() == 0) {
 				// If present search extLib
-				if (documentManager.extLib != null) {
-					jarFile = new File(documentManager.extLib, identifier + ".jar");
+				if (lspDocument.extLib != null) {
+					jarFile = new File(lspDocument.extLib, identifier + ".jar");
 					if (jarFile.exists()) {
 //						Util.println("JarFileBuilder.findJarFile: FOUND in extlib: " + jarFile);
 						return (jarFile);
 					}
 //					Util.println("JarFileBuilder.findJarFile: NOT FOUND in extlib: " + jarFile);
 				}
-				jarFile = new File(documentManager.jarFileDir, identifier + ".jar");
-//				Util.println("JarFileBuilder.findJarFile: SimulaCoder.jarFileDir: " + documentManager.jarFileDir);
+				jarFile = new File(lspDocument.jarFileDir, identifier + ".jar");
+//				Util.println("JarFileBuilder.findJarFile: SimulaCoder.jarFileDir: " + lspDocument.jarFileDir);
 				if (jarFile.exists()) {
 //					Util.println("JarFileBuilder.findJarFile: FOUND in jarFileDir: " + jarFile);
 					return (jarFile);

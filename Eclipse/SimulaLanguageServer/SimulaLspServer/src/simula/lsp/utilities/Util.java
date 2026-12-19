@@ -22,7 +22,7 @@ import java.util.Vector;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Stream;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.SimulaLanguageServer;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
@@ -83,7 +83,7 @@ public final class Util {
 	/// Print a error message.
 	/// @param msg the message
 	public static void generalWarning(final String msg) {
-		if(DocumentManager.WARNINGS) {
+		if(LspDocument.WARNINGS) {
 			String mss = "General Warning: " + msg;
 			LOG.warning(mss);
 			showOkExitDialog(mss);
@@ -93,7 +93,7 @@ public final class Util {
 	/// Print a general Warning message.
 	/// @param msg the message
 		public static void generalWarning(final int lineNumber, final String msg) {
-			if(DocumentManager.WARNINGS) {
+			if(LspDocument.WARNINGS) {
 				String mss = "Line " + lineNumber + ": General Warning: " + msg;
 				LOG.warning(mss);
 				showOkExitDialog(mss);
@@ -135,7 +135,7 @@ public final class Util {
 	/// Print a warning message.
 	/// @param msg the message
 	public static void warning(final SimulaBuilder simBuilder, final String msg) {
-		if(DocumentManager.WARNINGS)	warning(simBuilder, simBuilder.getPrevParserToken(), msg);
+		if(LspDocument.WARNINGS)	warning(simBuilder, simBuilder.getPrevParserToken(), msg);
 	}
 
 	/// Print a warning message.
@@ -150,7 +150,7 @@ public final class Util {
         Position end = new Position(token.lineNumber, token.column + token.length);
 		Diagnostic diagnostic = new Diagnostic(new Range(start, end), msg, DiagnosticSeverity.Warning, "Simula.LSP");
 			  		
-		if(DocumentManager.WARNINGS) {
+		if(LspDocument.WARNINGS) {
 			LOG.warning(edDiagnostic(diagnostic));
 			simBuilder.addDiagnostic(diagnostic);
 		}
@@ -162,7 +162,7 @@ public final class Util {
 //		Diagnostic diagnostic = new Diagnostic(DiagnosticSeverity.Warning, elt.lexRange, msg);
 		Util.println("Util.warning: "+ elt.getClass().getSimpleName() + "  " + msg);
 		Diagnostic diagnostic = new Diagnostic(elt.getLexRange(), msg, DiagnosticSeverity.Warning, "Simula.LSP");
-		if(DocumentManager.WARNINGS) {
+		if(LspDocument.WARNINGS) {
 			LOG.warning(edDiagnostic(diagnostic));
 			SimulaBuilder simBuilder = elt.getSimBuilder();
 			
@@ -181,7 +181,7 @@ public final class Util {
 //		Diagnostic diagnostic = new Diagnostic(DiagnosticSeverity.Warning, new Range(start, end), msg);
 		Diagnostic diagnostic = new Diagnostic(new Range(start, end), msg, DiagnosticSeverity.Warning, "Simula.LSP");
 
-		if(DocumentManager.WARNINGS) {
+		if(LspDocument.WARNINGS) {
 			LOG.warning(edDiagnostic(diagnostic));
 			simBuilder.addDiagnostic(diagnostic);
 		}
@@ -509,7 +509,7 @@ public final class Util {
 	/// @param s2 argument string
 	/// @return true if the two specified strings are equal to one another
 	public static boolean equals(String s1,String s2) {
-		if(DocumentManager.CaseSensitive)
+		if(LspDocument.CaseSensitive)
 			 return(s1.equals(s2));			
 		else return(s1.equalsIgnoreCase(s2));
 	}

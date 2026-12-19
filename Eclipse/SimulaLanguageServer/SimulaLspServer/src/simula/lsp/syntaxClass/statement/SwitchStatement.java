@@ -109,8 +109,8 @@ public final class SwitchStatement extends Statement {
 //	/// Create a new SwitchStatement.
 //	/// @param line the source line number
 //	/// Default constructor used by Attribute File I/O
-//	private SwitchStatement(final DocumentManager documentManager) {
-//		super(documentManager);
+//	private SwitchStatement(final LspDocument lspDocument) {
+//		super(lspDocument);
 //	}
 	
 	static SwitchStatement of(SimulaBuilder simBuilder) {

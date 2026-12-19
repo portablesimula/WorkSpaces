@@ -7,7 +7,7 @@ package simula.lsp.syntaxClass.declaration;
 
 import java.lang.constant.ClassDesc;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.syntaxClass.OverLoad;
 import simula.lsp.syntaxClass.Type;
@@ -73,38 +73,38 @@ public final class StandardClass extends ClassDeclaration {
 
 
 	/// Method to initiate all standard classes.
-	public static void INITIATE(final DocumentManager documentManager) {
-		initTypeText(documentManager);
-		initUNIVERSE(documentManager);
-		initRTObject(documentManager);
-		initENVIRONMENT(documentManager);
-		initBASICIO(documentManager);
-		initCLASS(documentManager);
-		initFile(documentManager);
-			initImagefile(documentManager);
-				initInfile(documentManager);
-				initOutfile(documentManager);
-				initDirectfile(documentManager);
-				initPrintfile(documentManager);
-			initBytefile(documentManager);
-				initInbytefile(documentManager);
-				initOutbytefile(documentManager);
-				initDirectbytefile(documentManager);
-		initSimset(documentManager);
-			initLinkage(documentManager);
-			initHead(documentManager);
-			initLink(documentManager);
-		initSimulation(documentManager);
-			initEVENT_NOTICE(documentManager);
-			initProcess(documentManager);
-			initMAIN_PROGRAM(documentManager);
+	public static void INITIATE(final LspDocument lspDocument) {
+		initTypeText(lspDocument);
+		initUNIVERSE(lspDocument);
+		initRTObject(lspDocument);
+		initENVIRONMENT(lspDocument);
+		initBASICIO(lspDocument);
+		initCLASS(lspDocument);
+		initFile(lspDocument);
+			initImagefile(lspDocument);
+				initInfile(lspDocument);
+				initOutfile(lspDocument);
+				initDirectfile(lspDocument);
+				initPrintfile(lspDocument);
+			initBytefile(lspDocument);
+				initInbytefile(lspDocument);
+				initOutbytefile(lspDocument);
+				initDirectbytefile(lspDocument);
+		initSimset(lspDocument);
+			initLinkage(lspDocument);
+			initHead(lspDocument);
+			initLink(lspDocument);
+		initSimulation(lspDocument);
+			initEVENT_NOTICE(lspDocument);
+			initProcess(lspDocument);
+			initMAIN_PROGRAM(lspDocument);
 			
-		if(DocumentManager.EXTENSIONS) {
-			initCatchingErrors(documentManager);
-			initDEC_Lib(documentManager);
-			initDrawing(documentManager);
-				initShapeElement(documentManager);
-				initTextElement(documentManager);
+		if(LspDocument.EXTENSIONS) {
+			initCatchingErrors(lspDocument);
+			initDEC_Lib(lspDocument);
+			initDrawing(lspDocument);
+				initShapeElement(lspDocument);
+				initTextElement(lspDocument);
 		}
 		LOG.trace("StandardClass: INITIATE DONE");
 	}
@@ -114,7 +114,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Type TXT
 	// ******************************************************************
 	/// Initiate the The Type Text.
-	private static void initTypeText(final DocumentManager documentManager) {
+	private static void initTypeText(final LspDocument lspDocument) {
 		String[] mtd = { "(Lsimula/runtime/RTS_TXT;FI)V", "(Lsimula/runtime/RTS_TXT;DI)V" };
 		typeText = new StandardClass("TXT");
 		typeText.isContextFree=true;
@@ -139,7 +139,7 @@ public final class StandardClass extends ClassDeclaration {
 		// **************************************
 		// *** Additional Text Procedures ***
 		// **************************************
-		if(DocumentManager.EXTENSIONS) {
+		if(LspDocument.EXTENSIONS) {
 			typeText.addStandardProcedure(ObjectKind.MemberMethod,Type.Text,"trim"); 
 			typeText.addStandardProcedure(ObjectKind.MemberMethod,Type.Character,"loadChar",parameter("i",Type.Integer)); 
 			typeText.addStandardProcedure(ObjectKind.MemberMethod,null,"storeChar",parameter("c",Type.Character),parameter("i",Type.Integer)); 
@@ -161,7 +161,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass UNIVERSE;
 	
 	/// Initiate the Standard Class UNIVERSE
-	private static void initUNIVERSE(final DocumentManager documentManager) {
+	private static void initUNIVERSE(final LspDocument lspDocument) {
 		UNIVERSE = new StandardClass("UNIVERSE");
 		UNIVERSE.isContextFree = true;
 		UNIVERSE.declaredIn = null;
@@ -171,7 +171,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Class RTObject - Prefix to all classes
 	// ******************************************************************
 	/// Initiate the Standard Class RTObject.
-	private static void initRTObject(final DocumentManager documentManager) {
+	private static void initRTObject(final LspDocument lspDocument) {
 		StandardClass RTObject = new StandardClass("RTObject");
 		ref_RTObject.setQual(RTObject);
 		UNIVERSE.addStandardClass(RTObject); // Declared in UNIVERSE
@@ -184,7 +184,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Class ENVIRONMENT
 	// ******************************************************************
 	/// Initiate the Standard Class ENVIRONMENT.
-	private static void initENVIRONMENT(final DocumentManager documentManager) {
+	private static void initENVIRONMENT(final LspDocument lspDocument) {
 		ENVIRONMENT = new StandardClass("RTObject","ENVIRONMENT");
 		UNIVERSE.addStandardClass(ENVIRONMENT); // Declared in UNIVERSE
 		ENVIRONMENT.isContextFree=true; // This class is a Context i.e. all members are static
@@ -316,7 +316,7 @@ public final class StandardClass extends ClassDeclaration {
 		// **************************************
 		// *** Additional Standard Procedures ***
 		// **************************************
-		if(DocumentManager.EXTENSIONS) {
+		if(LspDocument.EXTENSIONS) {
 			
 			String[] mtd4 = { "(I)Lsimula/runtime/RTS_TXT;", "(F)Lsimula/runtime/RTS_TXT;","(D)Lsimula/runtime/RTS_TXT;","(Z)Lsimula/runtime/RTS_TXT;","(C)Lsimula/runtime/RTS_TXT;" };
 			String[] mtd5 = { "(FI)Lsimula/runtime/RTS_TXT;", "(DI)Lsimula/runtime/RTS_TXT;" };
@@ -377,7 +377,7 @@ public final class StandardClass extends ClassDeclaration {
 	///        SYSOUT.close
 	///  end BASICIO;
 	/// </pre>
-	private static void initBASICIO(final DocumentManager documentManager) {
+	private static void initBASICIO(final LspDocument lspDocument) {
 		BASICIO = new StandardClass("RTObject","BASICIO");
 		ENVIRONMENT.addStandardClass(BASICIO); // Declared in ENVIRONMENT
 		BASICIO.isContextFree=true;
@@ -402,7 +402,7 @@ public final class StandardClass extends ClassDeclaration {
 	/// </pre>
 	/// Thus every class object or instance of a prefixed block has this attribute.
 
-	private static void initCLASS(final DocumentManager documentManager) {
+	private static void initCLASS(final LspDocument lspDocument) {
 		CLASS = new StandardClass("RTObject","CLASS");
 		ENVIRONMENT.addStandardClass(CLASS);  // Declared in ENVIRONMENT
 		CLASS.addStandardProcedure(ObjectKind.MemberMethod,null,"detach");
@@ -426,7 +426,7 @@ public final class StandardClass extends ClassDeclaration {
 	///     if FILENAME = notext then error("Illegal File Name");
 	///  end File;      
 	/// </pre>
-	private static void initFile(final DocumentManager documentManager) {
+	private static void initFile(final LspDocument lspDocument) {
 		File = new StandardClass("CLASS","File",parameter("FILENAME_",Type.Text));
 		ref_File.setQual(File);
 		BASICIO.addStandardClass(File);  // Declared in BASICIO
@@ -452,7 +452,7 @@ public final class StandardClass extends ClassDeclaration {
 	///     integer procedure length;  length := image.length;
 	///  end Imagefile;
 	/// </pre>
-	private static void initImagefile(final DocumentManager documentManager) {
+	private static void initImagefile(final LspDocument lspDocument) {
 		Imagefile = new StandardClass("File","Imagefile");
 		BASICIO.addStandardClass(Imagefile);  // Declared in BASICIO
 		Imagefile.addStandardAttribute(Type.Text,"image");  
@@ -485,7 +485,7 @@ public final class StandardClass extends ClassDeclaration {
 	///     ...
 	///  end Infile;
 	/// </pre>
-	private static void initInfile(final DocumentManager documentManager) {
+	private static void initInfile(final LspDocument lspDocument) {
 		Infile = new StandardClass("Imagefile","Infile");
 		ref_Infile.setQual(Infile);
 		BASICIO.addStandardClass(Infile);  // Declared in BASICIO
@@ -530,7 +530,7 @@ public final class StandardClass extends ClassDeclaration {
 	///    ... ;
 	/// end Outfile;
 	/// </pre>
-	private static void initOutfile(final DocumentManager documentManager) { 
+	private static void initOutfile(final LspDocument lspDocument) { 
 		String[] mtd = { "(FII)V", "(DII)V" };
 
 		StandardClass Outfile = new StandardClass("Imagefile","Outfile");
@@ -589,7 +589,7 @@ public final class StandardClass extends ClassDeclaration {
 	///     ...
 	///  end Directfile;
 	/// </pre>
-	private static void initDirectfile(final DocumentManager documentManager) {
+	private static void initDirectfile(final LspDocument lspDocument) {
 		String[] mtd = { "(FII)V", "(DII)V" };
 
 		StandardClass Directfile = new StandardClass("Imagefile","Directfile");
@@ -649,7 +649,7 @@ public final class StandardClass extends ClassDeclaration {
 	///    ...
 	///  end Printfile;
 	/// </pre>
-	private static void initPrintfile(final DocumentManager documentManager) {
+	private static void initPrintfile(final LspDocument lspDocument) {
 		Printfile = new StandardClass("Outfile","Printfile");
 		ref_Printfile.setQual(Printfile);
 		BASICIO.addStandardClass(Printfile);  // Declared in BASICIO
@@ -682,7 +682,7 @@ public final class StandardClass extends ClassDeclaration {
 	/// 
 	///  end Bytefile;
 	/// </pre>
-	private static void initBytefile(final DocumentManager documentManager) { 
+	private static void initBytefile(final LspDocument lspDocument) { 
 		Bytefile = new StandardClass("File","Bytefile");
 		BASICIO.addStandardClass(Bytefile);  // Declared in BASICIO
 		Bytefile.addStandardAttribute(Type.Integer,"BYTESIZE_");  
@@ -706,7 +706,7 @@ public final class StandardClass extends ClassDeclaration {
 	///    ...
 	///  end Inbytefile;
 	/// </pre>
-	private static void initInbytefile(final DocumentManager documentManager) { 
+	private static void initInbytefile(final LspDocument lspDocument) { 
 		StandardClass Inbytefile = new StandardClass("Bytefile","Inbytefile");
 		BASICIO.addStandardClass(Inbytefile);  // Declared in BASICIO
 		Inbytefile.addStandardAttribute(Type.Boolean,"ENDFILE_");  
@@ -715,7 +715,7 @@ public final class StandardClass extends ClassDeclaration {
 		Inbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Boolean,"close");  
 		Inbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Integer,"inbyte");  
 		Inbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Text,"intext",parameter("t",Type.Text));
-		if(DocumentManager.EXTENSIONS) {
+		if(LspDocument.EXTENSIONS) {
 			Inbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Integer,"in2byte");  // Extension to Simula Standard
 		}
 	}  
@@ -735,7 +735,7 @@ public final class StandardClass extends ClassDeclaration {
 	/// 
 	///  end Outbytefile;
 	/// </pre>
-	private static void initOutbytefile(final DocumentManager documentManager) { 
+	private static void initOutbytefile(final LspDocument lspDocument) { 
 		StandardClass Outbytefile = new StandardClass("Bytefile","Outbytefile");
 		BASICIO.addStandardClass(Outbytefile);
 		Outbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Boolean,"open");
@@ -743,7 +743,7 @@ public final class StandardClass extends ClassDeclaration {
 		Outbytefile.addStandardProcedure(ObjectKind.MemberMethod,null,"outbyte",parameter("x",Type.Integer));   
 		Outbytefile.addStandardProcedure(ObjectKind.MemberMethod,null,"outtext",parameter("t",Type.Text));  
 		Outbytefile.addStandardProcedure(ObjectKind.MemberMethod,Type.Boolean,"checkpoint");  
-		if(DocumentManager.EXTENSIONS) {
+		if(LspDocument.EXTENSIONS) {
 			Outbytefile.addStandardProcedure(ObjectKind.MemberMethod,null,"out2byte",parameter("x",Type.Integer));   			
 		}
 	}  
@@ -773,7 +773,7 @@ public final class StandardClass extends ClassDeclaration {
 	///     ...
 	///  end Directbytefile;
 	/// </pre>
-	private static void initDirectbytefile(final DocumentManager documentManager) { 
+	private static void initDirectbytefile(final LspDocument lspDocument) { 
 		StandardClass Directbytefile = new StandardClass("Bytefile","Directbytefile");
 		BASICIO.addStandardClass(Directbytefile);  // Declared in BASICIO
 		Directbytefile.addStandardAttribute(Type.Integer,"LOC_");  
@@ -804,7 +804,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass Simset;
 
 	/// Initiate the Standard Class Simset.
-	private static void initSimset(final DocumentManager documentManager) { 
+	private static void initSimset(final LspDocument lspDocument) { 
 		Simset = new StandardClass("CLASS","Simset");
 		ENVIRONMENT.addStandardClass(Simset);  // Declared in ENVIRONMENT
 	}  
@@ -816,7 +816,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass Linkage;
 
 	/// Initiate the Standard Class Linkage.
-	private static void initLinkage(final DocumentManager documentManager) { 
+	private static void initLinkage(final LspDocument lspDocument) { 
 		Linkage = new StandardClass("CLASS","Linkage");
 		ref_Linkage.setQual(Linkage);
 		Simset.addStandardClass(Linkage);  // Declared in Simset
@@ -829,7 +829,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Linkage Class Head
 	// ******************************************************************
 	/// Initiate the Standard Class Head.
-	private static void initHead(final DocumentManager documentManager) {
+	private static void initHead(final LspDocument lspDocument) {
 		StandardClass Head = new StandardClass("Linkage","Head");
 		ref_Head.setQual(Head);
 		Simset.addStandardClass(Head);  // Declared in Simset
@@ -844,7 +844,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Linkage Class Link
 	// ******************************************************************
 	/// Initiate the Standard Class Link.
-	private static void initLink(final DocumentManager documentManager) { 
+	private static void initLink(final LspDocument lspDocument) { 
 		StandardClass Link = new StandardClass("Linkage","Link");
 		ref_Link.setQual(Link);
 		Simset.addStandardClass(Link);  // Declared in Simset
@@ -861,7 +861,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass Simulation;
 
 	/// Initiate the Standard Class Simulation.
-	private static void initSimulation(final DocumentManager documentManager) { 
+	private static void initSimulation(final LspDocument lspDocument) { 
 		Simulation = new StandardClass("Simset","Simulation");
 		ENVIRONMENT.addStandardClass(Simulation);  // Declared in ENVIRONMENT
 		Simulation.detachUsed=true;
@@ -908,7 +908,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Link Class EVENT_NOTICE
 	// ******************************************************************
 	/// Initiate the Standard Class EVENT_NOTICE.
-	private static void initEVENT_NOTICE(final DocumentManager documentManager) { 
+	private static void initEVENT_NOTICE(final LspDocument lspDocument) { 
 		StandardClass EVENT_NOTICE = new StandardClass("Link","EVENT_NOTICE");
 		ref_EVENT_NOTICE.setQual(EVENT_NOTICE);
 		Simulation.addStandardClass(EVENT_NOTICE);  // Declared in Simulation
@@ -927,7 +927,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass Process;
 
 	/// Initiate the Standard Class Process.
-	private static void initProcess(final DocumentManager documentManager) { 
+	private static void initProcess(final LspDocument lspDocument) { 
 		Process = new StandardClass("Link","Process");
 		ref_Process.setQual(Process);
 		Simulation.addStandardClass(Process);  // Declared in Simulation
@@ -954,7 +954,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Process Class MAIN_PROGRAM
 	// ******************************************************************
 	/// Initiate the Standard Class MAIN_PROGRAM.
-	private static void initMAIN_PROGRAM(final DocumentManager documentManager) { 
+	private static void initMAIN_PROGRAM(final LspDocument lspDocument) { 
 		StandardClass MAIN_PROGRAM = new StandardClass("Process","MAIN_PROGRAM");
 		ref_MAIN_PROGRAM.setQual(MAIN_PROGRAM);
 		Simulation.addStandardClass(MAIN_PROGRAM);   // Declared in Simulation
@@ -969,7 +969,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Class CatchingErrors  NOTE: if(SimulaCompiler.EXTENSIONS)
 	// ******************************************************************
 	/// Initiate the Standard Class CatchingErrors.
-	private static void initCatchingErrors(final DocumentManager documentManager) { 
+	private static void initCatchingErrors(final LspDocument lspDocument) { 
 		CatchingErrors = new StandardClass("CLASS","CatchingErrors");
 		ENVIRONMENT.addStandardClass(CatchingErrors);  // Declared in ENVIRONMENT
 
@@ -987,7 +987,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Class DEC_Lib   - as defined in DEC handbook III    NOTE: if(SimulaCompiler.EXTENSIONS)
 	// ******************************************************************
 	/// Initiate the Standard Class DEC_Lib.
-	private static void initDEC_Lib(final DocumentManager documentManager) { 
+	private static void initDEC_Lib(final LspDocument lspDocument) { 
 		StandardClass DEC_Lib = new StandardClass("CLASS","DEC_Lib");
 		ENVIRONMENT.addStandardClass(DEC_Lib);  // Declared in ENVIRONMENT.
 		DEC_Lib.isContextFree=true; // This class is a Context i.e. all members are static
@@ -1046,7 +1046,7 @@ public final class StandardClass extends ClassDeclaration {
 	private static StandardClass Drawing;
 
 	/// Initiate the Standard Class Drawing.
-	private static void initDrawing(final DocumentManager documentManager) {
+	private static void initDrawing(final LspDocument lspDocument) {
 		Drawing = new StandardClass("Simset","Drawing",parameter("Title",Type.Text),parameter("width",Type.Integer),parameter("height",Type.Integer)); 
 		ENVIRONMENT.addStandardClass(Drawing);  // Declared in ENVIRONMENT
 		Drawing.addStandardAttribute(Type.Integer,"white",    0xffffff); // Color white:      R=255, G=255, B=255.
@@ -1092,7 +1092,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Link Class ShapeElement    NOTE: if(SimulaCompiler.EXTENSIONS)
 	// ******************************************************************
 	/// Initiate the Standard Class ShapeElement.
-	private static void initShapeElement(final DocumentManager documentManager) {
+	private static void initShapeElement(final LspDocument lspDocument) {
 		StandardClass ShapeElement = new StandardClass("Link","ShapeElement");
 		ref_ShapeElement.setQual(ShapeElement);
 		Drawing.addStandardClass(ShapeElement);  // Declared in Drawing
@@ -1114,7 +1114,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** The Standard Link Class TextElement    NOTE: if(SimulaCompiler.EXTENSIONS)
 	// ******************************************************************
 	/// Initiate the Standard Class TextElement.
-	private static void initTextElement(final DocumentManager documentManager) {
+	private static void initTextElement(final LspDocument lspDocument) {
 		StandardClass TextElement = new StandardClass("Link","TextElement",parameter("txt",Type.Text),parameter("x",Type.LongReal),parameter("y",Type.LongReal));  
 		ref_TextElement.setQual(TextElement);
 		Drawing.addStandardClass(TextElement);  // Declared in Drawing
@@ -1322,7 +1322,7 @@ public final class StandardClass extends ClassDeclaration {
 	// *** Externalization
 	// ***********************************************************************************************
 //	/// Default constructor used by Attribute File I/O
-//	public StandardClass(final DocumentManager documentManager) {
+//	public StandardClass(final LspDocument lspDocument) {
 //		super(null);
 //	}
 

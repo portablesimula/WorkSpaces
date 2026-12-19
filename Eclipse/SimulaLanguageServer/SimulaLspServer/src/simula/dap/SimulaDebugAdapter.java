@@ -3,17 +3,13 @@ package simula.dap;
 import org.eclipse.lsp4j.debug.*;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolClient;
 import org.eclipse.lsp4j.debug.services.IDebugProtocolServer;
-import org.eclipse.lsp4j.jsonrpc.ResponseErrorException;
-import org.eclipse.lsp4j.jsonrpc.messages.ResponseError;
-import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
-
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
+import simula.lsp.DocumentSet;
 import simula.lsp.exec.SimulaExecutor;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Util;
 
 import java.net.URI;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /// DAP follows a strict initialization handshake:
@@ -60,8 +56,8 @@ public class SimulaDebugAdapter implements IDebugProtocolServer {
 //		LOG.trace("SimulaDebugAdapter.launch: " + args);
     	Util.println("SimulaDebugAdapter.launch: " + args);
     	String documentUri = (String) args.get("documentUri");
-    	DocumentManager documentManager = DocumentManager.getDocumentManager(URI.create(documentUri));
-    	SimulaExecutor.doRunGenerateJarfile(documentManager, args, true);
+    	LspDocument lspDocument = DocumentSet.getDocument(URI.create(documentUri));
+    	SimulaExecutor.doRunGenerateJarfile(lspDocument, args, true);
     	Util.println("SimulaDebugAdapter.launch: FINISHED: " + args);
     	return CompletableFuture.completedFuture(null);
     }

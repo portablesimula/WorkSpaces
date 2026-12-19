@@ -12,7 +12,7 @@ import java.util.Vector;
 
 import org.eclipse.lsp4j.Diagnostic;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
@@ -23,7 +23,7 @@ import simula.lsp.utilities.Util;
 
 public class SimulaCoder {
 
-	final public DocumentManager documentManager;
+	final public LspDocument lspDocument;
 
 	// ***************************************************************
 	// *** Static variables used during Code Generation
@@ -57,26 +57,26 @@ public class SimulaCoder {
 	// ***************************************************************
 	public static String RTOption_USER_DIR;
 
-	public SimulaCoder(DocumentManager documentManager) {
-		this.documentManager = documentManager;
-		documentManager.currentSimCoder = this;
+	public SimulaCoder(LspDocument lspDocument) {
+		this.lspDocument = lspDocument;
+		lspDocument.currentSimCoder = this;
     	// INIT:
 
 		// Get an empty Temp Directory:
 		simulaTempDir = getTempFileDir("simula-");
 		// Create temp .class-Files Directory:
-		File tmpClassDir = new File(simulaTempDir, "classes/" + DocumentManager.packetName);
+		File tmpClassDir = new File(simulaTempDir, "classes/" + LspDocument.packetName);
 		tmpClassDir.mkdirs();
 		tempClassFileDir = tmpClassDir.getParentFile();
 		LOG.trace("SimulaCompiler.doCodeGeneration: BEGIN: tempClassFileDir="+tempClassFileDir);
 
-		if(DocumentManager.compileViaJavaSource) {
+		if(LspDocument.compileViaJavaSource) {
 			this.javaSourceFileCoders = new Vector<JavaSourceFileCoder>();
 			// Create Temp .java-Files Directory:
 			File javatmp = Option.internal.keepJava;
 			if (javatmp == null)
 				javatmp = simulaTempDir;
-			File tmpJavaDir = new File(javatmp, "src/" + DocumentManager.packetName);
+			File tmpJavaDir = new File(javatmp, "src/" + LspDocument.packetName);
 			tmpJavaDir.mkdirs();
 			this.tempJavaFileDir = tmpJavaDir;
 	    	LOG.trace("SimulaCompiler.doCodeGeneration: BEGIN: tempJavaFileDir="+this.tempJavaFileDir);
@@ -95,8 +95,8 @@ public class SimulaCoder {
 	public void doCodeGeneration(ProgramModule  programModule) throws IOException {
 //		Option.print("SimulaCompiler.doCodeGeneration: ");
 		
-//		Util.println("SimulaCoder.doCodeGeneration: externalJarFiles: " + DocumentManager.externalJarFileNames);
-		for (String jarFileName : documentManager.externalJarFileNames) {
+//		Util.println("SimulaCoder.doCodeGeneration: externalJarFiles: " + LspDocument.externalJarFileNames);
+		for (String jarFileName : lspDocument.externalJarFileNames) {
 			if (Option.internal.DEBUGGING) {
 				File jarFile = new File(jarFileName);
 				boolean exist = jarFile.exists();
@@ -108,18 +108,18 @@ public class SimulaCoder {
 		}
 		
 //    	Util.doListDirectory("SimulaCoder.doCodeGeneration: ", ""+SimulaCoder.tempClassFileDir);
-//    	Util.doListDirectory("SimulaCoder.doCodeGeneration: ", ""+SimulaCoder.tempClassFileDir + "/" + DocumentManager.packetName);
+//    	Util.doListDirectory("SimulaCoder.doCodeGeneration: ", ""+SimulaCoder.tempClassFileDir + "/" + LspDocument.packetName);
 		
-		if ((! DocumentManager.compileViaJavaSource)) {
+		if ((! LspDocument.compileViaJavaSource)) {
 			if (Option.internal.TRACING) Util.println("BEGIN Generate .class Output Code");
 			// *** Generate .class files
 			programModule.createJavaClassFile(this);
-			if(Option.verbose) Util.println(documentManager.sourceName + ": Class Files Generated - Directly");
+			if(Option.verbose) Util.println(lspDocument.sourceName + ": Class Files Generated - Directly");
 		} else {
 			if (Option.internal.TRACING) Util.println("BEGIN Generate .java Output Code");
 			// *** Generate .java intermediate code
 			programModule.doJavaCoding(this);
-			if(Option.verbose) Util.println("SimulaCompiler.doCompile: " + documentManager.sourceName + ": Java Source Files Generated");
+			if(Option.verbose) Util.println("SimulaCompiler.doCompile: " + lspDocument.sourceName + ": Java Source Files Generated");
 			if (Option.internal.TRACING) {
 				Util.println("END Generate .java Output Code");
 				for (JavaSourceFileCoder javaClass : this.javaSourceFileCoders)
@@ -127,7 +127,7 @@ public class SimulaCoder {
 			}
 		}
 		if (nErrors > 0) {
-			String msg="Compiler terminate " + documentManager.sourceName + " after " + nErrors + " errors during code generation";
+			String msg="Compiler terminate " + lspDocument.sourceName + " after " + nErrors + " errors during code generation";
 			Util.println(msg);
 			throw new RuntimeException(msg);
 		}
@@ -139,7 +139,7 @@ public class SimulaCoder {
 			Util.println("Java ClassPath     " + System.getProperty("java.class.path"));
 		}
 
-		if(DocumentManager.compileViaJavaSource) {
+		if(LspDocument.compileViaJavaSource) {
 			// ***************************************************************
 			// *** CALL JAVA COMPILER
 			// *** POSSIBLE -- DO BYTE_CODE_ENGINEERING
@@ -224,7 +224,7 @@ public class SimulaCoder {
 	
 	/// Debug utility: listGeneratedClassFiles.
 	private void listGeneratedClassFiles() {
-		File classFiles = new File(tempClassFileDir, DocumentManager.packetName);
+		File classFiles = new File(tempClassFileDir, LspDocument.packetName);
 		for (File classFile : classFiles.listFiles()) {
 			if(classFile.getName().endsWith(".class"))
 				Util.doListClassFile("" + classFile); // List generated .class file
@@ -234,13 +234,13 @@ public class SimulaCoder {
 	/// File Summary
 	private void fileSummary() {
 		Util.println("------------  CODER FILE SUMMARY  ------------");
-		Util.println("Package Name:    \"" + DocumentManager.packetName + "\"");
-		Util.println("SourceFile Name: \"" + documentManager.sourceName + "\"");
-		Util.println("SourceFile Dir:  \"" + documentManager.sourceFileDir + "\"");
+		Util.println("Package Name:    \"" + LspDocument.packetName + "\"");
+		Util.println("SourceFile Name: \"" + lspDocument.sourceName + "\"");
+		Util.println("SourceFile Dir:  \"" + lspDocument.sourceFileDir + "\"");
 		Util.println("TempDir .java:   \"" + tempJavaFileDir + "\"");
 		Util.println("TempDir .class:  \"" + tempClassFileDir + "\"");
-		Util.println("SimulaRtsLib:    \"" + DocumentManager.simulaRtsLib + "\"");
-		Util.println("JarFileDir:      \"" + documentManager.jarFileDir + "\"");
+		Util.println("SimulaRtsLib:    \"" + LspDocument.simulaRtsLib + "\"");
+		Util.println("JarFileDir:      \"" + lspDocument.jarFileDir + "\"");
 	}
 
 	// ***************************************************************
@@ -251,7 +251,7 @@ public class SimulaCoder {
 		ProgramModule programModule = simBuilder.syntaxTree;
 		File outputJarFile = jarFileBuilder.outputJarFile;
 		Util.println("------------  COMPILATION SUMMARY  ------------");
-		Util.println("compileViaJavaSource:   \"" + DocumentManager.compileViaJavaSource + "\"");
+		Util.println("compileViaJavaSource:   \"" + LspDocument.compileViaJavaSource + "\"");
 		if (!programModule.isExecutable()) {
 			Util.println("Separate Compiled " + ObjectKind.edit(programModule.mainModule.declarationKind)
 			                   + " " + programModule  + " is written to: \"" + outputJarFile + "\"");

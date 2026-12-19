@@ -14,7 +14,7 @@ import java.lang.constant.MethodTypeDesc;
 import java.util.Iterator;
 import java.util.Vector;
 
-import simula.lsp.DocumentManager;
+import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
@@ -285,7 +285,7 @@ public final class VariableExpression extends Expression {
 					paramIterator = cdecl.new ClassParameterIterator();
 				} else if (declaredAs instanceof ProcedureDeclaration) {
 					paramIterator = ((ProcedureDeclaration) declaredAs).parameterList.iterator();
-					if(! DocumentManager.compileViaJavaSource) {
+					if(! LspDocument.compileViaJavaSource) {
 						if(declaredAs instanceof StandardProcedure prc) {
 							if(prc.identifierValue().equalsIgnoreCase("histd")) ; // NOTHING
 							else if(prc.identifierValue().equalsIgnoreCase("discrete")) ; // NOTHING
