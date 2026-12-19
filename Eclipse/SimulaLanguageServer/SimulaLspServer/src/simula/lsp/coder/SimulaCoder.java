@@ -14,10 +14,8 @@ import org.eclipse.lsp4j.Diagnostic;
 
 import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
 import simula.lsp.utilities.LOG;
-import simula.lsp.utilities.ObjectKind;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
@@ -92,9 +90,10 @@ public class SimulaCoder {
 	// ***************************************************************
 	// *** Code Generation
 	// ***************************************************************
-	public void doCodeGeneration(ProgramModule  programModule) throws IOException {
+	public void doCodeGeneration() throws IOException {
 //		Option.print("SimulaCompiler.doCodeGeneration: ");
-		
+		ProgramModule  programModule = lspDocument.getSyntaxTree();
+
 //		Util.println("SimulaCoder.doCodeGeneration: externalJarFiles: " + LspDocument.externalJarFileNames);
 		for (String jarFileName : lspDocument.externalJarFileNames) {
 			if (Option.internal.DEBUGGING) {
@@ -247,23 +246,23 @@ public class SimulaCoder {
 	// *** PRINT SUMMARY
 	// ***************************************************************
 	/// Print summary at program end.
-	private void printSummary(final SimulaBuilder simBuilder) {
-		ProgramModule programModule = simBuilder.syntaxTree;
-		File outputJarFile = jarFileBuilder.outputJarFile;
-		Util.println("------------  COMPILATION SUMMARY  ------------");
-		Util.println("compileViaJavaSource:   \"" + LspDocument.compileViaJavaSource + "\"");
-		if (!programModule.isExecutable()) {
-			Util.println("Separate Compiled " + ObjectKind.edit(programModule.mainModule.declarationKind)
-			                   + " " + programModule  + " is written to: \"" + outputJarFile + "\"");
-			Util.println("Rel Attr.File:   \"" + programModule.getRelativeAttributeFileName() + "\"");
-		} else {
-    		if(outputJarFile != null) {
-    			Util.println("Resulting File:  \"" + outputJarFile.getAbsolutePath() + "\"");
-    			Util.println("Main Entry:      \"" + jarFileBuilder.mainEntry + "\"");
-    		} else {
-    			Util.println("No executable jar-file is generated");    			
-    		}
-		}
-	}
+//	private void printSummary(final SimulaBuilder simBuilder) {
+//		ProgramModule programModule = simBuilder.syntaxTree;
+//		File outputJarFile = jarFileBuilder.outputJarFile;
+//		Util.println("------------  COMPILATION SUMMARY  ------------");
+//		Util.println("compileViaJavaSource:   \"" + LspDocument.compileViaJavaSource + "\"");
+//		if (!programModule.isExecutable()) {
+//			Util.println("Separate Compiled " + ObjectKind.edit(programModule.mainModule.declarationKind)
+//			                   + " " + programModule  + " is written to: \"" + outputJarFile + "\"");
+//			Util.println("Rel Attr.File:   \"" + programModule.getRelativeAttributeFileName() + "\"");
+//		} else {
+//    		if(outputJarFile != null) {
+//    			Util.println("Resulting File:  \"" + outputJarFile.getAbsolutePath() + "\"");
+//    			Util.println("Main Entry:      \"" + jarFileBuilder.mainEntry + "\"");
+//    		} else {
+//    			Util.println("No executable jar-file is generated");    			
+//    		}
+//		}
+//	}
 
 }

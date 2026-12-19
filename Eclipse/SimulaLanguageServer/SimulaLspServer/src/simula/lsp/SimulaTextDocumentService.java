@@ -59,11 +59,9 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	DocumentSet.putDocument(documentUri, lspDocument);
     	DocumentSet.printOpenDocuments("SimulaTextDocumentService.didOpen_internal: openDocuments: ");
     	
-		if(Option.TESTING_BUILDING) {
-	    	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
-			lspDocument.currentSimBuilder.doBuilding();
-			lspDocument.publishDiagnostics();
-		}
+    	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
+		lspDocument.currentSimBuilder.doBuilding();
+		lspDocument.publishDiagnostics();
     	Util.println("SimulaTextDocumentService.didOpen_internal: RETURNS");
     }
 
@@ -91,11 +89,9 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
     	lspDocument.sourceLines = DocumentTextUpdater.applyChanges(lspDocument.sourceLines, changes);
     	
-		if(Option.TESTING_BUILDING) {
-	    	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
-			lspDocument.currentSimBuilder.doBuilding();
-			lspDocument.publishDiagnostics();
-		}
+    	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
+		lspDocument.currentSimBuilder.doBuilding();
+		lspDocument.publishDiagnostics();
     	LOG.trace("SimulaTextDocumentService.didChange_internal: RETURNS");
 	}
 
@@ -151,19 +147,15 @@ public class SimulaTextDocumentService implements TextDocumentService {
 	}
 
     
-    private static final boolean TRACE_semanticTokensFull = false;// true;
+    // ***********************************
+    // *** Request: semanticTokensFull ***
+    // ***********************************
 	/// The textDocument/semanticTokens/full request is sent from the client
 	/// to the server to return the semantic tokens for a whole file.
-//    @Override
-//	public CompletableFuture<SemanticTokens> semanticTokensFull(SemanticTokensParams params) {
-//        return CompletableFuture.supplyAsync(() -> {
-//        	return semanticTokensFull_Local(params);
-//        });
-//	}
     @Override
     public CompletableFuture<SemanticTokens> semanticTokensFull(SemanticTokensParams params) {
-    	if(TRACE_semanticTokensFull) {
-    		Util.println("SimulaTextDocumentService.semanticTokensFull: params: " + params);
+    	if(Option.verbose) {
+    		Util.println("Got Request: semanticTokensFull: params: " + params);
     	}
         // 1. Use computeAsync to automatically hook into LSP cancellation tokens
         return CompletableFutures.computeAsync(cancelToken -> {
@@ -189,14 +181,17 @@ public class SimulaTextDocumentService implements TextDocumentService {
             }
         });
     }
-    public SemanticTokens semanticTokensFull_Local(SemanticTokensParams params) {
+    private SemanticTokens semanticTokensFull_Local(SemanticTokensParams params) {
     	if(params == null) {
     		return null;
     	}
     	String documentUri = params.getTextDocument().getUri();
-    	LOG.trace("\nGot Request: semanticTokensFull: " + documentUri);
-//    	LOG.severe("SimulaCoreExports.semanticTokensFull NOT IMPL");
-    	List<Integer> tokens = LspDocument.semanticTokensFull(URI.create(documentUri));
+    	Util.println("\nGot Request: semanticTokensFull: " + documentUri);
+    	
+//    	List<Integer> tokens = semanticTokensFull_internal(URI.create(documentUri));
+    	LspDocument lspDocument = DocumentSet.getDocument(URI.create(documentUri));
+    	List<Integer> tokens = lspDocument.currentSimBuilder.semTokenList;
+    	Util.println("LspDocument.semanticTokensFull: semanticTokens.size=" + tokens.size());
     	return new SemanticTokens(tokens);
     }
 

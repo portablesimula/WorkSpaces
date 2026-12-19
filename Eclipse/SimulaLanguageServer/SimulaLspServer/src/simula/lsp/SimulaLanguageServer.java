@@ -268,7 +268,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
 
         // 4. Return the capabilities wrapped in an InitializeResult object
         InitializeResult reply = new InitializeResult(serverCapabilities, new ServerInfo(LspGlobal.serverName, LspGlobal.serverVersion));
-        LOG.trace("initialize.Reply: InitializeResult: "+reply);
+        if(Option.verbose) Util.println("initialize.Reply: InitializeResult: "+reply);
         
 //		if(! CoreGlobal.INLINE_CONNECTED) {
 //			CoreGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");

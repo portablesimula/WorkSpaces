@@ -22,7 +22,6 @@ import simula.dap.TestBatchClient;
 import simula.lsp.LspDocument;
 import simula.lsp.DocumentSet;
 import simula.lsp.SimulaTextDocumentService;
-import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.coder.JarFileBuilder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.statement.ProgramModule;
@@ -240,17 +239,18 @@ public class SimulaExecutor {
 			Option.decodeArguments(args);
     	}
     	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
-    	if(Option.TESTING_BUILDING) {
-	    	if(lspDocument.currentSimBuilder.nErrors != 0)
-	    		Util.IERR("Can't generate code due to " + lspDocument.currentSimBuilder.nErrors + " errors.");
-    	} else {
-	    	SimulaBuilder simBuilder = lspDocument.doSemanticTokensFull();
-			Util.println("SimulaExecutor.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
-	    	if(simBuilder.nErrors != 0)
-	    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
-    	}
+    	if(lspDocument.currentSimBuilder.nErrors != 0)
+    		Util.IERR("Can't generate code due to " + lspDocument.currentSimBuilder.nErrors + " errors.");
     	
-    	SimulaCoder simCoder = lspDocument.doCoding();
+//    	SimulaCoder simCoder = lspDocument.doCoding();
+    	SimulaCoder simCoder = null;
+    	try {
+			simCoder = new SimulaCoder(lspDocument);
+			simCoder.doCodeGeneration();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
     	if(simCoder.nErrors != 0)
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");

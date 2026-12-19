@@ -15,6 +15,7 @@ import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -137,14 +138,16 @@ public class SimulaWorkspaceService implements WorkspaceService {
         
         LspDocument.simulaRtsLib = new File(simulaRtsLib);
         LOG.info("SimulaWorkspaceService.doCoding: LspDocument.simulaRtsLib: " + LspDocument.simulaRtsLib);
-
-//        lspDocument.doCodingAndGenerateJarfile();
-//    	SimulaBuilder simBuilder = lspDocument.doBuilding();
-//		Util.println("RunDebugManager.doCodeAndGenerateJarfile: simBuilder DONE: nErrors=" + simBuilder.nErrors);
-//    	if(simBuilder.nErrors != 0)
-//    		Util.IERR("Can't generate code due to " + simBuilder.nErrors + " errors.");
     	
-    	SimulaCoder simCoder = lspDocument.doCoding();
+//    	SimulaCoder simCoder = lspDocument.doCoding();
+    	SimulaCoder simCoder = null;
+    	try {
+			simCoder = new SimulaCoder(lspDocument);
+			simCoder.doCodeGeneration();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		Util.println("SimulaWorkspaceService.doCoding: simCoder DONE: nErrors=" + simCoder.nErrors);
     	if(simCoder.nErrors != 0)
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");

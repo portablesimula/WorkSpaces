@@ -98,13 +98,13 @@ public class SimulaBuilder {
 	public void doBuilding() {
 		if (Option.verbose) Util.println("SimulaBuilder.doBuilding: BEGIN");
 		boolean builderTerminateNormally = this.doParsing(this);
-		if(Option.TESTING_BUILDING) {
-			if(! diagnostics.isEmpty() ) builderTerminateNormally = false;
-		}
+		
+//		if(! diagnostics.isEmpty() ) builderTerminateNormally = false;
+		if(this.nErrors > 0) builderTerminateNormally = false;
+		
 		List<String> sourceLines = lspDocument.sourceLines;
 		
 		boolean TESTING = false;//true;
-		
 		if(TESTING) {
 			int lastPrintedLine = 0;
 			Util.println("SimulaBuilder.doBuilding: PARSING DONE:");
@@ -129,10 +129,6 @@ public class SimulaBuilder {
 		}
 		if(Option.verbose)
 			Util.println("SimulaBuilder.doBuilding: DONE: nErrors=" + nErrors);
-
-		
-		if(! Option.TESTING_BUILDING)
-			lspDocument.publishDiagnostics(diagnostics);
 	}
 
 	// ***************************************************************

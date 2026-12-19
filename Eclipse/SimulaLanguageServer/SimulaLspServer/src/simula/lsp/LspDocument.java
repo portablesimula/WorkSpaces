@@ -11,9 +11,6 @@ import java.util.List;
 import java.util.Vector;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
-import org.eclipse.lsp4j.TextDocumentContentChangeEvent;
-
-import simula.lsp.builder.DocumentTextUpdater;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.SourceTextReader;
 import simula.lsp.builder.token.LexToken;
@@ -41,12 +38,10 @@ public class LspDocument {
 	public List<String> sourceLines;
 	
 	public SimulaBuilder currentSimBuilder;
-//	public SimulaCoder simCoder;
 	public SimulaCoder currentSimCoder;
 	
 
 	/// The Compiler mode.
-//	public CompilerMode compilerMode;
 	public static boolean compileViaJavaSource;
 
 	/// The source file name.
@@ -188,27 +183,6 @@ public class LspDocument {
     	return sourceName;
     }
 
-	public SimulaBuilder doSemanticTokensFull() {
-		Util.println("LspDocument.doSemanticTokensFull: documentUri: " + this.getUri());
-		@SuppressWarnings("unused")
-		List<Integer> semtokens = LspDocument.semanticTokensFull(this.getUri());
-		
-    	SimulaBuilder simBuilder = this.currentSimBuilder;
-    	return simBuilder;
-	}
-
-	public SimulaCoder doCoding() {
-    	SimulaCoder simCoder = null;
-    	try {
-			simCoder = new SimulaCoder(this);
-			simCoder.doCodeGeneration(this.getSyntaxTree());
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-    	return simCoder;
-	}
-
 	/// Get the text document's Token List.
 	public List<LexToken> getTokenList() {
 		return currentSimBuilder.lexTokenList;
@@ -343,34 +317,11 @@ public class LspDocument {
 	}
 
 	public void publishDiagnostics() {
-		if(! Option.TESTING_BUILDING) Util.IERR("");
 		List<Diagnostic> diagnostics = getDiagnostics();
 		if(Option.verbose)
 			Util.println("LspDocument.publishDiagnostics: " + diagnostics.size());
 		PublishDiagnosticsParams params = new PublishDiagnosticsParams(documentUri.toString(), diagnostics);
 		SimulaLanguageServer.languageClient.publishDiagnostics(params);
-	}
-
-	public void publishDiagnostics(List<Diagnostic> diagnostics) {
-		if(Option.TESTING_BUILDING) Util.IERR("");
-		PublishDiagnosticsParams params = new PublishDiagnosticsParams(documentUri.toString(), diagnostics);
-		SimulaLanguageServer.languageClient.publishDiagnostics(params);
-	}
-
-	
-	/// The textDocument/semanticTokens/full request is sent from the client
-	/// to the server to return the semantic tokens for a whole file.
-	public static List<Integer> semanticTokensFull(URI documentUri) {
-//		if(TESTING) Util.println("LspDocument.semanticTokensFull: " + documentUri);
-    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
-    	if(! Option.TESTING_BUILDING) {
-	    	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
-	    	lspDocument.currentSimBuilder.doBuilding();
-    	}
-    	List<Integer> semanticTokens = lspDocument.currentSimBuilder.semTokenList;
-    	Util.println("LspDocument.semanticTokensFull: semanticTokens.size=" + semanticTokens.size());
-//		TokenManager.validateSemanticTokens(semanticTokens, TokenManager.STANDARD_TOKEN_TYPES.size() - 1);
-		return semanticTokens;
 	}
 	
 }

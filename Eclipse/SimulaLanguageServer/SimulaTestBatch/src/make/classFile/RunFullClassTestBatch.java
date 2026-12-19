@@ -43,7 +43,7 @@ public final class RunFullClassTestBatch {
 //		args.add("-noextension");
 		args.add("-noPopup");
 		args.add("-nowarn");
-		args.add("-verbose");
+//		args.add("-verbose");
 //		args.add("-select");
 
 //		args.add("-compilerMode"); args.add("viaJavaSource");
