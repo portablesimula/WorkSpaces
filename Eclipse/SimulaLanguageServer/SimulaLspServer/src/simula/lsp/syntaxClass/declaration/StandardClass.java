@@ -106,7 +106,7 @@ public final class StandardClass extends ClassDeclaration {
 				initShapeElement(lspDocument);
 				initTextElement(lspDocument);
 		}
-		LOG.trace("StandardClass: INITIATE DONE");
+		if(Option.verbose) Util.println("StandardClass: INITIATE DONE");
 	}
 
 

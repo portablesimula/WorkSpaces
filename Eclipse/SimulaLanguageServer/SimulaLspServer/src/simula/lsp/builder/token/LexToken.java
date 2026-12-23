@@ -145,7 +145,7 @@ public class LexToken {
 	
 	public String edTokenText(SimulaLexer lexer) {
 		try {
-			String sourceLine = simBuilder.lspDocument.sourceLines.get(lineNumber).stripTrailing() + '\n'; 
+			String sourceLine = simBuilder.lspDocument.documentCash.getLine(lineNumber).stripTrailing() + '\n'; 
 //			Util.println("LexToken.edTokenText: Line "+lineNumber+": |"+sourceLine+"| column="+column+", length="+length);
 			String txt = sourceLine.substring(column, column + length);
 //			Util.println("LexToken.edTokenText: Line "+lineNumber+": |"+sourceLine+"| column="+column+", length="+length+" ==> |" + txt +'|');				

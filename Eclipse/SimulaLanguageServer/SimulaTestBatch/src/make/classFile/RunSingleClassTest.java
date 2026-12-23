@@ -108,10 +108,10 @@ public final class RunSingleClassTest {
 //		names.add("simtst37.sim"); // OK:  Parameter by name and type conversion
 //		names.add("simtst38.sim"); // OK:  Test the value of type procedures.
 //		names.add("simtst39.sim"); // OK:  Check that a formal parameter is global to the procedure body.
-		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
-		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
+//		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
+//		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
 //
 //		names.add("p41.sim");      // OK:  Precompile this for Simtst 41.
 //		names.add("simtst41.sim"); // OK:  Name parameter in external procedure.
@@ -212,7 +212,7 @@ public final class RunSingleClassTest {
 //		names.add("simtst125.sim"); // OK: GOTO LABEL WITHIN NESTED COMPOUND STATEMENTS
 //		names.add("simtst126.sim"); // OK: GOTO SIMPLE SWITCH          AVHENGIG AV NYERE INNER IMPLEMENTERING (TROR JEG)
 //		names.add("simtst127.sim"); // OK: Switch (character) Statement
-//		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
+		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
 //		names.add("Precompiled129.sim"); // OK: Precompile this for Simtst 129.
 //		names.add("simtst129.sim"); // OK: Switch in precompiled class
 //		names.add("simtst130.sim"); // OK: Class SimLib, a set of utility procedures from DEC Handbook.

@@ -498,7 +498,7 @@ public class TokenManager {
                 return false;
             }
         }
-        LOG.trace("TokenManager.validerLegend: OK");
+        if(Option.verbose) Util.println("TokenManager.validerLegend: OK");
         return true;
     }
 

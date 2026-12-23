@@ -25,6 +25,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+/// @author Øystein Myhre Andersen
+/// @author Google AI
 public class SimulaLanguageServer implements LanguageServer, LanguageClientAware {
 
     public static LanguageClient languageClient; // The live hook to the IDE/Editor
@@ -46,7 +48,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     	if(args.length > 1 && args[0].equals("--debugRun")) {
     		LspGlobal.INLINE_CONNECTED = true;
     		String documentName = args[1];
-    		IO.println("Simula LSP Server - Debug RUN: " + documentName);
+    		if(Option.verbose) Util.println("Simula LSP Server - Debug RUN: " + documentName);
     		
     		LspDocument.noPopup = true;
     		URI documentUri = URI.create(documentName);
@@ -122,12 +124,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     public void connect(LanguageClient languageClient) {
         // LSP4J injects the client proxy right after the launcher starts
         SimulaLanguageServer.languageClient = languageClient;
-        
-//        if(true) throw new RuntimeException("");
-//        Comn.popUp("SimulaLanguageServer.connect: " + languageClient.getClass());
-        
-//        Util.redirectSystemIO();
-        LOG.trace("SimulaLanguageServer.connect: " + languageClient);
+        if(Option.verbose) Util.println("SimulaLanguageServer.connect: " + languageClient);
     }
 
     /// --- LanguageServer Implementation ---
@@ -171,12 +168,6 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
     @Override
     public CompletableFuture<InitializeResult> initialize(InitializeParams params) {
 //    	IO.println("SERVER: SimulaLanguageServer.initialize: " + params.getClientInfo());
-//    	if(true) throw new RuntimeException("Server initialize was called: " + params);
-//        Comn.popUp("SimulaLanguageServer.initialize: " + params.getClientInfo());
-        
-//        return CompletableFuture.supplyAsync(() -> {
-//        	return initialize_local(params);
-//        });
         return CompletableFuture.completedFuture(initialize_local(params));
     }
     
@@ -268,14 +259,7 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
 
         // 4. Return the capabilities wrapped in an InitializeResult object
         InitializeResult reply = new InitializeResult(serverCapabilities, new ServerInfo(LspGlobal.serverName, LspGlobal.serverVersion));
-        if(Option.verbose) Util.println("initialize.Reply: InitializeResult: "+reply);
-        
-//		if(! CoreGlobal.INLINE_CONNECTED) {
-//			CoreGlobal.debugConsole = new ConsolePanel("Simula LSP Server - Debug Console");
-//			CoreGlobal.debugConsole.popup("Simula LSP Server - Debug Console");
-//			CoreGlobal.debugConsole.write("Started !");
-//		}
-		
+        if(Option.verbose) Util.println("SimulaLanguageServer.initialize_local: DONE: " + reply);
         return reply;
     }
     

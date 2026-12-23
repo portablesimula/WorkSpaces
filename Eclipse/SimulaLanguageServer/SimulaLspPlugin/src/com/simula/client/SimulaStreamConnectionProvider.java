@@ -42,11 +42,11 @@ public class SimulaStreamConnectionProvider extends ProcessStreamConnectionProvi
     /// It is called when a Simula source file is opened.
     @Override public void handleMessage(Message message, LanguageServer languageServer, URI rootURI) {
 //        IO.println("SimulaStreamConnectionProvider.handleMessage: message="+message);
-        IO.println("SimulaStreamConnectionProvider.handleMessage: languageServer="+languageServer);
-        IO.println("SimulaStreamConnectionProvider.handleMessage: rootURI="+rootURI);
+//        IO.println("SimulaStreamConnectionProvider.handleMessage: languageServer="+languageServer);
+//        IO.println("SimulaStreamConnectionProvider.handleMessage: rootURI="+rootURI);
         if (languageServer != null && activeServer != languageServer) {
             activeServer = languageServer;
-            IO.println("SimulaStreamConnectionProvider.handleMessage: activeServer="+activeServer);
+//            IO.println("SimulaStreamConnectionProvider.handleMessage: activeServer="+activeServer);
         }
         super.handleMessage(message, languageServer, rootURI);
     }

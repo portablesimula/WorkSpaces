@@ -66,7 +66,7 @@ public class SimulaCoder {
 		File tmpClassDir = new File(simulaTempDir, "classes/" + LspDocument.packetName);
 		tmpClassDir.mkdirs();
 		tempClassFileDir = tmpClassDir.getParentFile();
-		LOG.trace("SimulaCompiler.doCodeGeneration: BEGIN: tempClassFileDir="+tempClassFileDir);
+		if(Option.verbose) Util.println("SimulaCoder.doCodeGeneration: BEGIN: tempClassFileDir="+tempClassFileDir);
 
 		if(LspDocument.compileViaJavaSource) {
 			this.javaSourceFileCoders = new Vector<JavaSourceFileCoder>();
@@ -77,7 +77,7 @@ public class SimulaCoder {
 			File tmpJavaDir = new File(javatmp, "src/" + LspDocument.packetName);
 			tmpJavaDir.mkdirs();
 			this.tempJavaFileDir = tmpJavaDir;
-	    	LOG.trace("SimulaCompiler.doCodeGeneration: BEGIN: tempJavaFileDir="+this.tempJavaFileDir);
+			if(Option.verbose) Util.println("SimulaCoder.doCodeGeneration: BEGIN: tempJavaFileDir="+this.tempJavaFileDir);
 		}
 	}
 
@@ -91,7 +91,7 @@ public class SimulaCoder {
 	// *** Code Generation
 	// ***************************************************************
 	public void doCodeGeneration() throws IOException {
-//		Option.print("SimulaCompiler.doCodeGeneration: ");
+//		Option.print("SimulaCoder.doCodeGeneration: ");
 		ProgramModule  programModule = lspDocument.getSyntaxTree();
 
 //		Util.println("SimulaCoder.doCodeGeneration: externalJarFiles: " + LspDocument.externalJarFileNames);
@@ -162,7 +162,7 @@ public class SimulaCoder {
 			Util.println("------------  CLEANING UP TEMP FILES  ------------");
         deleteDirectoryRecursively(simulaTempDir.toPath());
 
-		Util.println("SimulaCoder.doCodeGeneration: FINISHED(2): generatedJarFile="+generatedJarFile);
+		if(Option.verbose) Util.println("SimulaCoder.doCodeGeneration: FINISHED(2): generatedJarFile="+generatedJarFile);
 	}
 	
 
@@ -179,12 +179,12 @@ public class SimulaCoder {
 			Util.IERR("SimulaCoder.getTempFileDir: FAILED");
 			return null;
 		}
-        System.out.println("Created temp dir: " + tempDir);
+        if(Option.verbose) Util.println("SimulaCoder.getTempFileDir: Created temp dir: " + tempDir);
 
         // 2. Register a shutdown hook to recursively delete it on JVM exit
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             deleteDirectoryRecursively(tempDir);
-			System.out.println("SimulaCoder.getTempFileDir: ShutdownHook: Deleted temp dir: " + tempDir);
+            if(Option.verbose) Util.println("SimulaCoder.getTempFileDir: ShutdownHook: Deleted temp dir: " + tempDir);
         }));
 		return (tempDir.toFile());
 	}

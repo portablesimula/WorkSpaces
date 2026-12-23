@@ -25,9 +25,6 @@ public class SimulaBuilder {
 	final public LspDocument lspDocument;
 	
     public SimulaLexer lexer;
-//	public List<String> sourceLines;
-    
-//    public LspDocument simulaCompiler;
     
 	/// Compiler state: True while Parsing
 	public boolean duringParsing;
@@ -38,8 +35,6 @@ public class SimulaBuilder {
 	
     private LexToken prevParserToken;
     private LexToken currentParserToken;
-//	/// The saved Token used by 'saveCurrentToken'
-//	private LexToken savedToken;
 	/// The rollBackIndex Token used by 'saveCurrentToken', 'rollBackTo' and 'getNextParserToken'
 	private int rollBackIndex;
 
@@ -87,7 +82,7 @@ public class SimulaBuilder {
 			Util.println("------------ NEW SimulaBuilder:  SIMULA VARIABLES SUMMARY  ------------");
 			Util.println("LspDocument.sourceFileName     " + lspDocument.documentUri);
 			Util.println("LspDocument.sourceFileDir   " + lspDocument.sourceFileDir);
-			Util.println("LspDocument.documentVersion " + lspDocument.documentVersion);
+//			Util.println("LspDocument.documentVersion " + lspDocument.documentVersion);
 
 			Option.print(" SIMULA VARIABLES SUMMARY");
 			
@@ -97,35 +92,16 @@ public class SimulaBuilder {
 	
 	public void doBuilding() {
 		if (Option.verbose) Util.println("SimulaBuilder.doBuilding: BEGIN");
-		boolean builderTerminateNormally = this.doParsing(this);
+		SourceTextReader reader = lspDocument.documentCash.getSourceTextReader();
+		lexer.setSourceTextReader(reader);
 		
-//		if(! diagnostics.isEmpty() ) builderTerminateNormally = false;
-		if(this.nErrors > 0) builderTerminateNormally = false;
+		boolean parserTerminateNormally = this.doParsing(this);
+		if(this.nErrors > 0) parserTerminateNormally = false;
+		if(parserTerminateNormally) this.doChecking();
 		
-		List<String> sourceLines = lspDocument.sourceLines;
-		
-		boolean TESTING = false;//true;
-		if(TESTING) {
-			int lastPrintedLine = 0;
-			Util.println("SimulaBuilder.doBuilding: PARSING DONE:");
-			Util.println("SimulaBuilder.doBuilding: Line 0: |" + Comn.printable(sourceLines.get(0)) + '|');
-			for(LexToken lexToken:lexTokenList) {
-				if(lexToken.lineNumber > lastPrintedLine) {
-					lastPrintedLine = lexToken.lineNumber;
-					Util.println("\nSimulaBuilder.doBuilding: Line " + lastPrintedLine + ": |" + Comn.printable(sourceLines.get(lastPrintedLine)) + '|');
-				}
-				Util.println("SimulaBuilder.doBuilding: LexToken: " + lexToken);				
-			}
-		}
-		
-		if(builderTerminateNormally) {	
-			this.doChecking();
-//		} else {
-//			Util.IERR("");
-		}
-    	this.semTokenList = TokenManager.generateSemanticTokens(sourceLines, lexTokenList);
+    	this.semTokenList = TokenManager.generateSemanticTokens(reader.sourceLines, lexTokenList);
 		if(Option.LEX_VERIFY) {
-			TokenManager.tokenListVerifyer(sourceLines, semTokenList);
+			TokenManager.tokenListVerifyer(reader.sourceLines, semTokenList);
 		}
 		if(Option.verbose)
 			Util.println("SimulaBuilder.doBuilding: DONE: nErrors=" + nErrors);
@@ -134,10 +110,10 @@ public class SimulaBuilder {
 	// ***************************************************************
 	// *** Scanning and Parsing
 	// ***************************************************************
-	public boolean doParsing(SimulaBuilder simBuilder) {
+	public boolean doParsing(final SimulaBuilder simBuilder) {
 		boolean builderTerminateNormally = false;
 		lspDocument.currentSimBuilder.duringParsing = true;
-    	LOG.trace("SimulaBuilder.doParsing: BEGIN");
+    	if(Option.verbose) Util.println("SimulaBuilder.doParsing: BEGIN");
     	
         // Do the actual Building
 		simBuilder.getNextParserToken();
@@ -151,7 +127,7 @@ public class SimulaBuilder {
 			simBuilder.lexer.flush();
         }
 
-    	LOG.trace("SimulaBuilder: syntaxTree, tokenList and diagnostics DONE");
+        if(Option.verbose) Util.println("SimulaBuilder.doParsing: syntaxTree, tokenList and diagnostics DONE");
 //    	Util.println("SimulaBuilder: this.syntaxTree: "+simBuilder.syntaxTree); // Root of Syntax Tree
 //    	Util.println("SimulaBuilder: this.diagnostics: "+simBuilder.diagnostics);
 //    	Util.println("SimulaBuilder: this.tokenList: "+simBuilder.tokenList);
@@ -169,7 +145,7 @@ public class SimulaBuilder {
 			Util.println("BEGIN Semantic Checker");
 		lspDocument.currentSimBuilder.duringParsing = false;
 		lspDocument.currentSimBuilder.duringChecking = true;
-    	LOG.trace("SimulaBuilder.doChecking: BEGIN");
+		if(Option.verbose) Util.println("SimulaBuilder.doChecking: BEGIN");
 		StandardClass.ENVIRONMENT.doChecking();
 		ProgramModule programModule = lspDocument.currentSimBuilder.syntaxTree;
 		programModule.doChecking();

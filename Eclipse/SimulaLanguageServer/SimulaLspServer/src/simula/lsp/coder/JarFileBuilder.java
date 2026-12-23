@@ -146,7 +146,7 @@ public class JarFileBuilder {
 	/// @return the outputJarFile
 	/// @throws IOException if something went wrong
 	private File close(final SimulaCoder simCoder) throws IOException {
-		Util.println("JarFileBuilder.close: BEGIN: ");
+		if(Option.verbose) Util.println("JarFileBuilder.close: BEGIN: ");
 		if(TESTING) {
 			Util.println("JarFileBuilder.close: BEGIN: ");
 	    	Util.doListDirectory("JarFileBuilder.close: BEGIN: ", ""+simCoder.tempClassFileDir + "/" + LspDocument.packetName);
@@ -174,7 +174,7 @@ public class JarFileBuilder {
 	    	Util.doListDirectory("JarFileBuilder.close: END: ", ""+simCoder.tempClassFileDir + "/" + LspDocument.packetName);
 		}
 
-		Util.println("JarFileBuilder.close: END Create .jar File: " + outputJarFile);
+		if(Option.verbose) Util.println("JarFileBuilder.close: END Create .jar File: " + outputJarFile);
 		return (outputJarFile);
 	}
 

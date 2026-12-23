@@ -30,6 +30,8 @@ import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
+/// @author Øystein Myhre Andersen
+/// @author Google AI
 public class SimulaExecutor {
 
     /// Add Runtime options to the argument vector.
@@ -51,7 +53,7 @@ public class SimulaExecutor {
 	/// - SimulaExecutor.doCodeAndGenerateJarfile
 	public static void doRunGenerateJarfile(final LspDocument lspDocument, final List<?> args, final boolean join) {
     	ProgramModule programModule = lspDocument.getSyntaxTree();
-		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: programModule: " + programModule);
+		if(Option.verbose) Util.println("SimulaExecutor.doRunGenerateJarfile: programModule: " + programModule);
 		for(int i=0;i<args.size();i++) {
 			String key = args.get(i).toString();
             setRuntimeOption(key, true);			
@@ -85,7 +87,7 @@ public class SimulaExecutor {
         });
 		
         LOG.info("SimulaExecutor.doRunGenerateJarfile: DETTE MÅ FORSTÅS OG IMPLEMENTERES");
-        LOG.info("SimulaExecutor.doRunGenerateJarfile: documentUri:   " + lspDocument.getUri());
+//        LOG.info("SimulaExecutor.doRunGenerateJarfile: documentUri:   " + lspDocument.getUri());
         LOG.info("SimulaExecutor.doRunGenerateJarfile: stopOnEntry:   " + stopOnEntry);
         LOG.info("SimulaExecutor.doRunGenerateJarfile: sourceFileDir: " + sourceFileDir);
 
@@ -98,7 +100,7 @@ public class SimulaExecutor {
 	}
 
 	public static void doRunGeneratedJar(final SimulaCoder simCoder, final boolean join) {
-		Util.println("doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
+		if(Option.verbose) Util.println("SimulaCoder.doRunGeneratedJar: generatedJarFile="+simCoder.generatedJarFile);
 
 		if(simCoder.generatedJarFile == null)
 			throw new RuntimeException("Missing generatedJarFile, can't run: simCoder: " + simCoder);
@@ -117,7 +119,7 @@ public class SimulaExecutor {
     	File sourceFileDir = simCoder.lspDocument.sourceFileDir;
     	String RUNTIME_USER_DIR = sourceFileDir.toString();
 
-		Util.println("SimulaCoder.doRunGeneratedJar: RUNTIME_USER_DIR: " + RUNTIME_USER_DIR);
+    	if(Option.verbose) Util.println("SimulaCoder.doRunGeneratedJar: RUNTIME_USER_DIR: " + RUNTIME_USER_DIR);
 		if (RUNTIME_USER_DIR.length() > 0) {
 			cmds.add("-userDir");
 			cmds.add(RUNTIME_USER_DIR);
@@ -208,7 +210,7 @@ public class SimulaExecutor {
 //		String documentUri = documentUri;
 		int version = 1;
 		try {
-			Util.println("SimulaExecutor.doOpen: documentUri: " + documentUri);
+			if(Option.verbose) Util.println("SimulaExecutor.doOpen: documentUri: " + documentUri);
 			String content = Files.readString(Path.of(documentUri));
 			SimulaTextDocumentService simulaTextDocumentService = LspGlobal.getSimulaTextDocumentService();
 			TextDocumentItem textDocument = new TextDocumentItem(documentUri.toString(), "Simula", version, content);
@@ -231,8 +233,8 @@ public class SimulaExecutor {
 	/// 	SimulaLanguageServer.main  when --debugRun
 //	public static void doBuildAndCodeAndRun(final URI documentUri, List<String> argv) {
 	public static void doCodeAndRun(final URI documentUri, List<String> argv) {
-		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: documentUri: " + documentUri);
-		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: LspDocument.simulaRtsLib: " + LspDocument.simulaRtsLib);
+//		Util.println("SimulaExecutor.doCodeAndRun: documentUri: " + documentUri);
+//		Util.println("SimulaExecutor.doCodeAndRun: LspDocument.simulaRtsLib: " + LspDocument.simulaRtsLib);
     	
     	if(argv != null) {
 	    	String[] args = argv.toArray(new String[0]);
@@ -251,7 +253,7 @@ public class SimulaExecutor {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		Util.println("SimulaExecutor.doCodeAndGenerateJarfile: simCoder DONE: nErrors=" + simCoder.nErrors);
+//		Util.println("SimulaExecutor.doCodeAndRun: simCoder DONE: nErrors=" + simCoder.nErrors);
     	if(simCoder.nErrors != 0)
     		Util.IERR("Can't run due to " + simCoder.nErrors + " errors.");
     	

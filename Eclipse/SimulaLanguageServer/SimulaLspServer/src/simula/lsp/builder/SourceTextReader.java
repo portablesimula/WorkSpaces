@@ -5,7 +5,7 @@ import java.util.List;
 import simula.lsp.utilities.Comn;
 
 public class SourceTextReader {
-    private List<String> sourceLines;
+    public List<String> sourceLines;
     private int charIndex;
     private int lineIndex;
     
@@ -17,7 +17,8 @@ public class SourceTextReader {
     
 	/// ISO EM(EndMedia) character used to denote end-of-input
 	/// Unicode: 25 = \u0019 End of Medium
-    public static final int EOF_MARK=25;
+    public static final int EOF_MARK = 25;
+    public static final String EOF_LINE = ""+(char)EOF_MARK;
     
     /// Set 'true' when EOF-character EOF_MARK was read.
     private boolean EOF_SEEN=false;

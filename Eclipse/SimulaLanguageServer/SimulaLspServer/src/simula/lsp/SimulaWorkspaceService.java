@@ -21,6 +21,8 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+/// @author Øystein Myhre Andersen
+/// @author Google AI
 public class SimulaWorkspaceService implements WorkspaceService {
 
     /// Triggered when settings change in the client/IDE

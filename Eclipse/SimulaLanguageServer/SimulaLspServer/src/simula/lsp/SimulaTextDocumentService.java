@@ -8,7 +8,6 @@ import org.eclipse.lsp4j.jsonrpc.messages.ResponseError;
 import org.eclipse.lsp4j.jsonrpc.messages.ResponseErrorCode;
 import org.eclipse.lsp4j.services.TextDocumentService;
 
-import simula.lsp.builder.DocumentTextUpdater;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.LspGlobal;
@@ -21,6 +20,8 @@ import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
 
+/// @author Øystein Myhre Andersen
+/// @author Google AI
 public class SimulaTextDocumentService implements TextDocumentService {
 
     public SimulaTextDocumentService(SimulaLanguageServer myLanguageServer) {
@@ -43,26 +44,28 @@ public class SimulaTextDocumentService implements TextDocumentService {
     		String sourceCode = itm.getText();
     		// TODO: Store file content in an internal cache and trigger validations
     		int version = itm.getVersion();
-    		LOG.trace("\nGot Notification: didOpen: " + documentUri);
+    		if(Option.verbose) Util.println("\nGot Notification: didOpen: " + documentUri);
     		didOpen_internal(URI.create(documentUri), version, sourceCode);
     	} catch(Throwable e) {
+//    		Util.println("SimulaTextDocumentService.didOpen: Got exception: " + e);
+//    		Util.dumpStack("SimulaTextDocumentService.didOpen: Got exception: " + e);
     		LOG.severe("SimulaTextDocumentService.didOpen: Got exception: " + e);
     	}
     }
     
     public static void didOpen_internal(final URI documentUri, final int version, final String sourceCode) {
-    	Util.println("SimulaTextDocumentService.didOpen_internal: Version=" + version + ", URI=" + documentUri);
+    	if(Option.verbose) Util.println("SimulaTextDocumentService.didOpen_internal: Version=" + version + ", URI=" + documentUri);
     	if(DocumentSet.getDocument(documentUri) != null) {
     		Util.IERR("SimulaTextDocumentService.didOpen_internal: DOKUMENTET FINNES FRA FØR: " + documentUri);
     	}
     	LspDocument lspDocument = new LspDocument(documentUri, version, sourceCode);
     	DocumentSet.putDocument(documentUri, lspDocument);
-    	DocumentSet.printOpenDocuments("SimulaTextDocumentService.didOpen_internal: openDocuments: ");
+//    	DocumentSet.printOpenDocuments("SimulaTextDocumentService.didOpen_internal: openDocuments: ");
     	
     	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
-		lspDocument.currentSimBuilder.doBuilding();
-		lspDocument.publishDiagnostics();
-    	Util.println("SimulaTextDocumentService.didOpen_internal: RETURNS");
+ 		lspDocument.currentSimBuilder.doBuilding();
+ 		lspDocument.publishDiagnostics();
+ 		if(Option.verbose) Util.println("SimulaTextDocumentService.didOpen_internal: RETURNS");
     }
 
     
@@ -77,7 +80,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     		String documentUri = params.getTextDocument().getUri();
     		// The changes array contains the delta updates or full text
     		List<TextDocumentContentChangeEvent> changes = params.getContentChanges();
-    		LOG.trace("\nGot Notification: SimulaTextDocumentService.didChange: " + documentUri);
+    		if(Option.verbose) Util.println("\nGot Notification: SimulaTextDocumentService.didChange: " + documentUri);
     		didChange_internal(URI.create(documentUri), changes);
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didChange: Got exception: " + e);
@@ -85,17 +88,33 @@ public class SimulaTextDocumentService implements TextDocumentService {
     }
     
 	public static void didChange_internal(final URI documentUri, final List<TextDocumentContentChangeEvent> changes) {
-    	LOG.trace("SimulaTextDocumentService.didChange_internal: BEGIN");
+		if(Option.verbose) Util.println("SimulaTextDocumentService.didChange_internal: BEGIN");
     	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
-    	lspDocument.sourceLines = DocumentTextUpdater.applyChanges(lspDocument.sourceLines, changes);
+    	lspDocument.documentCash.applyChanges(changes);
     	
     	lspDocument.currentSimBuilder = new SimulaBuilder(lspDocument);
 		lspDocument.currentSimBuilder.doBuilding();
 		lspDocument.publishDiagnostics();
-    	LOG.trace("SimulaTextDocumentService.didChange_internal: RETURNS");
+		if(Option.verbose) Util.println("SimulaTextDocumentService.didChange_internal: RETURNS");
 	}
 
+
 	
+    // ******************************
+    // *** Notification: willSave ***
+    // ******************************
+	///The document will save notification is sent from the client to the server before the document is actually saved.
+//	public static void willSave(WillSaveTextDocumentParams params, SimulaLanguageServer server) {
+	public static void willSave(final URI documentUri, final String reason) {
+//    	LspDocument lspDocument = openDocuments.get(documentUri);
+
+		// 2. Add your pre-save routine here
+		if(Option.verbose) Util.println("\nGot Notification: SimulaTextDocumentService.willSave: " + documentUri + " due to reason: " + reason);
+
+		// Since TextDocumentSyncKind is 'Full', you already have the latest text state 
+		// synchronized via your prior 'didChange' notification handlers.
+	}
+
     // *****************************
     // *** Notification: didSave ***
     // *****************************
@@ -106,7 +125,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	try {
     		String documentUri = params.getTextDocument().getUri();
     		// Handle post-save hooks if necessary
-    		LOG.trace("\nGot Notification: didSave: " + documentUri);
+    		if(Option.verbose) Util.println("\nGot Notification: didSave: " + documentUri);
     		didSave_internal(URI.create(documentUri));
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didSave: Got exception: " + e);
@@ -115,9 +134,10 @@ public class SimulaTextDocumentService implements TextDocumentService {
 
     public static void didSave_internal(final URI documentUri) throws IOException {
     	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
-		List<String> sourceLines =  lspDocument.sourceLines;
-		if(Option.CHG_VERIFY)
-			LspDocument.verifyFileContent(documentUri, sourceLines);
+		if(Option.CHG_VERIFY) {
+//			lspDocument.verifyFileContent(documentUri, sourceLines);
+			lspDocument.documentCash.verifyFileContent(documentUri);
+		}
 	}
 
     
@@ -132,7 +152,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     public void didClose(DidCloseTextDocumentParams params) {
     	try {
     		String documentUri = params.getTextDocument().getUri();
-    		LOG.trace("\nGot Notification: didClose: " + documentUri);
+    		if(Option.verbose) Util.println("\nGot Notification: didClose: " + documentUri);
     		didClose_internal(URI.create(documentUri));
     	} catch(Throwable e) {
     		LOG.severe("SimulaTextDocumentService.didClose: Got exception: " + e);
@@ -140,10 +160,9 @@ public class SimulaTextDocumentService implements TextDocumentService {
     }
 	
 	public static void didClose_internal(final URI documentUri) {
-		DocumentSet.printOpenDocuments("LspDocument.didClose: openDocuments: ");
+//		DocumentSet.printOpenDocuments("LspDocument_internal.didClose: openDocuments: ");
         DocumentSet.remove(documentUri);
-        LOG.trace("LspDocument.didClose: " + documentUri);
-//        LOG.trace("LspDocument.didClose: openDocuments: " + openDocuments);
+        if(Option.verbose) Util.println("SimulaTextDocumentService.didClose_internal: " + documentUri);
 	}
 
     
@@ -154,15 +173,14 @@ public class SimulaTextDocumentService implements TextDocumentService {
 	/// to the server to return the semantic tokens for a whole file.
     @Override
     public CompletableFuture<SemanticTokens> semanticTokensFull(SemanticTokensParams params) {
-    	if(Option.verbose) {
-    		Util.println("Got Request: semanticTokensFull: params: " + params);
-    	}
+    	if(Option.verbose) Util.println("\nGot Request: semanticTokensFull: params: " + params);
+    	
         // 1. Use computeAsync to automatically hook into LSP cancellation tokens
         return CompletableFutures.computeAsync(cancelToken -> {
             // Check if the client canceled the request before starting heavy computation
             cancelToken.checkCanceled();
             try {
-                SemanticTokens semanticTokens = semanticTokensFull_Local(params);
+                SemanticTokens semanticTokens = semanticTokensFull_internal(params);
                 cancelToken.checkCanceled();
                 return semanticTokens;
             } catch (Exception e) {
@@ -181,17 +199,17 @@ public class SimulaTextDocumentService implements TextDocumentService {
             }
         });
     }
-    private SemanticTokens semanticTokensFull_Local(SemanticTokensParams params) {
+    private SemanticTokens semanticTokensFull_internal(SemanticTokensParams params) {
     	if(params == null) {
     		return null;
     	}
     	String documentUri = params.getTextDocument().getUri();
-    	Util.println("\nGot Request: semanticTokensFull: " + documentUri);
+    	if(Option.verbose) Util.println("\nGot Request: semanticTokensFull_Local: " + documentUri);
     	
 //    	List<Integer> tokens = semanticTokensFull_internal(URI.create(documentUri));
     	LspDocument lspDocument = DocumentSet.getDocument(URI.create(documentUri));
     	List<Integer> tokens = lspDocument.currentSimBuilder.semTokenList;
-    	Util.println("LspDocument.semanticTokensFull: semanticTokens.size=" + tokens.size());
+    	if(Option.verbose) Util.println("SimulaTextDocumentService.semanticTokensFull_internal: semanticTokens.size=" + tokens.size());
     	return new SemanticTokens(tokens);
     }
 

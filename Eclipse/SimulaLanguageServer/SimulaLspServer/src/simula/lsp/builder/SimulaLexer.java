@@ -33,11 +33,11 @@ import simula.lsp.utilities.Util;
 /// 
 /// @author Øystein Myhre Andersen
 public final class SimulaLexer {
+	private SimulaBuilder simBuilder;
+
 	private boolean TRACE_CURRENT_COLUMN = false;// true;//false;
 	private SourceTextReader reader;
 	
-	private SimulaBuilder simBuilder;
-    private List<String> sourceLines;
     private int currentColumn;
     private int tokenStartPos; // Used to calculate length
     
@@ -84,28 +84,23 @@ public final class SimulaLexer {
 	/// @param editorMode true: delivers tokens to the SimulaEditor
 	public SimulaLexer(final SimulaBuilder simBuilder) {
 		this.simBuilder = simBuilder;
-		this.sourceLines = simBuilder.lspDocument.sourceLines;
-		this.reader = new SourceTextReader(sourceLines);
 		LspGlobal.sourceLineNumber=1;
 	}
+
+	
+	public void setSourceTextReader(final SourceTextReader sourceTextReader) {
+		this.reader = sourceTextReader;
+	}
+
 
 	/// Return next 'Parser' token.
 	/// Skip Comment, Whitespace and Newline tokens.
 	public LexToken getNextParserToken() {
         while(true) {
     		LexToken lexToken = nextToken();
-//    		if(lexToken == null) {
-//    			lexToken = getEOFToken();
-//    		}
         	if(lexToken.isParserToken()) return lexToken;
 		}
 	}
-
-//	private LexToken getEOFToken() {
-//		// TODO Auto-generated method stub
-//		Util.IERR("MÅ SKRIVES");
-//		return null;
-//	}
 
     //********************************************************************************
     //**	                                                                 nextToken 
@@ -1430,8 +1425,7 @@ public final class SimulaLexer {
 	
     /// Only when Option LEX_VERIFY = true
     public void verifyToken(LexToken lexToken, int lineNumber, int column, int length) {
-//    	String sourceLine = sourceLines.get(lineNumber);
-    	String sourceLine = sourceLines.get(lineNumber).stripTrailing() + '\n'; 
+    	String sourceLine = reader.sourceLines.get(lineNumber).stripTrailing() + '\n'; 
 //    	IO.println("SimulaLexer.verifyToken: sourceLine|" + Comn.printable(sourceLine) + '|');
 		int check = column + length;
 		if(length == 0) {

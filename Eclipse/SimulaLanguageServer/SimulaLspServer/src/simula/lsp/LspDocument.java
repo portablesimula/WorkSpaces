@@ -1,24 +1,17 @@
 package simula.lsp;
 
 import java.io.File;
-import java.io.IOException;
 import java.net.URI;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Vector;
 import org.eclipse.lsp4j.Diagnostic;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.SourceTextReader;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.declaration.StandardClass;
 import simula.lsp.syntaxClass.statement.ProgramModule;
-import simula.lsp.utilities.Comn;
-import simula.lsp.utilities.LOG;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
@@ -31,12 +24,13 @@ import simula.lsp.utilities.Util;
 public class LspDocument {
 
 	final public URI documentUri;
+//	public String sourceCode;
+//	public List<String> sourceLines;
+//	public int documentVersion;
+	public DocumentCash documentCash;
+	
 	final public File sourceFileDir;
-	public int documentVersion;
-	
-	public String sourceCode;
-	public List<String> sourceLines;
-	
+		
 	public SimulaBuilder currentSimBuilder;
 	public SimulaCoder currentSimCoder;
 	
@@ -107,7 +101,6 @@ public class LspDocument {
     	Path documentPath = this.getDocumentPath();
     	File documentFile = this.getDocumentFile();
     	File parentFile = documentFile.getParentFile();
-//    	Option.rts.RUNTIME_USER_DIR = parentFile.toString();
     	
     	if(Option.verbose) {
 	    	Util.println("NEW LspDocument: documentUri: " + documentUri);
@@ -117,8 +110,6 @@ public class LspDocument {
     	}
             	
     	this.sourceFileDir = parentFile;
-    	this.documentVersion = documentVersion;
-    	this.sourceCode = sourceCode;    		    		
     	sourceFileName = documentFile.toString();
 		sourceName = getSourceName(documentPath.toString());
 		externalJarFileNames = new Vector<String>();
@@ -126,11 +117,7 @@ public class LspDocument {
 		StandardClass.INITIATE(this);
 		createJarFilesDirectory();
     	
-    	// Expand SourceCode
-		this.sourceLines = getLines(sourceCode);
-        // Add extra EOF-Mark
-		this.sourceLines.add(""+(char)SourceTextReader.EOF_MARK);
-
+		this.documentCash = new DocumentCash(documentVersion, sourceCode);
     	if(Option.verbose) Util.println("NEW LspDocument: DONE");
     }
     
@@ -141,21 +128,6 @@ public class LspDocument {
     
     public File getDocumentFile() {
     	return new File(documentUri);
-    }
-    
-    public static List<String> getLines(String text){
-    	List<String> lines; // = new ArrayList<String>();
-    	// Split source text into lines keeping newline characters
-        String[] linesArray = text.split("(?<=\\n)");
-        lines = new ArrayList<>(Arrays.asList(linesArray));
-		if(Option.verbose) {
-			Util.println("\nLspDocument.getLines: INPUT Text|" + Comn.printable(text) + '|');
-			int i = 0;
-			for(String line:lines) {
-				Util.println("LspDocument.getLines: line " + (i++) + "|" + Comn.printable(line) + '|');			
-			}
-		}
-    	return lines;
     }
 
 	private void createJarFilesDirectory() {
@@ -198,123 +170,19 @@ public class LspDocument {
 		return currentSimBuilder.syntaxTree;
 	}
 
-//	/// Set the text document's SyntaxTree.
-//	public void setSyntaxTree(final ProgramModule syntaxTree) {
-//		this.syntaxTree = syntaxTree;
-//	}
-
 	/// Get the text document's diagnostics.
 	public List<Diagnostic> getDiagnostis() {
 		return currentSimBuilder.diagnostics;
 	}
-	
-//	public void addDiagnostic(Diagnostic diagnostic) {
-//		simBuilder.diagnostics.add(diagnostic);
-//	}
 
-//	/// Set the text document's diagnostics.
-//	public void setDiagnostics(final List<Diagnostic> diagnostics) {
-//		this.diagnostics = diagnostics;
-//	}
-
-	/// Get the text document's uri.
-	public URI getUri() {
-		return documentUri;
-	}
-
-//	/// Set the text document's uri.
-//	public void setUri(final String uri) {
-//		documentUri = uri;
-//	}
-
-	/// Get the version number of this document (it will strictly increase after each change, including undo/redo).
-	public int getVersion() {
-		return documentVersion;
-	}
-
-	/// Set the version number of this document (it will strictly increase after each change, including undo/redo).
-	public void setVersion(final int documentVersion) {
-		this.documentVersion = documentVersion;
-	}
-
-	/// Get the content of the opened text document.
-	public String getText() {
-//		Util.IERR("LspDocument.getText: NOT IMPL");
-		for(String line:sourceLines) {
-			LOG.trace("LspDocument.getText: Line|" + Comn.printable(line) + '|');
-		}
-//		String sourceCode = String.join(System.lineSeparator(), sourceLines);
-		String sourceCode = String.join("", sourceLines);
-		return sourceCode;
+	/// Get the content of the cashed document.
+	public String getDocumentText() {
+		return documentCash.getDocumentText();
 	}
 
 	/// Set the content of the opened text document.
-	public void setText(final String text) {
-//		Util.IERR("LspDocument.setText: NOT IMPL");
-		sourceLines = text.lines()
-                .map(String::strip)
-                .toList();
-		for(String line:sourceLines) {
-			LOG.trace("LspDocument.setText: Line|" + Comn.printable(line) + '|');
-		}
-	}
-
-	
-	///The document will save notification is sent from the client to the server before the document is actually saved.
-//	public static void willSave(WillSaveTextDocumentParams params, SimulaLanguageServer server) {
-	public static void willSave(final URI documentUri, final String reason) {
-//    	LspDocument lspDocument = openDocuments.get(documentUri);
-
-		// 2. Add your pre-save routine here
-		LOG.trace("Document is about to save: " + documentUri + " due to reason: " + reason);
-
-		// Since TextDocumentSyncKind is 'Full', you already have the latest text state 
-		// synchronized via your prior 'didChange' notification handlers.
-		performPreSaveCleanup(documentUri);
-	}
-
-	private static void performPreSaveCleanup(URI documentUri) {
-		// Implement server-side logic here (e.g., locking states, clearing stale caches)
-	}
-	
-	/// Verify that the file referenced by the URI has the same content as the local cash of sourceLines.
-	/// @param documentUri URI of file maintained by the Client
-	/// @param sourceLines Source lines maintained by this Server
-	/// @throws IOException 
-	public static void verifyFileContent(final URI documentUri, List<String> sourceLines) throws IOException {
-		Path path = Path.of(documentUri);
-		String fileText = Files.readString(path);
-		List<String> fileLines = getLines(fileText);
-        // Add extra EOF-Mark
-		fileLines.add(""+(char)SourceTextReader.EOF_MARK);
-		int lng1 = fileLines.size();
-		int lng2 = sourceLines.size();
-		if(lng1 != lng2) {
-			Util.printError("LspDocument.verifyFileContent: VERIFIER FAILED: Internal text(size:"+lng2+") differ from saved text(size:"+lng1+"): different size");
-			LOG.trace("\nLspDocument.verifyFileContent: INTERNAL Text: ");
-			int i = 0;
-			for(String line:sourceLines) {
-		    	LOG.trace("LspDocument.didSave: line " + (i++) + "|" + Comn.printable(line) + '|');			
-			}
-			LOG.trace("\nLspDocument.verifyFileContent: FILE Text: ");
-			i = 0;
-			for(String line:fileLines) {
-		    	LOG.trace("LspDocument.verifyFileContent: line " + (i++) + "|" + Comn.printable(line) + '|');			
-			}
-
-		}
-		int lng = Math.min(lng1, lng2);
-		for(int i = 0; i<lng; i++) {
-			String fileLine = fileLines.get(i);
-			String SourceLine = sourceLines.get(i);
-			if(! SourceLine.equals(fileLine)) {
-				int lineNumber = i + 1;
-				Util.printError("TokenManager.tokenListVerifyer: VERIFIER FAILED: Internal text differ from saved text on line " + lineNumber);
-				Util.printError("Saved File: Text(lng:"+fileLine.length()+"): |" + Comn.printable(fileLine) + '|');
-				Util.printError("Internal:   Text(lng:"+SourceLine.length()+"): |" + Comn.printable(SourceLine) + '|');
-			}
-		}
-	}
+	public void setDocumentText(final String text) {
+		documentCash.setDocumentText(text);	}
 
 	public void publishDiagnostics() {
 		List<Diagnostic> diagnostics = getDiagnostics();
