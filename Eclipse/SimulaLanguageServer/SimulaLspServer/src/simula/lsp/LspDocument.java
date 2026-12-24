@@ -3,6 +3,7 @@ package simula.lsp;
 import java.io.File;
 import java.net.URI;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Vector;
 import org.eclipse.lsp4j.Diagnostic;
@@ -97,37 +98,33 @@ public class LspDocument {
 	// ***************************************************************
     public LspDocument(URI documentUri, int documentVersion, String sourceCode) {
     	this.documentUri = documentUri;
-    	    	
-    	Path documentPath = this.getDocumentPath();
-    	File documentFile = this.getDocumentFile();
-    	File parentFile = documentFile.getParentFile();
-    	
-    	if(Option.verbose) {
-	    	Util.println("NEW LspDocument: documentUri: " + documentUri);
-	    	Util.println("NEW LspDocument: documentPath: " + documentPath);
-	    	Util.println("NEW LspDocument: documentFile: " + documentFile);
-	    	Util.println("NEW LspDocument: parentFile: " + parentFile);
-    	}
-            	
-    	this.sourceFileDir = parentFile;
-    	sourceFileName = documentFile.toString();
-		sourceName = getSourceName(documentPath.toString());
+    	File documentFile = new File(getCleanDocumentPath());
+    	sourceFileDir = documentFile.getParentFile();
+    	sourceFileName = getCleanDocumentPath();
+		sourceName = getSourceName(sourceFileName);
 		externalJarFileNames = new Vector<String>();
 		compileViaJavaSource = false;
 		StandardClass.INITIATE(this);
 		createJarFilesDirectory();
-    	
+    	if(Option.verbose) {
+	    	Util.println("NEW LspDocument: documentUri:  " + documentUri);
+	    	Util.println("NEW LspDocument: sourceFileName: " + sourceFileName);
+	    	Util.println("NEW LspDocument: documentFile: " + sourceName);
+	    	Util.println("NEW LspDocument: sourceFileDir:   " + sourceFileDir);
+    	}
 		this.documentCash = new DocumentCash(documentVersion, sourceCode);
     	if(Option.verbose) Util.println("NEW LspDocument: DONE");
     }
     
-    public Path getDocumentPath() {
-//    	return Paths.get(documentUri.getPath());
-    	return Path.of(documentUri);
-    }
-    
-    public File getDocumentFile() {
-    	return new File(documentUri);
+    private String getCleanDocumentPath() {
+    	String rawPath = documentUri.getRawPath(); 
+//    	Util.println("NEW LspDocument: rawPath: " + rawPath);
+    	// documentUri: file:///C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaTestBatch/src/simulaTestBatch/SimulaTest.sim
+    	// WINDOWS rawPath:    /C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaTestBatch/src/simulaTestBatch/SimulaTest.sim
+    	String cleanPath = rawPath.startsWith("/") ? rawPath.substring(1) : rawPath;
+    	// WINDOWS cleanPath:   C:/GitHub/WorkSpaces/Eclipse/SimulaLanguageServer/SimulaTestBatch/src/simulaTestBatch/SimulaTest.sim
+//    	Util.println("NEW LspDocument: cleanPath: " + cleanPath);
+    	return cleanPath;
     }
 
 	private void createJarFilesDirectory() {

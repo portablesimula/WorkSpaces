@@ -59,13 +59,13 @@ public final class InnerStatement extends Statement {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		SET_SEMANTICS_CHECKED();
 	}
 	
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		// No code !
 	}
 

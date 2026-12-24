@@ -169,7 +169,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		LspGlobal.enterScope(this);
 		if (whenClassIdentifier != null) {
 			Meaning meaning = findMeaning(whenClassIdentifier);
@@ -190,7 +190,7 @@ public final class ConnectionBlock extends DeclarationScope {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		LspGlobal.enterScope(this);
 		JavaSourceFileCoder.code(simCoder,"{");

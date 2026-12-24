@@ -108,7 +108,7 @@ public final class ObjectGenerator extends Expression {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN ObjectGenerator(" + classIdentifier + ").doChecking - Current Scope Chain: " + LspGlobal.getCurrentScope().edScopeChain());
 		meaning = LspGlobal.getCurrentScope().findMeaning(classIdentifier);

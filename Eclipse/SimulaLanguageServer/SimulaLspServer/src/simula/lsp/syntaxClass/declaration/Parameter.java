@@ -179,7 +179,7 @@ public final class Parameter extends Declaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if (kind == 0) {
 			Util.diagnosticError(this, "Parameter " + identifierValue() + " is not specified -- assumed Simple Integer");
 			kind = Kind.Simple;

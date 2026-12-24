@@ -63,7 +63,7 @@ public final class WhileStatement extends Statement {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		condition.doChecking(); condition.backLink=this;
 		if (condition.type == null || condition.type.keyWord != Type.T_BOOLEAN) Util.diagnosticError(condition, "While condition is not Boolean");
 		doStatement.doChecking();
@@ -72,7 +72,7 @@ public final class WhileStatement extends Statement {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		JavaSourceFileCoder.code(simCoder,"while(" + condition.toJavaCode() + ") {");
 		doStatement.doJavaCoding(simCoder);

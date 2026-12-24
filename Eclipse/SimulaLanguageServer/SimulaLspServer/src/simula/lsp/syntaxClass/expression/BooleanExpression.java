@@ -135,7 +135,7 @@ public final class BooleanExpression extends Expression {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN BooleanOperation" + toString() + ".doChecking - Current Scope Chain: " + LspGlobal.getCurrentScope().edScopeChain());
 		switch (opr) {

@@ -116,7 +116,7 @@ public final class ConditionalStatement extends Statement {
 	
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		JavaSourceFileCoder.code(simCoder,"if(_VALUE(" + condition.toJavaCode() + ")) {");
 		thenStatement.doJavaCoding(simCoder);

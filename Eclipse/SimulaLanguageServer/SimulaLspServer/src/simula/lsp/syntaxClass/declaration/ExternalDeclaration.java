@@ -209,7 +209,7 @@ public final class ExternalDeclaration extends Declaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		DeclarationScope declaredIn = LspGlobal.getCurrentScope();
 		// ...
 		

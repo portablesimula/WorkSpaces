@@ -172,7 +172,7 @@ public abstract class SyntaxElement {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		Util.IERR("The method 'doChecking' needs a redefinition in "+this.getClass().getSimpleName());
 	}
 
@@ -210,7 +210,7 @@ public abstract class SyntaxElement {
 
 	/// Output Java code.
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		JavaSourceFileCoder.code(simCoder,toJavaCode());
 	}
 

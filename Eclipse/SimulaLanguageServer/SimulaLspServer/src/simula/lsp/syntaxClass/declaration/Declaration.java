@@ -240,14 +240,14 @@ public abstract class Declaration extends SyntaxElement {
 	/// Output Java ByteCode. Build init code for an Attribute.
 	/// @param codeBuilder the codeBuilder to use.
 	public void buildInitAttribute(CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		Util.IERR("Method buildInitAttribute need a redefinition in "+this.getClass().getSimpleName());
 	}
 
 	/// Output Java ByteCode. Build declaration code for an Attribute.
 	/// @param codeBuilder the codeBuilder to use.
 	public void buildDeclarationCode(final SimulaCoder simCoder, final CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		// Default: No code
 	}
 

@@ -83,7 +83,7 @@ public final class GotoStatement extends Statement {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
   		Type type = label.type;
 		Util.ASSERT(type.keyWord == Type.T_LABEL, "Invariant");

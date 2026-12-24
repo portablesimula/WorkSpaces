@@ -5,7 +5,6 @@
 /// page: https://creativecommons.org/licenses/by/4.0/
 package simula.lsp.utilities;
 
-import java.io.Console;
 import java.io.File;
 import java.util.Stack;
 
@@ -39,7 +38,13 @@ public final class LspGlobal {
 	public static ConsolePanel debugConsole;
 
 	/// The current source line number.
-	public static int sourceLineNumber;
+	private static int sourceLineNumber;
+	public static int getLspSourceLineNumber() {
+		return sourceLineNumber;
+	}
+	public static void setSourceLineNumber(int lineNumber) {
+		sourceLineNumber = lineNumber;
+	}
 	
 	/// Next available Object Sequence Number.
 	public static int Object_SEQU;

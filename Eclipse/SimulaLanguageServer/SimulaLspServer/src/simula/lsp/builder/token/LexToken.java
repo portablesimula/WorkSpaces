@@ -26,7 +26,7 @@ public class LexToken {
 	public String tokenText; // Copied from an interval of SourceText
 	
 	public static LexToken prevToken;
-	public static int lineNumberBeforeScanBasic; // TESTING SCANNER
+//	public static int lineNumberBeforeScanBasic; // TESTING SCANNER
 	
     public void setTokenTypeIndex(String tokenType) {
     	tokenTypeIndex = TokenManager.getTokenTypeIndex(tokenType);

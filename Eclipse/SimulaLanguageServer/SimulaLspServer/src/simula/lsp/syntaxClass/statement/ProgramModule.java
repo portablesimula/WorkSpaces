@@ -211,7 +211,7 @@ public final class ProgramModule extends Statement {
 	/// Create Java ClassFile.
 	/// @throws IOException if something went wrong
 	public void createJavaClassFile(final SimulaCoder simCoder) throws IOException {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		mainModule.createJavaClassFile(simCoder);
 	}
 

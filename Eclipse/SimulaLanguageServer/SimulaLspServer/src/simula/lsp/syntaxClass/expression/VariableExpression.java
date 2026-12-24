@@ -224,7 +224,7 @@ public final class VariableExpression extends Expression {
 			return;
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN Variable(" + identifier.value + ").doChecking: type=" + type);
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		Declaration declaredAs = getMeaning().declaredAs;
 		if (declaredAs != null)
 			this.type = declaredAs.type;

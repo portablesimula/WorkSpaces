@@ -193,7 +193,8 @@ public class ClassDeclaration extends BlockDeclaration {
 		cls.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		cls.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
 //		cls.sourceFileName = simBuilder.lspDocument.documentUri;
-		cls.sourceFileName = simBuilder.lspDocument.getDocumentPath().toString();
+//		cls.sourceFileName = simBuilder.lspDocument.getDocumentPath().toString();
+		cls.sourceFileName = simBuilder.lspDocument.sourceFileName;
 		if(identifier != null) cls.prefix = identifier;
 		cls.declaredIn.hasLocalClasses = true;
 		if (cls.prefix == null)
@@ -449,7 +450,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		LspGlobal.enterScope(this);
 		if(Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN ClassDeclaration(" + this.identifierValue() + ").doChecking");
@@ -865,7 +866,7 @@ public class ClassDeclaration extends BlockDeclaration {
 			if(Option.verbose) Util.println("Skip  doJavaCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);	
 			return;
 		}
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		JavaSourceFileCoder javaCoder = new JavaSourceFileCoder(simCoder, this);
 		LspGlobal.enterScope(this);
 			labelList.setLabelIdexes();
@@ -1268,7 +1269,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	
 	@Override
 	public void buildDeclaration(final SimulaCoder simCoder, final ClassBuilder classBuilder, final BlockDeclaration encloser) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		try {
 			this.createJavaClassFile(simCoder);
 		} catch (IOException e) {
@@ -1278,7 +1279,7 @@ public class ClassDeclaration extends BlockDeclaration {
 
 	@Override
 	public void buildInitAttribute(CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 	}
 
 	// ***********************************************************************************************

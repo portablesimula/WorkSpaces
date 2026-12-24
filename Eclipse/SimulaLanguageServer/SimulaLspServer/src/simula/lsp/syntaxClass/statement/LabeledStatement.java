@@ -65,7 +65,7 @@ public final class LabeledStatement extends Statement {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		JavaSourceFileCoder.code(simCoder,"{");
 		for (LabelDeclaration decl:labels) {
@@ -83,7 +83,7 @@ public final class LabeledStatement extends Statement {
 
 	@Override
 	public void buildByteCode(SimulaCoder simCoder, CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		for (LabelDeclaration lab:labels)
 			lab.doBind(codeBuilder); // Bind Label

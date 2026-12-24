@@ -56,7 +56,7 @@ public final class JavaSourceFileCoder {
 		enclosingJavaCoder = LspGlobal.currentJavaFileCoder;
 		LspGlobal.currentJavaFileCoder = this;
 		javaOutputFile = new File(simCoder.tempJavaFileDir, blockDeclaration.getJavaIdentifier() + ".java");
-		LOG.trace("JavaSourceFileCoder: javaOutputFile: " + javaOutputFile);
+		if(Option.verbose) Util.println("JavaSourceFileCoder: javaOutputFile: " + javaOutputFile);
 		try {
 			javaOutputFile.getParentFile().mkdirs();
 			if (Option.verbose)
@@ -110,7 +110,7 @@ public final class JavaSourceFileCoder {
 	/// 
 	/// @param line a code line
 	public static void code(final SimulaCoder simCoder, final String line) {
-		LspGlobal.currentJavaFileCoder.write(simCoder, LspGlobal.sourceLineNumber, line, LspGlobal.currentJavaFileCoder.modid());
+		LspGlobal.currentJavaFileCoder.write(simCoder, LspGlobal.getLspSourceLineNumber(), line, LspGlobal.currentJavaFileCoder.modid());
 	}
 
 	/// Output a code line with comment.
@@ -215,6 +215,7 @@ public final class JavaSourceFileCoder {
 			s.append("" + i);
 		}
 		s.append(");");
+		
 		writeCode(s.toString());
 	}
 
@@ -222,7 +223,7 @@ public final class JavaSourceFileCoder {
 	/// @param s the code line string
 	private void writeCode(String s) {
 		if (Option.coder.TRACE_CODING)
-			Util.println("CODE " + LspGlobal.sourceLineNumber + ": " + s);
+			Util.println("CODE " + LspGlobal.getLspSourceLineNumber() + ": " + s);
 		Util.ASSERT(writer != null, "Can't Output Code - writer==null");
 		try {
 			writer.write(s.toString() + '\n');

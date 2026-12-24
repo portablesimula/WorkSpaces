@@ -145,7 +145,7 @@ public final class RunSingleTest {
 //		names.add("simtst60.sim"); // OK:  Visibility of protected attributes.
 //
 //		names.add("simtst61.sim"); // OK:  Remote access to attributes which are protected.
-//		names.add("simtst62.sim"); // OK:  Test complex use of detach and resume.  Re-trow
+		names.add("simtst62.sim"); // OK:  Test complex use of detach and resume.  Re-trow
 //		names.add("simtst63.sim"); // OK:  Transmission by name of reference types. 
 //		names.add("simtst64.sim"); // OK:  Parameter transmission by value to classes.
 //		names.add("simtst65.sim"); // OK:  Parameter transmission by reference to classes.
@@ -223,7 +223,7 @@ public final class RunSingleTest {
 //		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
 //			names.add("Precompiled129.sim"); // OK: Precompile this for Simtst 129.
 //			names.add("simtst129.sim"); // OK: Switch in precompiled class
-		names.add("simtst130.sim"); // OK: Class SimLib, a set of utility procedures from DEC Handbook.
+//		names.add("simtst130.sim"); // OK: Class SimLib, a set of utility procedures from DEC Handbook.
 //
 //		names.add("simtst131.sim"); // OK: Catching Errors
 //		names.add("simtst132.sim"); // OK: SPORT Options

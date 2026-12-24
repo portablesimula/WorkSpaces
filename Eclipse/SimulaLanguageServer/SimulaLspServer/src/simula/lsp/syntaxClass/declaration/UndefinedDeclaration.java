@@ -47,7 +47,7 @@ public class UndefinedDeclaration extends Declaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if(type != null) type.doChecking(LspGlobal.getCurrentScope(), this);
 		
 		SET_SEMANTICS_CHECKED();

@@ -157,7 +157,7 @@ public final class Constant extends Expression {
 	@Override
     public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		this.type.doChecking(LspGlobal.getCurrentScope(), this);
 		SET_SEMANTICS_CHECKED();
 	}

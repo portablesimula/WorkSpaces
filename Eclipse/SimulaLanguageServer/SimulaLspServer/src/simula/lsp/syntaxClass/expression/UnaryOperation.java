@@ -86,7 +86,7 @@ public final class UnaryOperation extends Expression {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN UnaryOperation" + toString() + ".doChecking - Current Scope Chain: " + LspGlobal.getCurrentScope().edScopeChain());
 		operand.doChecking();

@@ -48,7 +48,7 @@ public final class InlineStatement extends Statement {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		if(kind.equalsIgnoreCase("detach")) JavaSourceFileCoder.code(simCoder,"detach();","Process'detach");
 		else if(kind.equalsIgnoreCase("terminate")) JavaSourceFileCoder.code(simCoder,"terminate();","Process'terminate");
@@ -59,7 +59,7 @@ public final class InlineStatement extends Statement {
 
 	@Override
 	public void buildByteCode(SimulaCoder simCoder, CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		if(kind.equalsIgnoreCase("detach")) {
 			codeBuilder.aload(0);

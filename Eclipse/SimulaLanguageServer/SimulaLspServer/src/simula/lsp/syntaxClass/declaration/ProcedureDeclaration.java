@@ -341,7 +341,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		LspGlobal.enterScope(this);
 			LabelList.accumLabelList(this);
 			if(type != null) {
@@ -455,7 +455,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	/// Generate java source code for this Procedure.
 	private void doProcedureCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		if (this.isPreCompiledFromFile != null) {
 			if(Option.verbose) Util.println("Skip  doProcedureCoding: " + this.identifierValue() + " -- It is read from " + isPreCompiledFromFile);		
@@ -1011,7 +1011,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		
 	@Override
 	public void buildDeclaration(final SimulaCoder simCoder, final ClassBuilder classBuilder, final BlockDeclaration encloser) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		try {
 			this.createJavaClassFile(simCoder);
 		} catch (IOException e) {
@@ -1021,7 +1021,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 
 	@Override
 	public void buildInitAttribute(CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		// NOTHING
 	}
 

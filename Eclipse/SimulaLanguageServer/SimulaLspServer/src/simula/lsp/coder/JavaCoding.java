@@ -85,7 +85,7 @@ public class JavaCoding {
 		if (Option.internal.DEBUGGING) {
 			arguments.add("-version");
 		}
-		LOG.trace("JavaCoding.callJavaSystemCompiler: classPath=\"" + classPath + "\"");
+		if(Option.verbose) Util.println("JavaCoding.callJavaSystemCompiler: classPath=\"" + classPath + "\"");
 		
 		boolean TESTING = false;//true;
 		String clazzPath = null;

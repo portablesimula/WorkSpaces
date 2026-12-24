@@ -157,7 +157,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		LspGlobal.enterScope(this);
 			LabelList.accumLabelList(this);
 			for (Declaration dcl : declarationList)	dcl.doChecking();
@@ -217,7 +217,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	/// Java Coding utility: Code compound statement
 	private void doCompoundStatementCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		Util.ASSERT(declarationList.isEmpty(), "Invariant");
 		Util.ASSERT(labelList == null || labelList.declaredLabelSize() == 0, "Invariant");
@@ -238,7 +238,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	/// Java Coding utility: Code sub-block
 	private void doSubBlockCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		JavaSourceFileCoder javaCoder = new JavaSourceFileCoder(simCoder, this);
 		LspGlobal.enterScope(this);
@@ -405,7 +405,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 
 	@Override
 	public void buildByteCode(SimulaCoder simCoder, CodeBuilder codeBuilder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		ASSERT_SEMANTICS_CHECKED();
 		if (declarationKind == ObjectKind.CompoundStatement) {
 			build_STMS(simCoder, codeBuilder);

@@ -146,7 +146,7 @@ public class SimpleVariableDeclaration extends Declaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		
 		type.doChecking(LspGlobal.getCurrentScope(), this);
 		if (constantElement != null) {

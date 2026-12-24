@@ -316,7 +316,7 @@ public final class SwitchStatement extends Statement {
 	@Override
     public void doChecking() {
     	if(IS_SEMANTICS_CHECKED()) return;
-    	LspGlobal.sourceLineNumber=firstLineNumber();
+    	LspGlobal.setSourceLineNumber(firstLineNumber());;
     	if(Option.internal.TRACE_CHECKER) Util.TRACE("BEGIN SwitchStatement("+toString()+").doChecking - Current Scope Chain: "+LspGlobal.getCurrentScope().edScopeChain());    
     	lowKey.doChecking(); hiKey.doChecking();
     	switchKey.doChecking();
@@ -338,7 +338,7 @@ public final class SwitchStatement extends Statement {
 	
 	@Override
     public void doJavaCoding(final SimulaCoder simCoder) {
-    	LspGlobal.sourceLineNumber=firstLineNumber();
+    	LspGlobal.setSourceLineNumber(firstLineNumber());;
 	    ASSERT_SEMANTICS_CHECKED();
 	    StringBuilder sb=new StringBuilder();
 	    sb.append("if(").append(switchKey.toJavaCode()).append("<").append(lowKey.toJavaCode());

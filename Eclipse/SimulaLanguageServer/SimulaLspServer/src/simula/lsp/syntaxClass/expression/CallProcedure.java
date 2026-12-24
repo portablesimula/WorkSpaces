@@ -124,12 +124,14 @@ public final class CallProcedure {
 		String params=edProcedureParameters(variable,null,procedure);
 		if(meaning.declaredAs instanceof StandardProcedure)	{
 		    if(Util.equals(variable.identifier.value, "detach")) {
-		    	params="("+LspGlobal.sourceLineNumber+')';
+//		    	params="("+LspGlobal.sourceLineNumber+')';
+		    	params = "(" + variable.firstLineNumber() +')';
 		    }
 		    else if(Util.equals(variable.identifier.value, "call")  
 		          | Util.equals(variable.identifier.value, "resume") 	) {
 		    	params=params.substring(0,params.length()-1);
-		    	params=params+","+LspGlobal.sourceLineNumber+')';
+//		    	params=params+","+LspGlobal.sourceLineNumber+')';
+		    	params = params + "," + variable.firstLineNumber() + ')';
 		    }
 		}
 		String methodCall=meaning.declaredAs.getJavaIdentifier()+params;

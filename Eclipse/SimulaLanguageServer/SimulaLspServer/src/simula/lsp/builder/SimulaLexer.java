@@ -84,7 +84,8 @@ public final class SimulaLexer {
 	/// @param editorMode true: delivers tokens to the SimulaEditor
 	public SimulaLexer(final SimulaBuilder simBuilder) {
 		this.simBuilder = simBuilder;
-		LspGlobal.sourceLineNumber=1;
+//		LspGlobal.sourceLineNumber=1;
+		LspGlobal.setSourceLineNumber(1);
 	}
 
 	
@@ -166,7 +167,7 @@ public final class SimulaLexer {
     private LexToken scanBasic() {
     	if(Option.internal.TRACE_LEXER > 0) Util.TRACE("SimulaScanner.scanBasic, "+edcurrent());
     	while(true)	{
-    		LexToken.lineNumberBeforeScanBasic = LspGlobal.sourceLineNumber;
+//    		LexToken.lineNumberBeforeScanBasic = LspGlobal.sourceLineNumber;
 
     		if(Character.isLetter(reader.getNext())) {
     			return(scanIdentifier());

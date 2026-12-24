@@ -73,7 +73,7 @@ public final class StandardProcedure extends ProcedureDeclaration {
 	public void doChecking() {
 		if(IS_SEMANTICS_CHECKED()) return;
 		LspGlobal.enterScope(this);
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		LspGlobal.exitScope();
 		if(Option.internal.TRACE_CHECKER) Util.TRACE("END StandardProcedure("+toString()+").doChecking - Result type="+this.type);
 		SET_SEMANTICS_CHECKED();

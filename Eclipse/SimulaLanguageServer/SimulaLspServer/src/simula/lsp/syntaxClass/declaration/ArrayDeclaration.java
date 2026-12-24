@@ -229,7 +229,7 @@ public final class ArrayDeclaration extends Declaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if (type == null)
 			type = Type.Real;
 		type.doChecking(declaredIn, this);
@@ -241,7 +241,7 @@ public final class ArrayDeclaration extends Declaration {
 
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		// --------------------------------------------------------------------
 		// public RTS_REAL_ARRAY rTab=null;
@@ -253,7 +253,7 @@ public final class ArrayDeclaration extends Declaration {
 
 	@Override
 	public void doDeclarationCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		// --------------------------------------------------------------------
 		// integer array A(1:4,4:6,6:12);
@@ -277,7 +277,7 @@ public final class ArrayDeclaration extends Declaration {
 	
 	@Override
 	public void buildDeclaration(final SimulaCoder simCoder, final ClassBuilder classBuilder, final BlockDeclaration encloser) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		classBuilder.withField(identifierValue(), RTS.CD.RTS_ARRAY(type), fieldBuilder -> {
 			fieldBuilder

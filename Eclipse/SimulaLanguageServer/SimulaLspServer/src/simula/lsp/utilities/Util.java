@@ -358,7 +358,7 @@ public final class Util {
 	/// @param msg the message to print
 	public static void TRACE(final String msg) {
 		if (Option.internal.TRACING)
-			println("TRACE " + LspGlobal.sourceLineNumber + ": " + msg);
+			println("TRACE: " + msg);
 	}
 
 	/// Utility method: TRACE_OUTPUT

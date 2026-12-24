@@ -88,7 +88,7 @@ public final class RemoteVariable extends Expression {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("BEGIN RemoteVariable" + toString() + ".doChecking - Current Scope Chain: " + LspGlobal.getCurrentScope().edScopeChain());
 		this.type = doRemoteChecking(obj, var);
@@ -101,7 +101,7 @@ public final class RemoteVariable extends Expression {
 	/// @param attr remote attribute
 	/// @return the attribute's type
 	private Type doRemoteChecking(final Expression obj, final Expression attr) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		Type result;
 		obj.doChecking();
 		Type objType = obj.type;

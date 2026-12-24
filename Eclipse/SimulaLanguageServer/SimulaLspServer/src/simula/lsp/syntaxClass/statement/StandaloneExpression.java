@@ -98,7 +98,7 @@ public final class StandaloneExpression extends Statement {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		if (Option.internal.TRACE_CHECKER) Util.TRACE("StandaloneExpression("+expression+").doChecking - Current Scope Chain: "+LspGlobal.getCurrentScope().edScopeChain());
 		expression.doChecking();
 		if(!expression.maybeStatement() && expression.type != Type.Undef) {
@@ -110,7 +110,7 @@ public final class StandaloneExpression extends Statement {
 	
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) {
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		JavaSourceFileCoder.code(simCoder,toJavaCode() + ';');
 	}
 

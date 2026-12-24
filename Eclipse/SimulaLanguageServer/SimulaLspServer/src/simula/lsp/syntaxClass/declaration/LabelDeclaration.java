@@ -60,7 +60,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		DeclarationScope declaredIn = LspGlobal.getCurrentScope();
 		this.externalIdent = "_LABEL_" + declaredIn.externalIdent + '_' + identifierValue() + '_' + declaredIn.prefixLevel();
 		type.doChecking(declaredIn, this);
@@ -82,7 +82,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 	/// Declare a local Label.
 	/// @param encloser the BlockDeclaration to update.
 	public void declareLocalLabel(final SimulaCoder simCoder, final BlockDeclaration encloser) {
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		String ident = getJavaIdentifier();
 		int prefixLevel=0;
 		if(movedTo != null) {

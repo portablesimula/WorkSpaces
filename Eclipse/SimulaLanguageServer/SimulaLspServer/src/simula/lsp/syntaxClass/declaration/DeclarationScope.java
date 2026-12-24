@@ -63,7 +63,8 @@ public abstract class DeclarationScope extends Declaration  {
 	/// @param ident scope identifier
 	protected DeclarationScope(final Identifier ident) {
 		super(ident);
-		declarationList = new DeclarationList(getClass().getSimpleName() + ':' + identifierValue() + ":Line=" + LspGlobal.sourceLineNumber);
+//		declarationList = new DeclarationList(getClass().getSimpleName() + ':' + identifierValue() + ":Line=" + LspGlobal.sourceLineNumber);
+		declarationList = new DeclarationList(getClass().getSimpleName() + ':' + identifierValue());
 		declaredIn = LspGlobal.getCurrentScope();
 		LspGlobal.setScope(this);
 		if (declaredIn != null)

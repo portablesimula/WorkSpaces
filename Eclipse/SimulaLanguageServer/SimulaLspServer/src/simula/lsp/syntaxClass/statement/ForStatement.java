@@ -210,7 +210,7 @@ public final class ForStatement extends Statement {
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())
 			return;
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		controlVariable.doChecking();
 		Declaration decl = controlVariable.meaning.declaredAs;
 		if (decl instanceof Parameter par && par.mode == Parameter.Mode.name) {
@@ -250,7 +250,7 @@ public final class ForStatement extends Statement {
 		//      // Statements ...
 		// }
 		// ------------------------------------------------------------
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		boolean refType = controlVariable.type.isReferenceType();
 		String CB = "CB_" + firstLineNumber();
@@ -326,7 +326,7 @@ public final class ForStatement extends Statement {
 		//      // Statements ...
 		// }
 		// ------------------------------------------------------------
-		LspGlobal.sourceLineNumber = firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());
 		ASSERT_SEMANTICS_CHECKED();
 		
 		codeBuilder

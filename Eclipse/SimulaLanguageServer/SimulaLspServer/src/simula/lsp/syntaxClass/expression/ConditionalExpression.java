@@ -61,7 +61,7 @@ public final class ConditionalExpression extends Expression {
 	@Override
 	public void doChecking() {
 		if (IS_SEMANTICS_CHECKED())	return;
-		LspGlobal.sourceLineNumber=firstLineNumber();
+		LspGlobal.setSourceLineNumber(firstLineNumber());;
 		condition.doChecking();
 		condition.backLink=this; // To ensure _RESULT from functions
 		if(! Type.checkType(condition, Type.T_BOOLEAN)) {
