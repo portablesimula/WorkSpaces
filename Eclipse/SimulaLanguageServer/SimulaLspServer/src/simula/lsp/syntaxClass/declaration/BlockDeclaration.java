@@ -11,8 +11,11 @@ import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.constant.ClassDesc;
 import java.lang.constant.ConstantDescs;
 import java.lang.constant.MethodTypeDesc;
+import java.util.List;
 import java.util.Stack;
 import java.util.Vector;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
@@ -167,6 +170,16 @@ public abstract class BlockDeclaration extends DeclarationScope {
 			if (stm != null) statements.add(stm);
 			Parse.accept(simBuilder, KeyWord.SEMICOLON);
 //		        Util.println("BlockDeclaration.parseBlock: TESTING stm: " + stm);
+		}
+	}
+
+	
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		Util.println("BlockDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": nSourceLines=" + nSourceLines());
+		super.accumFoldingRanges(foldingRanges);
+		for(Statement stm:statements) {
+			stm.accumFoldingRanges(foldingRanges);
 		}
 	}
 	

@@ -13,9 +13,11 @@ import java.lang.classfile.attribute.SourceFileAttribute;
 import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.constant.ClassDesc;
 import java.lang.constant.MethodTypeDesc;
+import java.util.List;
 import java.util.Vector;
 
-import simula.lsp.LspDocument;
+import org.eclipse.lsp4j.FoldingRange;
+
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -167,7 +169,8 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		LspGlobal.exitScope();
 		SET_SEMANTICS_CHECKED();
 	}
-	
+
+		
 	@Override
 	public int getRTBlockLevel() {
 //		ASSERT_SEMANTICS_CHECKED(); // TODO: ER DETTE BRA ?

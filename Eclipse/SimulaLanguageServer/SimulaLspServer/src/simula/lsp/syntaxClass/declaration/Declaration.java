@@ -7,7 +7,10 @@ package simula.lsp.syntaxClass.declaration;
 
 import java.lang.classfile.ClassBuilder;
 import java.lang.classfile.CodeBuilder;
+import java.util.List;
 import java.util.Vector;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
@@ -194,7 +197,7 @@ public abstract class Declaration extends SyntaxElement {
 			LexToken lastParserToken = simBuilder.getCurrentParserToken();
 			decl.setFirstParserToken(firstParserToken);
 			decl.setLastParserToken(lastParserToken);
-//			Util.println("Declaration.acceptDeclaration: range = " + Util.edRange(decl.getLexRange()));
+//			Util.println("Declaration.acceptDeclaration: " + decl.getClass().getSimpleName() + " range = " + Util.edRange(decl.getLexRange()));
 		}
 		Vector<SyntaxElement> declarations = new Vector<SyntaxElement>();
 		declarations.add(decl);
@@ -206,6 +209,7 @@ public abstract class Declaration extends SyntaxElement {
 		while(! (enc instanceof BlockDeclaration)) enc = enc.declaredIn;
 		return (BlockDeclaration) enc;
 	}
+
 	// ***********************************************************************************************
 	// *** Utility: isCompatibleClasses -- Used by IS/IN/QUA-checking and Inspect WHEN
 	// ***********************************************************************************************

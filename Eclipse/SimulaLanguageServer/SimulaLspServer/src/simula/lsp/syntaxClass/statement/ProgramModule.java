@@ -6,6 +6,8 @@
 package simula.lsp.syntaxClass.statement;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Vector;
 
 import simula.lsp.LspDocument;
@@ -34,6 +36,7 @@ import simula.lsp.utilities.ObjectKind;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
+import org.eclipse.lsp4j.FoldingRange;
 import org.eclipse.lsp4j.Position;
 
 /// Simula Program Module.
@@ -204,6 +207,19 @@ public final class ProgramModule extends Statement {
 		mainModule.doChecking();
 		SET_SEMANTICS_CHECKED();
 	}
+	
+
+	public List<FoldingRange> getFoldingRanges() {
+		List<FoldingRange> foldingRanges = new ArrayList<FoldingRange>();
+		Util.println("ProgramModule.getFoldingRanges: " + mainModule.getClass().getSimpleName() + " " + mainModule);
+//		for(Declaration decl:mainModule.declarationList) {
+//			Util.println("ProgramModule.getFoldingRanges: treat:" + decl.getClass().getSimpleName());
+//			decl.accumFoldingRanges(foldingRanges);
+//		}
+		mainModule.accumFoldingRanges(foldingRanges);
+		return foldingRanges;
+	}
+
   
 	@Override
 	public void doJavaCoding(final SimulaCoder simCoder) { mainModule.doJavaCoding(simCoder); }

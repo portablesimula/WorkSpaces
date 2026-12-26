@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.Vector;
 import org.eclipse.lsp4j.Diagnostic;
+import org.eclipse.lsp4j.FoldingRange;
 import org.eclipse.lsp4j.PublishDiagnosticsParams;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.LexToken;
@@ -187,6 +188,13 @@ public class LspDocument {
 			Util.println("LspDocument.publishDiagnostics: " + diagnostics.size());
 		PublishDiagnosticsParams params = new PublishDiagnosticsParams(documentUri.toString(), diagnostics);
 		SimulaLanguageServer.languageClient.publishDiagnostics(params);
+	}
+	
+	public List<FoldingRange> getFoldingRanges() {
+		ProgramModule programModule = currentSimBuilder.syntaxTree;
+		List<FoldingRange> foldingRanges = programModule.getFoldingRanges();
+		Util.println("LspDocument.getFoldingRanges: size=" + foldingRanges.size());
+		return foldingRanges;
 	}
 	
 }

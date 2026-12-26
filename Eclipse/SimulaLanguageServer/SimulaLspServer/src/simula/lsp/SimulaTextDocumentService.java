@@ -212,9 +212,28 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	if(Option.verbose) Util.println("SimulaTextDocumentService.semanticTokensFull_internal: semanticTokens.size=" + tokens.size());
     	return new SemanticTokens(tokens);
     }
+    
+    
+    // *****************************
+    // *** Request: foldingRange ***
+    // *****************************
+    /// The folding range request is sent from the client to the server to
+    /// return all folding ranges found in a given text document.
+    @Override
+    public CompletableFuture<List<FoldingRange>> foldingRange(FoldingRangeRequestParams params) {
+        String uri = params.getTextDocument().getUri();
+        URI documentUri = URI.create(uri);
+//    	if(Option.verbose)
+    		Util.println("\nGot Request: foldingRange: params: " + params);
+    	LspDocument lspDocument = DocumentSet.getDocument(documentUri);
+        return CompletableFuture.supplyAsync(() -> lspDocument.getFoldingRanges());
+    }
 
     
-    // Request: Provide auto-completion suggestions
+    // ***************************
+    // *** Request: completion ***
+    // ***************************
+    /// Request: Provide auto-completion suggestions
     @Override
     public CompletableFuture<Either<List<CompletionItem>, CompletionList>> completion(CompletionParams position) {
         return CompletableFuture.supplyAsync(() -> {

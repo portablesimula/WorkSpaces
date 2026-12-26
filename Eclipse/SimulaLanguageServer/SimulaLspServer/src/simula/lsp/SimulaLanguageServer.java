@@ -244,7 +244,8 @@ public class SimulaLanguageServer implements LanguageServer, LanguageClientAware
 //		serverCapabilities.setHoverProvider(true);
         
         serverCapabilities.setSemanticTokensProvider(TokenManager.getSemanticOptions());
-
+        serverCapabilities.setFoldingRangeProvider(true); // Enable folding range support. See: Request: foldingRange
+        
         // Register the custom commands:
         // I.e: declare your custom build command in the ServerCapabilities 
         // so the client (Eclipse IDE, VS Code, etc.) knows it can trigger it.

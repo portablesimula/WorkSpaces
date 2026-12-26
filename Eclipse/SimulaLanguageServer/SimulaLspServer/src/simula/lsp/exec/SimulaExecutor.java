@@ -20,8 +20,8 @@ import org.eclipse.lsp4j.TraceValue;
 
 import simula.dap.TestBatchClient;
 import simula.lsp.LspDocument;
-import simula.lsp.DocumentSet;
 import simula.lsp.SimulaTextDocumentService;
+import simula.lsp.DocumentSet;
 import simula.lsp.coder.JarFileBuilder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.statement.ProgramModule;

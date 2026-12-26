@@ -7,6 +7,9 @@ package simula.lsp.syntaxClass.statement;
 
 import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
+import java.util.List;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
@@ -84,6 +87,16 @@ public final class BlockStatement extends Statement {
 	/// @param labelcode the label code
 	void addLeadingLabel(String labelcode) {
 		blockDeclaration.addLeadingLabel(labelcode);
+	}
+
+	
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		Util.println("BlockStatement.accumFoldingRanges: " + this.getClass().getSimpleName() + ": nSourceLines=" + nSourceLines());
+		if(this.nSourceLines() > 3) {
+			foldingRanges.add(this.getFoldingRange());
+		}
+		blockDeclaration.accumFoldingRanges(foldingRanges);
 	}
 	
 	@Override

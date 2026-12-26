@@ -17,9 +17,11 @@ import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.constant.ClassDesc;
 import java.lang.constant.MethodTypeDesc;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Vector;
 
-import simula.lsp.LspDocument;
+import org.eclipse.lsp4j.FoldingRange;
+
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -131,7 +133,17 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Possible statements before inner.
 	/// If this is non-null then 'statements' contains the statements after inner
 	public ObjectList<Statement> statements1; // Statement code before inner
+
 	
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		Util.println("ClassDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": nSourceLines=" + nSourceLines());
+		super.accumFoldingRanges(foldingRanges);
+		if(statements1 != null)	for(Statement stm:statements1) {
+			stm.accumFoldingRanges(foldingRanges);
+		}
+	}
+
 	/// Returns true iff this class has an explicit inner statement
 	/// @return true iff this class has an explicit inner statement
 	public boolean hasInner() {	return statements1 != null;	}
@@ -492,6 +504,7 @@ public class ClassDeclaration extends BlockDeclaration {
 			Util.TRACE("END ClassDeclaration("+this.identifier+").doChecking");
 		SET_SEMANTICS_CHECKED();
 	}
+
 
 	// ***********************************************************************************************
 	// *** Utility: checkHiddenList

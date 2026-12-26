@@ -64,6 +64,7 @@ public abstract class Statement extends SyntaxElement {
 	/// Parse a statement.
 	/// @return the statement
 	public static Statement acceptStatement(SimulaBuilder simBuilder) {
+		LexToken firstParserToken = simBuilder.getCurrentParserToken();
 		ObjectList<LabelDeclaration> labels = null;
 		if (Option.internal.TRACE_PARSE) {
 			int lineNumber=Parse.getCurrentParserToken(simBuilder).lineNumber;
@@ -96,6 +97,12 @@ public abstract class Statement extends SyntaxElement {
 //			Util.println("Statement.acceptStatement: prevParserToken: " + simBuilder.prevParserToken());
 			statement = new LabeledStatement(labels, statement);
 //			Util.println("Statement.acceptStatement: DONE LabeledStatement: " + statement);				
+		}
+		if(statement != null) {
+			LexToken lastParserToken = simBuilder.getCurrentParserToken();
+			statement.setFirstParserToken(firstParserToken);
+			statement.setLastParserToken(lastParserToken);
+//			Util.println("Declaration.acceptstatement: " + statement.getClass().getSimpleName() + " range = " + Util.edRange(statement.getLexRange()));
 		}
 //		Util.println("Statement.acceptStatement: DONE: " + statement);
 		return (statement);
