@@ -176,7 +176,7 @@ public abstract class BlockDeclaration extends DeclarationScope {
 	
 	@Override
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		Util.println("BlockDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": nSourceLines=" + nSourceLines());
+		Util.println("BlockDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
 		super.accumFoldingRanges(foldingRanges);
 		for(Statement stm:statements) {
 			stm.accumFoldingRanges(foldingRanges);

@@ -21,6 +21,9 @@ import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.declaration.Declaration;
+import simula.lsp.syntaxClass.declaration.SimpleVariableDeclaration;
+import simula.lsp.syntaxClass.expression.Expression;
+import simula.lsp.syntaxClass.statement.StandaloneExpression;
 import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Util;
 
@@ -225,7 +228,12 @@ public abstract class SyntaxElement {
 	
 	/// Should be redefines for foldable class, procedure, sub-block, ....
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		Util.println(this.getClass().getSimpleName() + ".accumFoldingRanges: DEFAULT do NOTHING");
+		if(this instanceof Expression) ; // Nothing
+		else if(this instanceof StandaloneExpression) ; // Nothing
+		else if(this instanceof SimpleVariableDeclaration) ; // Nothing
+		else if(this instanceof Expression) ; // Nothing
+		else if(this instanceof Expression) ; // Nothing
+		else Util.println(this.getClass().getSimpleName() + ".accumFoldingRanges: DEFAULT do NOTHING");
 		// Default: do nothing
 	}
 
