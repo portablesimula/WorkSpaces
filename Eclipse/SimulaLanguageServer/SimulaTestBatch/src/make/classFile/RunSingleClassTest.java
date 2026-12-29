@@ -63,7 +63,7 @@ public final class RunSingleClassTest {
 		// *** SIMULA TEST BATCH TIL EKSEKVERING
 		// String name=Global.packetName+"/sim/InspectionSamples.sim";
 		
-		names.add("SimulaTest.sim"); // Simula TestBatch Framework
+//		names.add("SimulaTest.sim"); // Simula TestBatch Framework
 //		names.add("simtst00.sim"); // OK:  Empty test
 //		names.add("simtst01.sim"); // OK:  Meaningless test of conditional statements,
 //		names.add("simtst02.sim"); // OK:  Test boolean operators/expressions
@@ -111,7 +111,7 @@ public final class RunSingleClassTest {
 //		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
 //		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
 //		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
-//		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
+		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
 //
 //		names.add("p41.sim");      // OK:  Precompile this for Simtst 41.
 //		names.add("simtst41.sim"); // OK:  Name parameter in external procedure.
@@ -212,7 +212,7 @@ public final class RunSingleClassTest {
 //		names.add("simtst125.sim"); // OK: GOTO LABEL WITHIN NESTED COMPOUND STATEMENTS
 //		names.add("simtst126.sim"); // OK: GOTO SIMPLE SWITCH          AVHENGIG AV NYERE INNER IMPLEMENTERING (TROR JEG)
 //		names.add("simtst127.sim"); // OK: Switch (character) Statement
-		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
+//		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
 //		names.add("Precompiled129.sim"); // OK: Precompile this for Simtst 129.
 //		names.add("simtst129.sim"); // OK: Switch in precompiled class
 //		names.add("simtst130.sim"); // OK: Class SimLib, a set of utility procedures from DEC Handbook.

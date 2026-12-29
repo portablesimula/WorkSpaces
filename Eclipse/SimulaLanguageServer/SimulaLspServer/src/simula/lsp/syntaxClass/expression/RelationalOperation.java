@@ -263,6 +263,7 @@ public final class RelationalOperation extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private RelationalOperation() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

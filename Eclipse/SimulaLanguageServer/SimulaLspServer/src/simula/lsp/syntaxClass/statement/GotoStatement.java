@@ -126,6 +126,7 @@ public final class GotoStatement extends Statement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	public GotoStatement() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

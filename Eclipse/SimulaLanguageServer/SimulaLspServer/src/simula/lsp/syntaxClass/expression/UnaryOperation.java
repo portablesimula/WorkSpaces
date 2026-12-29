@@ -158,6 +158,7 @@ public final class UnaryOperation extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private UnaryOperation() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

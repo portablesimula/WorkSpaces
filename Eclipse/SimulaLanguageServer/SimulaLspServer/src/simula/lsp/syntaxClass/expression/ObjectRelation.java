@@ -173,6 +173,7 @@ public final class ObjectRelation extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private ObjectRelation() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

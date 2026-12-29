@@ -24,9 +24,7 @@ import simula.lsp.syntaxClass.expression.Expression;
 import simula.lsp.syntaxClass.expression.MissingExpression;
 import simula.lsp.syntaxClass.expression.VariableExpression;
 import simula.lsp.utilities.LspGlobal;
-import simula.lsp.utilities.Meaning;
 import simula.lsp.utilities.ObjectKind;
-import simula.lsp.utilities.Option;
 import simula.lsp.utilities.RTS;
 import simula.lsp.utilities.Util;
 

@@ -567,6 +567,7 @@ public final class ArrayDeclaration extends Declaration {
 	public ArrayDeclaration() {
 		super(null);
 		this.declarationKind = ObjectKind.ArrayDeclaration;
+		this.tokenRange.owner = null;
 	}
 
 	@Override

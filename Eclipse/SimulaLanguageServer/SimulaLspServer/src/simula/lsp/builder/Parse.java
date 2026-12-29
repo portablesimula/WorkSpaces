@@ -4,7 +4,6 @@ import java.io.Reader;
 
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.builder.token.LexToken;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.utilities.KeyWord;
 import simula.lsp.utilities.LOG;
@@ -252,7 +251,7 @@ public class Parse {
 			type=Type.Ref(classIdentifier.getText()); 
 //			type.setFirstParserToken(firstParserToken);
 //			type.setLastParserToken(lastParserToken);
-			type.tokenRange = new LexTokenRange(firstParserToken, lastParserToken);
+			type.tokenRange.setRange(firstParserToken, lastParserToken);
 //			Util.println("Parse.aacceptType: range = " + Util.edRange(type.getLexRange()));
 		}
 		return(type);  

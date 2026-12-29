@@ -116,7 +116,9 @@ public final class ConnectionWhenPart extends ConnectionDoPart {
 	// *** Attribute File I/O
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
-	private ConnectionWhenPart() { }
+	private ConnectionWhenPart() {
+		this.tokenRange.owner = null;
+	}
 
 	@Override
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

@@ -13,7 +13,6 @@ import simula.lsp.builder.token.CharacterConst;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.builder.token.IntegerConst;
 import simula.lsp.builder.token.LexToken;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.builder.token.LongRealConst;
 import simula.lsp.builder.token.RealConst;
 import simula.lsp.coder.SimulaCoder;
@@ -132,7 +131,7 @@ public abstract class Expression extends SyntaxElement {
 		public static Expression acceptExpression(SimulaBuilder simBuilder) {
 //			Util.println("Expression.acceptExpression: current: " + simBuilder.getCurrentParserToken());
 		if(Parse.accept(simBuilder, KeyWord.IF)) {
-			LexTokenRange tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+			LexToken firstToken = simBuilder.getPrevParserToken();
 			Expression condition=acceptExpression(simBuilder);
 			Parse.expect(simBuilder, KeyWord.THEN);
 //				Expression thenExpression=acceptSimpleExpression(simBuilder);
@@ -141,8 +140,7 @@ public abstract class Expression extends SyntaxElement {
 //				Expression elseExpression=acceptExpression(simBuilder);
 				Expression elseExpression = expectExpression(simBuilder, "else");
 			Expression expr=new ConditionalExpression(Type.Boolean, condition, thenExpression, elseExpression);
-			tokenRange.lastParserToken = simBuilder.getPrevParserToken();
-			expr.tokenRange = tokenRange;
+			expr.tokenRange.setRange(firstToken, simBuilder.getPrevParserToken());
 			if(Option.internal.TRACE_PARSE) Util.TRACE("Expression: ParseExpression, result="+expr);
 //			if(true) throw new RuntimeException("Expression.acceptExpression: NOT IMPL: "+expr);
 			return expr;
@@ -153,7 +151,7 @@ public abstract class Expression extends SyntaxElement {
 			if(expr != null) {
 //				expr.setFirstParserToken(firstParserToken);
 //				expr.setLastParserToken(lastParserToken);
-				expr.tokenRange = new LexTokenRange(firstParserToken, lastParserToken);
+				expr.tokenRange.setRange(firstParserToken, lastParserToken);
 //				Util.println("Expression.acceptExpression: " + expr.getClass().getSimpleName() + "  " + expr + ": range = " + Util.edRange(expr.getLexRange()));
 			}
 			return expr;
@@ -434,7 +432,7 @@ public abstract class Expression extends SyntaxElement {
 			}
 		}
 		if(expr != null) {
-			expr.tokenRange = new LexTokenRange(prevParserToken, Parse.getPrevParserToken(simBuilder));
+			expr.tokenRange.setRange(prevParserToken, Parse.getPrevParserToken(simBuilder));
 //			Util.println("Expression.acceptBASICEXPR: prevParserToken="+prevParserToken);
 //			Util.println("Expression.acceptBASICEXPR: "+expr.getClass().getSimpleName()+"  expr.tokenRange="+expr.tokenRange);
 		}

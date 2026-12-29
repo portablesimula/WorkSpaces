@@ -14,7 +14,6 @@ import java.lang.constant.MethodTypeDesc;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.declaration.Parameter;
@@ -51,7 +50,9 @@ public class ForWhileElement extends ForListElement {
 	public ForWhileElement(final ForStatement forStatement, final Expression expr1, final Expression expr2) {
 		super(forStatement, expr1);
 		this.expr2 = expr2;
-		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr2.tokenRange.lastParserToken);
+//		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr2.tokenRange.lastParserToken);
+		this.tokenRange.setFirstParserToken(expr1.tokenRange.firstParserToken);
+		this.tokenRange.setLastParserToken(expr2.tokenRange.lastParserToken);
 	}
 
 	@Override
@@ -150,7 +151,10 @@ public class ForWhileElement extends ForListElement {
 	// *** Attribute File I/O
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
-	private ForWhileElement() { super();}
+	private ForWhileElement() {
+		super();
+		this.tokenRange.owner = null;
+	}
 
 	@Override
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

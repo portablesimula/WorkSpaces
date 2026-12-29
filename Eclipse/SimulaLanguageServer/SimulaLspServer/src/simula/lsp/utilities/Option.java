@@ -16,6 +16,7 @@ import simula.lsp.LspDocument;
 /// 
 /// @author Øystein Myhre Andersen
 public final class Option {
+	public static boolean TESTING_LEX_RANGE = true;
 	public static boolean TESTING_BUILDING = true;
 	public static boolean TESTING_TYPE = true;
 	
@@ -23,7 +24,6 @@ public final class Option {
 	public static boolean CHG_VERIFY = true;
 
 	public static int TRACE_ACCEPT_STATEMENT = 0;
-//	public static boolean KEEP_CLASS_LOADER = true;//false;
 	
 	/// The UI-Scale factor
 	/// See: https://docs.oracle.com/en/java/javase/25/troubleshoot/java-2d-properties.html

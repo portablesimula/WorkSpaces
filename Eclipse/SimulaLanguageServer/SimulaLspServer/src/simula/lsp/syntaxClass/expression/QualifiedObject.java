@@ -78,7 +78,7 @@ public final class QualifiedObject extends Expression {
 	QualifiedObject(final Expression lhs, final Identifier classIdentifier) {
 		this.lhs = lhs;
 		this.classIdentifier = classIdentifier;
-		this.tokenRange = lhs.tokenRange;
+		this.tokenRange.setRange(lhs.tokenRange);
 		lhs.backLink = this;
 	}
 
@@ -96,7 +96,7 @@ public final class QualifiedObject extends Expression {
 		if (!checkCompatibility(lhs, classIdentifier))
 			Util.diagnosticError(this, "Illegal Object Expression: " + lhs + " is not compatible with " + classIdentifier.value);
 		this.type = new Type(classIdentifier);
-		this.type.tokenRange = this.tokenRange;
+		this.type.tokenRange.setRange(this.tokenRange);
 		if (Option.internal.TRACE_CHECKER)
 			Util.TRACE("END QualifiedObject" + toString() + ".doChecking - Result type=" + this.type);
 		SET_SEMANTICS_CHECKED();
@@ -132,6 +132,7 @@ public final class QualifiedObject extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private QualifiedObject() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

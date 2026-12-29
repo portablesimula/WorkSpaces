@@ -202,8 +202,14 @@ public class ClassDeclaration extends BlockDeclaration {
 		}
 //		LexToken first = (identifier != null)? identifier : simBuilder.getPrevParserToken();
 		ClassDeclaration cls = new ClassDeclaration(null);
-		cls.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
-		cls.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
+		LexToken beginToken = simBuilder.getPrevParserToken();
+		Util.println("\nClassDeclaration.expectClassDeclaration: BEGIN " + identifier + ", beginToken=" + beginToken);
+
+//		cls.tokenRange = new LexTokenRange(beginToken);
+		cls.tokenRange.setFirstParserToken(beginToken);
+		cls.specRange = new LexTokenRange(cls);
+		cls.specRange.setFirstParserToken(beginToken);
+		
 //		cls.sourceFileName = simBuilder.lspDocument.documentUri;
 //		cls.sourceFileName = simBuilder.lspDocument.getDocumentPath().toString();
 		cls.sourceFileName = simBuilder.lspDocument.sourceFileName;
@@ -228,11 +234,19 @@ public class ClassDeclaration extends BlockDeclaration {
 		
 		expectClassBody(simBuilder, cls);
 		
+//		LexToken endToken = simBuilder.getCurrentParserToken();
+		LexToken endToken = simBuilder.getPrevParserToken();
+		Util.println("ClassDeclaration.expectClassDeclaration: ENDOF " + identifier + ", endToken=" + endToken);
+//		cls.tokenRange = new LexTokenRange(beginToken, endToken);
+//		cls.tokenRange.setRange(beginToken, endToken);
+		cls.tokenRange.setLastParserToken(endToken);
+
 		cls.type = Type.Ref(cls.identifier);
 		if (Option.internal.TRACE_PARSE)
 			Parse.TRACE("Line " + cls.firstLineNumber() + ": ClassDeclaration: " + cls);
 		LspGlobal.setScope(cls.declaredIn);
 
+//		if(Option.TESTING_LEX_RANGE) cls.tokenRange.verify(cls);
 		return (cls);
 	}
 
@@ -380,11 +394,16 @@ public class ClassDeclaration extends BlockDeclaration {
 		LexToken firstParserToken = simBuilder.getPrevParserToken();
 		do {
 			Identifier identifier = Parse.expectIdentifier(simBuilder);
-			LexTokenRange tokenRange = new LexTokenRange(firstParserToken, simBuilder.getPrevParserToken());
-			if (hidden)
+			if (hidden) {
+				LexTokenRange tokenRange = new LexTokenRange(cls.hiddenList);
+				tokenRange.setRange(firstParserToken, simBuilder.getPrevParserToken());
 				cls.hiddenList.add(new HiddenSpecification(cls, identifier, tokenRange));
-			if (prtected)
+			}
+			if (prtected) {
+				LexTokenRange tokenRange = new LexTokenRange(cls.protectedList);
+				tokenRange.setRange(firstParserToken, simBuilder.getPrevParserToken());
 				cls.protectedList.add(new ProtectedSpecification(cls, identifier, tokenRange));
+			}
 		} while (Parse.accept(simBuilder, KeyWord.COMMA));
 		Parse.expect(simBuilder, KeyWord.SEMICOLON);
 	}
@@ -414,18 +433,25 @@ public class ClassDeclaration extends BlockDeclaration {
 		if (Parse.accept(simBuilder, KeyWord.BEGIN)) {
 			if (Option.internal.TRACE_PARSE)
 				Parse.TRACE("Parse Block");
-			
 			cls.parseBlock(simBuilder);
-			if(! cls.hasInner()) {
-//				Util.println("ClassDeclaration.expectClassBody: ADD IMPLICIT INNER");
-				cls.statements.add(new InnerStatement(simBuilder, false)); // Implicit INNER
-			}
+			if(! cls.hasInner()) addImplicitInner(simBuilder, cls);
 		} else {
 			if(Parse.getCurrentParserToken(simBuilder).keyWord != KeyWord.SEMICOLON)
 				cls.statements.add(Statement.acceptStatement(simBuilder));
-			if(! cls.hasInner())
-				cls.statements.add(new InnerStatement(simBuilder, false)); // Implicit INNER
+			if(! cls.hasInner()) addImplicitInner(simBuilder, cls);
 		}
+	}
+	
+	private static void addImplicitInner(final SimulaBuilder simBuilder, ClassDeclaration cls) {
+//		cls.statements.add(new InnerStatement(simBuilder, false)); // Implicit INNER
+//		Util.println("ClassDeclaration.expectClassBody: ADD IMPLICIT INNER");
+		LexToken endToken = simBuilder.getPrevParserToken();
+		Util.println("InnerStatement endToken=" + endToken);
+//		Util.IERR("InnerStatement endToken=" + endToken);
+		InnerStatement implicitInner = new InnerStatement(simBuilder, false); // Implicit INNER
+		implicitInner.tokenRange.setRange(endToken, endToken);
+		cls.statements.add(implicitInner);
+		
 	}
 
 	// ***********************************************************************************************
@@ -1557,6 +1583,8 @@ public class ClassDeclaration extends BlockDeclaration {
 		cls.statements1 = (ObjectList<Statement>) inpt.readObjectList();
 
 		cls.isPreCompiledFromFile = inpt.jarFileName;
+		
+		cls.tokenRange.owner = null;
 		Util.TRACE_INPUT("END Read ClassDeclaration: " + identifier.value + ", Declared in: " + cls.declaredIn);
 		LspGlobal.setScope(cls.declaredIn);
 		return(cls);

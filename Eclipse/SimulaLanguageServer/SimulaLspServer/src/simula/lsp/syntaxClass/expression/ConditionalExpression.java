@@ -139,6 +139,7 @@ public final class ConditionalExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private ConditionalExpression() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

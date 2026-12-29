@@ -256,6 +256,7 @@ public final class BooleanExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private BooleanExpression() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

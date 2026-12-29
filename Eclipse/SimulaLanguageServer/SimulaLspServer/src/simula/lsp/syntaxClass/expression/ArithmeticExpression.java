@@ -334,6 +334,7 @@ public final class ArithmeticExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private ArithmeticExpression() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

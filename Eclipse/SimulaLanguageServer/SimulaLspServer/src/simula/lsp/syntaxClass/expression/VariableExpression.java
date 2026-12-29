@@ -21,7 +21,6 @@ import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.builder.token.LexToken;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.OverLoad;
 import simula.lsp.syntaxClass.ProcedureSpecification;
@@ -187,6 +186,7 @@ public final class VariableExpression extends Expression {
 			Util.TRACE("Parse Variable: current=" + Parse.getCurrentParserToken(simBuilder));
 		VariableExpression variable = new VariableExpression(identifier);
 		LexToken firstParserToken = simBuilder.getPrevParserToken();
+		variable.tokenRange.setFirstParserToken(firstParserToken);
 		if (Parse.accept(simBuilder, KeyWord.BEGPAR)) {
 //			Util.println("VariableExpression.expectVariable: GOT BEGPAR");
 			variable.params = new Vector<Expression>();
@@ -203,7 +203,8 @@ public final class VariableExpression extends Expression {
 			Parse.expect(simBuilder, KeyWord.ENDPAR);
 //			Util.println("VariableExpression.expectVariable: GOT ENDPAR");
 		}
-		variable.tokenRange = new LexTokenRange(firstParserToken, simBuilder.getPrevParserToken());
+//		variable.tokenRange = new LexTokenRange(firstParserToken, simBuilder.getPrevParserToken());
+		variable.tokenRange.setLastParserToken(simBuilder.getPrevParserToken());
 
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("NEW Variable: " + variable);
@@ -988,6 +989,7 @@ public final class VariableExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O.
 	public VariableExpression() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

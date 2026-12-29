@@ -27,6 +27,7 @@ import simula.lsp.syntaxClass.expression.RemoteVariable;
 import simula.lsp.syntaxClass.expression.VariableExpression;
 import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.ObjectKind;
+import simula.lsp.utilities.Option;
 import simula.lsp.utilities.RTS;
 import simula.lsp.utilities.Util;
 	
@@ -97,10 +98,13 @@ public final class Parameter extends Declaration {
 	public Parameter(final BlockDeclaration owner, final Identifier identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.Parameter;
-		if(owner != null) {
-			this.tokenRange = owner.specRange;
-		}
+//		if(owner != null) {
+//			this.tokenRange.setRange(owner.specRange);
+			this.tokenRange.setRange(identifier, identifier);
+//		}
+//			Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);
 //		Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);
+		if(Option.TESTING_LEX_RANGE) this.tokenRange.verify(this);
 	}
 
 	/// Create a new Parameter.
@@ -494,6 +498,7 @@ public final class Parameter extends Declaration {
 	private Parameter() {
 		super(null);
 		this.declarationKind = ObjectKind.Parameter;
+		this.tokenRange.owner = null;
 	}
 	
 	@Override

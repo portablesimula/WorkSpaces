@@ -11,7 +11,6 @@ import java.lang.classfile.CodeBuilder;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -37,7 +36,7 @@ public final class MissingExpression extends Expression {
 	/// Create a new MissingExpression.
 	public MissingExpression(final SimulaBuilder simBuilder, final String reason) {
 		this.type = Type.Undef;
-		this.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+		this.tokenRange.setRange(simBuilder.getPrevParserToken(), simBuilder.getCurrentParserToken());
 		Util.diagnosticError(this, reason);
 	}
 
@@ -105,6 +104,8 @@ public final class MissingExpression extends Expression {
 		expr.type = inpt.readType();
 		expr.backLink = (SyntaxElement) inpt.readObj();
 		// *** UnaryOperation
+		
+		expr.tokenRange.owner = null;
 		Util.TRACE_INPUT("readMissingExpression: " + expr);
 		return(expr);
 	}

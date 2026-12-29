@@ -112,7 +112,7 @@ public final class ProgramModule extends Statement {
 //		Util.println("NEW ProgramModule: sysout.meaning="+sysout.meaning);
 	}
 	
-	public void doBuild(SimulaBuilder simBuilder) {
+	public void expectProgramModule(SimulaBuilder simBuilder) {
 //		try	{
 //			SimulaBuilder simBuilder = this.getSimBuilder();
 			if(Option.internal.TRACE_PARSE) Parse.TRACE("Parse Program");
@@ -123,6 +123,10 @@ public final class ProgramModule extends Statement {
 			     .setClassDeclaration(StandardClass.Printfile);
 			LspGlobal.getCurrentScope().sourceBlockLevel=0;
 			
+//			LexToken beginToken = simBuilder.getPrevParserToken();
+			LexToken beginToken = simBuilder.getCurrentParserToken();
+			Util.println("\nProgramModule.expectProgramModule: BEGIN beginToken=" + beginToken);
+
 			while(Parse.accept(simBuilder, KeyWord.EXTERNAL)) {
 //				externalHead = ExternalDeclaration.expectExternalDeclaration(simBuilder, StandardClass.BASICIO);		
 				Vector<SyntaxElement> external = ExternalDeclaration.expectExternalDeclaration(simBuilder);	
@@ -137,7 +141,7 @@ public final class ProgramModule extends Statement {
 			Identifier mayBeClassIdent = Parse.acceptIdentifier(simBuilder);
 			if(mayBeClassIdent!=null) {
 				if(Parse.accept(simBuilder, KeyWord.CLASS)) {
-					mainModule=ClassDeclaration.expectClassDeclaration(simBuilder, mayBeClassIdent);
+					mainModule = ClassDeclaration.expectClassDeclaration(simBuilder, mayBeClassIdent);
 				}
 			    else {
 //			    	Util.println("ProgramModule.doBuild: IDENTIFIER ...");
@@ -153,6 +157,14 @@ public final class ProgramModule extends Statement {
 			}
 			
 			StandardClass.BASICIO.declarationList.add(mainModule);
+			
+//			LexToken endToken = simBuilder.getCurrentParserToken();
+			LexToken endToken = simBuilder.getPrevParserToken();
+			Util.println("ProgramModule.expectProgramModule: EODOF endToken=" + endToken);
+//			this.tokenRange = new LexTokenRange(beginToken, endToken);
+			mainModule.tokenRange.setRange(beginToken, endToken);
+			this.tokenRange.setRange(beginToken, endToken);
+
 			
 			LexToken token = Parse.getCurrentParserToken(simBuilder);
 			if(token != null && token.keyWord != KeyWord.EOF) {
@@ -181,18 +193,24 @@ public final class ProgramModule extends Statement {
 	/// Parse Simula Program by expecting a Statement.
 	/// @return the Program Statement.
 	private DeclarationScope doParseProgram(SimulaBuilder simBuilder) {
-//		LspDocument lspDocument = this.getDocumentManager();
-//		SimulaBuilder simBuilder = getSimBuilder();
-//		String sourceName = lspDocument.sourceName;
 		String sourceName = simBuilder.lspDocument.sourceName;
-		BlockDeclaration mainBlock = new MaybeBlockDeclaration(new Identifier(sourceName));
+		BlockDeclaration dummyBlock = new MaybeBlockDeclaration(new Identifier(sourceName));
 		
-		mainBlock.isMainModule = true;
-		mainBlock.declarationKind = ObjectKind.SimulaProgram;
+		LexToken beginToken = simBuilder.getCurrentParserToken();
+		Util.println("\nProgramModule.doParseProgram: BEGIN DummyBlock, beginToken=" + beginToken);
+		dummyBlock.tokenRange.setFirstParserToken(beginToken);
+
+		dummyBlock.isMainModule = true;
+		dummyBlock.declarationKind = ObjectKind.SimulaProgram;
 		Statement program = Statement.acceptStatement(simBuilder);
-		mainBlock.statements.add(program);
+		dummyBlock.statements.add(program);
 //		simBuilder.getRoot().printPsiTree("DONE ProgramModule.doParseProgram");
-		return mainBlock;
+		
+		LexToken endToken = simBuilder.getPrevParserToken();
+		Util.println("ProgramModule.doParseProgram: ENDOF DummyBlock, endToken=" + endToken);
+		dummyBlock.tokenRange.setLastParserToken(endToken);
+
+		return dummyBlock;
 	}
 
 	@Override

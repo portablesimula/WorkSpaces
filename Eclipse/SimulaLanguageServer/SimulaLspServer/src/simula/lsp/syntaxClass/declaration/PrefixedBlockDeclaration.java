@@ -19,6 +19,7 @@ import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.HiddenSpecification;
@@ -91,7 +92,13 @@ public final class PrefixedBlockDeclaration extends ClassDeclaration {
 	/// @return the resulting PrefixedBlockDeclaration
 	public static PrefixedBlockDeclaration expectPrefixedBlock(final SimulaBuilder simBuilder, final VariableExpression blockPrefix,boolean isMainModule) {
 		PrefixedBlockDeclaration block=new PrefixedBlockDeclaration(isMainModule);
-		block.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+//		block.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+//		block.tokenRange.setFirstParserToken(simBuilder.getPrevParserToken());
+		LexToken beginToken = simBuilder.getPrevParserToken();
+		Util.println("\nPrefixedBlockDeclaration.expectPrefixedBlock: BEGIN beginToken=" + beginToken);
+//		block.tokenRange = new LexTokenRange(beginToken);
+		block.tokenRange.setFirstParserToken(beginToken);
+		
 		block.declarationKind=ObjectKind.PrefixedBlock;
 		Util.ASSERT(blockPrefix != null,"blockPrefix == null");
 		block.blockPrefix = blockPrefix;
@@ -103,6 +110,13 @@ public final class PrefixedBlockDeclaration extends ClassDeclaration {
 		
 		block.parseBlock(simBuilder);
 		
+//		LexToken endToken = simBuilder.getCurrentParserToken();
+		LexToken endToken = simBuilder.getPrevParserToken();
+		Util.println("PrefixedBlockDeclaration.expectPrefixedBlock: ENDOF endToken=" + endToken);
+//		block.tokenRange = new LexTokenRange(beginToken, endToken);
+//		block.tokenRange.setRange(beginToken, endToken);
+		block.tokenRange.setLastParserToken(endToken);
+
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Line "+block.firstLineNumber()+": PrefixedBlockDeclaration: "+block);
 		LspGlobal.setScope(block.declaredIn);
@@ -364,6 +378,7 @@ public final class PrefixedBlockDeclaration extends ClassDeclaration {
 	/// Private Constructor used by Attribute File I/O.
 	private PrefixedBlockDeclaration() {
 		super(null);
+		this.tokenRange.owner = null;
 	}
 
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

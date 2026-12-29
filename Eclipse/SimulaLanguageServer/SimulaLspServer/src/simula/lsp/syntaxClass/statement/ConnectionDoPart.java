@@ -43,7 +43,8 @@ public class ConnectionDoPart extends SyntaxElement {
 	ConnectionDoPart(final ConnectionStatement connectionStatement, final ConnectionBlock connectionBlock,final Statement statement) {
 		this.connectionStatement = connectionStatement;
 		this.connectionBlock = connectionBlock; // this.statement=statement;
-		this.tokenRange = connectionBlock.tokenRange;
+//		this.tokenRange.setRange(connectionBlock.tokenRange);
+//		this.tokenRange.setRange(statement.tokenRange);
 		connectionBlock.setStatement(statement);
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("NEW ConnectionDoPart: " + toString());
@@ -100,6 +101,7 @@ public class ConnectionDoPart extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	protected ConnectionDoPart() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

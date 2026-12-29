@@ -49,6 +49,7 @@ public class SimulaTextDocumentService implements TextDocumentService {
     	} catch(Throwable e) {
 //    		Util.println("SimulaTextDocumentService.didOpen: Got exception: " + e);
 //    		Util.dumpStack("SimulaTextDocumentService.didOpen: Got exception: " + e);
+    		e.printStackTrace();
     		LOG.severe("SimulaTextDocumentService.didOpen: Got exception: " + e);
     	}
     }

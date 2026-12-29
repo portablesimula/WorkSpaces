@@ -51,7 +51,7 @@ public class ForListElement extends SyntaxElement {
 	public ForListElement(final ForStatement forStatement, final Expression expr1) {
 		this.forStatement = forStatement;
 		this.expr1 = expr1;
-		this.tokenRange = expr1.tokenRange;
+		this.tokenRange.setRange(expr1.tokenRange);
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("NEW ForListElement: " + toString());
 	}
@@ -159,6 +159,7 @@ public class ForListElement extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	protected ForListElement() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

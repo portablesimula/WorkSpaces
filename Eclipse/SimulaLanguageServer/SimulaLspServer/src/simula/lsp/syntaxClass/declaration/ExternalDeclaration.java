@@ -146,6 +146,7 @@ public final class ExternalDeclaration extends Declaration {
 //			Util.diagnosticError(simBuilder.getCurrentParserToken(), "parseExternalDeclaration: Expecting CLASS or PROCEDURE");
 			Util.diagnosticError(simBuilder, "parseExternalDeclaration: Expecting CLASS or PROCEDURE");
 
+		LexToken beginToken = simBuilder.getCurrentParserToken();
 		Vector<SyntaxElement> declarations = new Vector<SyntaxElement>();
 		Identifier identifier = Parse.expectIdentifier(simBuilder);
 		LOOP: while (true) {
@@ -167,6 +168,10 @@ public final class ExternalDeclaration extends Declaration {
 			ExternalDeclaration externalDeclaration = new ExternalDeclaration(identifier, externalIdentifier);
 			externalDeclaration.type = expectedType;
 			declarations.add(externalDeclaration);
+//			LexToken endToken = simBuilder.getCurrentParserToken();
+			LexToken endToken = simBuilder.getPrevParserToken();
+			Util.println("ExternalDeclaration.expectExternalDeclaration: ENDOF EXTERNAL, endToken=" + endToken);
+			externalDeclaration.tokenRange.setRange(beginToken, endToken);
 //			Util.println("ExternalDeclaration.expectExternalDeclaration: externalDeclaration: " + externalDeclaration);
 
 			File jarFile = JarFileBuilder.findJarFile(simBuilder, identifier.value, externalIdentifier);
@@ -294,6 +299,7 @@ public final class ExternalDeclaration extends Declaration {
 		ext.externalIdent = inpt.readString();
 		ext.type = inpt.readType();
 
+		ext.tokenRange.owner = null;
 		Util.TRACE_INPUT("readExternalDeclaration: " + ext);
 		return(ext);
 	}

@@ -119,7 +119,7 @@ public class SimulaBuilder {
 		simBuilder.getNextParserToken();
 		simBuilder.syntaxTree = new ProgramModule();
         try {
-        	simBuilder.syntaxTree.doBuild(simBuilder);
+        	simBuilder.syntaxTree.expectProgramModule(simBuilder);
         	builderTerminateNormally = true;
         } catch(EOTException e) {
 			System.err.println("SimulaBuilder: GOT EXCEPTION: " + e.getMessage());

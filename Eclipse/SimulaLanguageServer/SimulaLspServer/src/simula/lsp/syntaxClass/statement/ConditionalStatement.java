@@ -14,6 +14,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
+import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.expression.Expression;
@@ -195,6 +196,7 @@ public final class ConditionalStatement extends Statement {
 		stm.thenStatement = (Statement) inpt.readObj();
 		stm.elseStatement = (Statement) inpt.readObj();
 
+		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ConditionalStatement: " + stm);
 		return(stm);
 	}

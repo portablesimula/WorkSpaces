@@ -76,7 +76,7 @@ public final class RemoteVariable extends Expression {
 	RemoteVariable(final Expression obj, final VariableExpression var) {
 		this.obj = obj;
 		this.var = var;
-		this.tokenRange = var.tokenRange;
+		this.tokenRange.setRange(var.tokenRange);
 		obj.backLink = var.backLink = this;
 	}
 
@@ -313,6 +313,7 @@ public final class RemoteVariable extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private RemoteVariable() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

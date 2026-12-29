@@ -262,6 +262,7 @@ public final class ObjectGenerator extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private ObjectGenerator() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

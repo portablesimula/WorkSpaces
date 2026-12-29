@@ -14,7 +14,6 @@ import java.lang.constant.MethodTypeDesc;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.declaration.BlockDeclaration;
@@ -53,7 +52,9 @@ public class StepUntilElement extends ForListElement {
 		super(forStatement, expr1);
 		this.expr2 = expr2;
 		this.expr3 = expr3;
-		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr3.tokenRange.lastParserToken);
+//		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr3.tokenRange.lastParserToken);
+		this.tokenRange.setFirstParserToken(expr1.tokenRange.firstParserToken);
+		this.tokenRange.setLastParserToken(expr3.tokenRange.lastParserToken);
 	}
 
 	@Override
@@ -361,7 +362,9 @@ public class StepUntilElement extends ForListElement {
 	// *** Attribute File I/O
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
-	private StepUntilElement() { }
+	private StepUntilElement() {
+		this.tokenRange.owner = null;
+	}
 
 	@Override
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

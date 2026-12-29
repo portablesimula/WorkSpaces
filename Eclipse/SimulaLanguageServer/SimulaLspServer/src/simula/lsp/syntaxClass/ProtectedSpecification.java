@@ -48,7 +48,7 @@ public final class ProtectedSpecification extends SyntaxElement {
 	public ProtectedSpecification(final ClassDeclaration definedIn,final Identifier identifier, final LexTokenRange tokenRange) {
 		this.definedIn = definedIn;
 		this.identifier = identifier;
-		this.tokenRange = tokenRange;
+		this.tokenRange.setRange(tokenRange);
 	}
 	
 	/// Returns the Attribute being Protected.
@@ -117,6 +117,7 @@ public final class ProtectedSpecification extends SyntaxElement {
 	/// Default constructor used by Attribute File I/O
 	private ProtectedSpecification() {
 //		super(lspDocument);
+		this.tokenRange.owner = null;
 	}
 	
 	@Override

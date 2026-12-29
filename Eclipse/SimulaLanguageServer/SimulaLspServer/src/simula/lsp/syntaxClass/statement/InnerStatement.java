@@ -95,6 +95,7 @@ public final class InnerStatement extends Statement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	public InnerStatement() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

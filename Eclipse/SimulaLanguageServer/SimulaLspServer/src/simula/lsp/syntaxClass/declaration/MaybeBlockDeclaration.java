@@ -13,10 +13,7 @@ import java.lang.classfile.attribute.SourceFileAttribute;
 import java.lang.classfile.constantpool.ConstantPoolBuilder;
 import java.lang.constant.ClassDesc;
 import java.lang.constant.MethodTypeDesc;
-import java.util.List;
 import java.util.Vector;
-
-import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
@@ -64,7 +61,7 @@ import simula.lsp.utilities.Util;
 /// @author SIMULA Standards Group
 /// @author Øystein Myhre Andersen
 public final class MaybeBlockDeclaration extends BlockDeclaration {
-
+	
 	// ***********************************************************************************************
 	// *** CONSTRUCTORS
 	// ***********************************************************************************************
@@ -98,6 +95,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		LexToken beginToken = simBuilder.getCurrentParserToken();
 		int lno = beginToken.lineNumber;
 		String debugName = "MaybeBlockDeclaration: " + lno;
+		Util.println("\nBlockStatement expectMaybeBlock: BEGIN " + debugName + ", beginToken=" + beginToken);
 		
 		if(identifier != null)
 			 modifyIdentifier(identifier);
@@ -121,10 +119,22 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		}
 
 		BlockStatement block = new BlockStatement(this, debugName);
+		
+//		LexToken endToken = simBuilder.getCurrentParserToken();
+		LexToken endToken = simBuilder.getPrevParserToken();
+		Util.println("BlockStatement expectMaybeBlock: ENDOF " + debugName + ", endToken=" + endToken);
+//		block.tokenRange = new LexTokenRange(beginToken, endToken);
+		this.tokenRange.setRange(beginToken, endToken);
+		block.tokenRange.setRange(beginToken, endToken);
+
 		if(Option.TRACE_ACCEPT_STATEMENT > 0) Util.println("MaybeBlockDeclaration.expectMaybeBlock: ENDOF " + debugName + "  " + block);
 		LspGlobal.setScope(declaredIn);
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Line " + simBuilder.getSourceLineNumber() + ": DONE "+debugName+" started at line: " + lno + ": " + this);
+		
+		if(Option.TESTING_LEX_RANGE) this.tokenRange.verify(this);
+		if(Option.TESTING_LEX_RANGE) block.tokenRange.verify(block);
+		Util.println("MaybeBlockDeclaration.expectMaybeBlock: ENDOF " + debugName + "  " + block);
 		return (block);
 	}
 
@@ -522,7 +532,10 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 
 	/// Default constructor used by Attribute File I/O
-	public MaybeBlockDeclaration() { super(null); }
+	public MaybeBlockDeclaration() {
+		super(null);
+		this.tokenRange.owner = null;
+	}
 
 	@Override
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

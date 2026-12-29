@@ -145,7 +145,8 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	/// @return a newly created ProcedureDeclaration
 	public static ProcedureDeclaration expectProcedureDeclaration(final SimulaBuilder simBuilder, final Type type) {
 		ProcedureDeclaration proc = new ProcedureDeclaration(null, ObjectKind.Procedure);
-		proc.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+//		proc.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
+		proc.tokenRange.setFirstParserToken(simBuilder.getPrevParserToken());
 		proc.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		proc.sourceFileName = simBuilder.lspDocument.sourceFileName;
 //		proc.OLD_lineNumber = simBuilder.getSourceLineNumber();
@@ -346,6 +347,9 @@ public class ProcedureDeclaration extends BlockDeclaration {
 			LabelList.accumLabelList(this);
 			if(type != null) {
 				this.result = new SimpleVariableDeclaration(type, new Identifier("_RESULT"));
+				Util.println("ProcedureDeclaration.doChecking: "+this);
+				Util.println("ProcedureDeclaration.doChecking: tokenRange="+tokenRange);
+				this.result.tokenRange.setRange(tokenRange);
 				declarationList.add(result);
 			}
 			int prfx = 0;// prefixLevel();
@@ -1158,6 +1162,8 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		pro.parameterList = (ObjectList<Parameter>) inpt.readObjectList();
 
 		pro.isPreCompiledFromFile = inpt.jarFileName;
+		
+		pro.tokenRange.owner = null;
 //		Util.TRACE_INPUT("END Read ProcedureDeclaration: Procedure "+identifierValue() + ", Declared in: "+pro.declaredIn);
 		Util.TRACE_INPUT("END Read ProcedureDeclaration: "+pro+", Declared in: "+pro.declaredIn);
 		LspGlobal.setScope(pro.declaredIn);

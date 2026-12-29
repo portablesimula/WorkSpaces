@@ -151,6 +151,7 @@ public final class ProcedureSpecification extends SyntaxElement {
 	/// Default constructor used by Attribute File I/O
 	public ProcedureSpecification() {
 //		super(lspDocument);
+		this.tokenRange.owner = null;
 	}
 
 	/// Write a ProcedureSpecification.

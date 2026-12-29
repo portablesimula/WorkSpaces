@@ -18,7 +18,6 @@ import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.LexToken;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.declaration.BlockDeclaration;
@@ -170,8 +169,10 @@ public final class ForStatement extends Statement {
 			Parse.TRACE("Parse ForStatement");
 		LexToken firstParserToken = simBuilder.getCurrentParserToken();
 		stm.controlVariable = new VariableExpression(Parse.expectIdentifier(simBuilder));
+		stm.controlVariable.tokenRange.setFirstParserToken(firstParserToken);
 		LexToken prevToken = Parse.getCurrentParserToken(simBuilder);
-		stm.controlVariable.tokenRange = new LexTokenRange(firstParserToken, prevToken);
+//		stm.controlVariable.tokenRange = new LexTokenRange(firstParserToken, prevToken);
+		stm.controlVariable.tokenRange.setLastParserToken(prevToken);
 		if (!Parse.accept(simBuilder, KeyWord.ASSIGNVALUE))
 			Parse.expect(simBuilder, KeyWord.ASSIGNREF);
 		stm.assignmentOperator = prevToken.keyWord;
@@ -429,6 +430,8 @@ public final class ForStatement extends Statement {
 		stm.assignmentOperator = inpt.readShort();
 		stm.forList = (ObjectList<ForListElement>) inpt.readObjectList();
 		stm.doStatement = (Statement) inpt.readObj();
+		
+		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ForStatement: " + stm);
 		return(stm);
 	}

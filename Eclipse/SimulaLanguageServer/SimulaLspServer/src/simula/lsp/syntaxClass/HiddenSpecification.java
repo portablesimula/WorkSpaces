@@ -53,7 +53,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	public HiddenSpecification(final ClassDeclaration definedIn, final Identifier identifier, final LexTokenRange tokenRange) {
 		this.definedIn = definedIn;
 		this.identifier = identifier;
-		this.tokenRange = tokenRange;
+		this.tokenRange.setRange(tokenRange);
 	}
 
 	/// Utility: Perform semantic checking.
@@ -138,6 +138,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	/// Default constructor used by Attribute File I/O
 	private HiddenSpecification() {
 //		super(lspDocument);
+		this.tokenRange.owner = null;
 	}
 	
 	@Override

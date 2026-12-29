@@ -11,7 +11,6 @@ import java.lang.classfile.CodeBuilder;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -106,7 +105,8 @@ public final class TextExpression extends Expression {
 			this.rhs = new MissingExpression(simBuilder, "Missing operand after &");
 		}
 		this.lhs.backLink = this.rhs.backLink = this;
-		this.tokenRange = new LexTokenRange(this.lhs.getFirstParserToken(), this.rhs.getLastParserToken());
+//		this.tokenRange = new LexTokenRange(this.lhs.getFirstParserToken(), this.rhs.getLastParserToken());
+		this.tokenRange.setRange(this.lhs.getFirstParserToken(), this.rhs.getLastParserToken());
 		
 //		Util.println("NEW TextExpression: tokenRange="+tokenRange);
 //		Util.println("NEW TextExpression: simBuilder="+tokenRange.getSimBuilder());
@@ -164,6 +164,7 @@ public final class TextExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private TextExpression() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override

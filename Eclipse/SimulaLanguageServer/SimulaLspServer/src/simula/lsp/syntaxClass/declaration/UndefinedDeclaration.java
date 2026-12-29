@@ -40,7 +40,7 @@ public class UndefinedDeclaration extends Declaration {
 		super(identifier);
 		this.declarationKind = ObjectKind.UndefinedDeclaration;
 		this.type = Type.Undef;
-		this.tokenRange = reason.tokenRange;
+		this.tokenRange.setRange(reason.tokenRange);
 	}
 
 	@Override
@@ -126,6 +126,7 @@ public class UndefinedDeclaration extends Declaration {
 	public UndefinedDeclaration() {
 		super(null);
 		this.declarationKind = ObjectKind.SimpleVariableDeclaration;
+		this.tokenRange.owner = null;
 	}
 
 	@Override

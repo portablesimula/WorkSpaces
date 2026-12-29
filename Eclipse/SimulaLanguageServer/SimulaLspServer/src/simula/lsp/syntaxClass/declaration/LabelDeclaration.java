@@ -54,6 +54,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 		super(Type.Label, identifier);
 		this.externalIdent = "_LABEL_" + identifierValue();
 		this.declarationKind = ObjectKind.LabelDeclaration;
+		this.tokenRange.setRange(identifier, identifier);
 	}
 
 	@Override
@@ -277,6 +278,8 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 		// *** LabelDeclaration
 		lab.index = inpt.readShort();
 		lab.movedTo = (DeclarationScope) inpt.readObj();
+		
+		lab.tokenRange.owner = null;
 		Util.TRACE_INPUT("readLabelDeclaration: " + lab);
 		return(lab);
 	}

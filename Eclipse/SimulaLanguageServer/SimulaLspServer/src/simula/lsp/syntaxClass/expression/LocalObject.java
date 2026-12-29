@@ -179,6 +179,7 @@ public final class LocalObject extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	public LocalObject() {
+		this.tokenRange.owner = null;
 	}
 
 	@Override
