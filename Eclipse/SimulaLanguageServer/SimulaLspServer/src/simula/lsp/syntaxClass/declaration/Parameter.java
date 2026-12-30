@@ -100,7 +100,7 @@ public final class Parameter extends Declaration {
 		this.declarationKind = ObjectKind.Parameter;
 //		if(owner != null) {
 //			this.tokenRange.setRange(owner.specRange);
-			this.tokenRange.setRange(identifier, identifier);
+			this.tokenRange.setRange(identifier);
 //		}
 //			Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);
 //		Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);

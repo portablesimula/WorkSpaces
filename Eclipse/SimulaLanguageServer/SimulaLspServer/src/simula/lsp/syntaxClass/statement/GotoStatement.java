@@ -57,6 +57,7 @@ public final class GotoStatement extends Statement {
 	/// Create a new GotoStatement.
 	/// @param line source line
 	GotoStatement(final SimulaBuilder simBuilder, final int keyWord) {
+//		Thread.dumpStack();
 //		SimulaBuilder simBuilder = getSimBuilder();
 		simBuilder.consume(KeyWord.GOTO, KeyWord.GO); //  (add it to tokenList)
 		if(keyWord != KeyWord.GOTO) {

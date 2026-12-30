@@ -168,6 +168,7 @@ public final class ExternalDeclaration extends Declaration {
 			ExternalDeclaration externalDeclaration = new ExternalDeclaration(identifier, externalIdentifier);
 			externalDeclaration.type = expectedType;
 			declarations.add(externalDeclaration);
+			
 //			LexToken endToken = simBuilder.getCurrentParserToken();
 			LexToken endToken = simBuilder.getPrevParserToken();
 			Util.println("ExternalDeclaration.expectExternalDeclaration: ENDOF EXTERNAL, endToken=" + endToken);

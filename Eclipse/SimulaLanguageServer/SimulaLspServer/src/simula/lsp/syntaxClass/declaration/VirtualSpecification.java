@@ -18,6 +18,7 @@ import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.HiddenSpecification;
 import simula.lsp.syntaxClass.ProcedureSpecification;
@@ -111,6 +112,8 @@ public final class VirtualSpecification extends Declaration {
 	/// Precondition: VIRTUAL  is already read.
 	/// @param cls the ClassDeclaration
 	static void expectVirtualPart(final SimulaBuilder simBuilder, final ClassDeclaration cls) {
+		LexToken beginToken = simBuilder.getCurrentParserToken();
+		Util.println("\nVirtualSpecification.expectVirtualPart: BEGIN  beginToken=" + beginToken);
 		Parse.expect(simBuilder, KeyWord.COLON);
 		LOOP: while (true) {
 			Type type;
@@ -127,21 +130,28 @@ public final class VirtualSpecification extends Declaration {
 
 				Identifier identifier = Parse.expectIdentifier(simBuilder);
 //				Util.println("\n\nVirtualSpecification.expectVirtualPart: " + identifierValue());
+				VirtualSpecification virtualSpecification = null;
 				ProcedureSpecification procedureSpec = null;
 				if (Parse.accept(simBuilder, KeyWord.IS)) {
 					if(type != null) Util.diagnosticError(simBuilder, "An IS-specified virtual procedure can have its type only after IS.");
 					type = Parse.acceptType(simBuilder);
 					Parse.expect(simBuilder, KeyWord.PROCEDURE);
 					procedureSpec = ProcedureSpecification.expectProcedureSpecification(simBuilder, type);						
-					cls.virtualSpecList
-							.add(new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), procedureSpec));
+					virtualSpecification = new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), procedureSpec);
+					
+					LexToken endToken = simBuilder.getPrevParserToken();
+					Util.println("VirtualSpecification.expectVirtualPart: ENDOF  endToken=" + endToken);
+					virtualSpecification.tokenRange.setRange(beginToken, endToken);
 				} else {
-					cls.virtualSpecList.add(new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), null));
+					virtualSpecification = new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), null);
+					virtualSpecification.tokenRange.setRange(identifier);
 					if (Parse.accept(simBuilder, KeyWord.COMMA))
 						expectIdentifierList(simBuilder, cls, type, Kind.Procedure);
 					else
 						Parse.expect(simBuilder, KeyWord.SEMICOLON);
 				}
+				cls.virtualSpecList.add(virtualSpecification);
+
 //				Util.println("\n\nVirtualSpecification.expectVirtualPart: AFTER: " + identifierValue());
 			}
 		}
@@ -160,7 +170,9 @@ public final class VirtualSpecification extends Declaration {
 	private static void expectIdentifierList(final SimulaBuilder simBuilder, final ClassDeclaration cls, final Type type, final int kind) {
 		do {
 			Identifier identifier = Parse.expectIdentifier(simBuilder);
-			cls.virtualSpecList.add(new VirtualSpecification(identifier, type, kind, cls.prefixLevel(), null));
+			VirtualSpecification virtualSpecification = new VirtualSpecification(identifier, type, kind, cls.prefixLevel(), null);
+			virtualSpecification.tokenRange.setRange(identifier);
+			cls.virtualSpecList.add(virtualSpecification);
 		} while (Parse.accept(simBuilder, KeyWord.COMMA));
 		Parse.expect(simBuilder, KeyWord.SEMICOLON);
 	}

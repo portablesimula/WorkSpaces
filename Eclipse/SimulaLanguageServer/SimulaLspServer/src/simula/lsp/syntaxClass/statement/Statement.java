@@ -61,10 +61,13 @@ import simula.lsp.utilities.Util;
 /// @author Øystein Myhre Andersen
 public abstract class Statement extends SyntaxElement {
 	
+	private final static boolean TESTING_TOKEN_RANGE = true;
+	
 	/// Parse a statement.
 	/// @return the statement
 	public static Statement acceptStatement(SimulaBuilder simBuilder) {
-		LexToken firstParserToken = simBuilder.getCurrentParserToken();
+		LexToken beginToken = simBuilder.getCurrentParserToken();
+		Util.println("\nStatement.acceptStatement: BEGIN beginToken=" + beginToken);
 		ObjectList<LabelDeclaration> labels = null;
 		if (Option.internal.TRACE_PARSE) {
 			int lineNumber=Parse.getCurrentParserToken(simBuilder).lineNumber;
@@ -96,13 +99,17 @@ public abstract class Statement extends SyntaxElement {
 //			Util.println("Statement.acceptStatement: LABELS: " + labels);
 //			Util.println("Statement.acceptStatement: prevParserToken: " + simBuilder.prevParserToken());
 			statement = new LabeledStatement(labels, statement);
+			LexToken endToken = simBuilder.getCurrentParserToken();
+			statement.tokenRange.setRange(beginToken, endToken);
 //			Util.println("Statement.acceptStatement: DONE LabeledStatement: " + statement);				
 		}
 		if(statement != null) {
-			LexToken lastParserToken = simBuilder.getCurrentParserToken();
-			statement.setFirstParserToken(firstParserToken);
-			statement.setLastParserToken(lastParserToken);
-//			Util.println("Declaration.acceptstatement: " + statement.getClass().getSimpleName() + " range = " + Util.edRange(statement.getLexRange()));
+			if(! TESTING_TOKEN_RANGE) {
+				LexToken endToken = simBuilder.getCurrentParserToken();
+				statement.tokenRange.setRange(beginToken, endToken);
+				Util.println("Statement.acceptStatement: ENDOF endToken=" + endToken);
+//				Util.println("Declaration.acceptstatement: " + statement.getClass().getSimpleName() + " range = " + Util.edRange(statement.getLexRange()));
+			}
 		}
 //		Util.println("Statement.acceptStatement: DONE: " + statement);
 		return (statement);
@@ -114,7 +121,7 @@ public abstract class Statement extends SyntaxElement {
 		Statement statement = null;
 		int keyWord = simToken.keyWord;
 		
-		LexToken firstParserToken = simBuilder.getCurrentParserToken();
+		LexToken beginToken = simBuilder.getCurrentParserToken();
 //		Util.println("\nStatement.acceptUnlabeledStatement(1): keyWord=" + KeyWord.edit(keyWord) + " " + simToken);
 		switch(keyWord) {
 			case KeyWord.BEGIN:
@@ -202,10 +209,11 @@ public abstract class Statement extends SyntaxElement {
 			break;
 		}
 		if(statement != null) {
-			LexToken lastParserToken = simBuilder.getCurrentParserToken();
-			statement.setFirstParserToken(firstParserToken);
-			statement.setLastParserToken(lastParserToken);
-//			Util.println("Statement.acceptUnlabeledStatement: range = " + Util.edRange(statement.getLexRange()));
+			if(TESTING_TOKEN_RANGE) {
+				LexToken endToken = simBuilder.getCurrentParserToken();
+				statement.tokenRange.setRange(beginToken, endToken);
+//				Util.println("Statement.acceptUnlabeledStatement: range = " + Util.edRange(statement.getLexRange()));
+			}
 		}
 		return statement;
 	}

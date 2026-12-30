@@ -54,7 +54,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 		super(Type.Label, identifier);
 		this.externalIdent = "_LABEL_" + identifierValue();
 		this.declarationKind = ObjectKind.LabelDeclaration;
-		this.tokenRange.setRange(identifier, identifier);
+		this.tokenRange.setRange(identifier);
 	}
 
 	@Override

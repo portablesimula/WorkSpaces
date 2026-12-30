@@ -1,18 +1,18 @@
-begin text t;
-%select abd
-% komment to end of line
-   comment dette
-   er en 
-   kommentar over flere linjer ;
-   begin
-      outtext( "aaa""gg"
-      -- kommentar inne i texz
-      "bbb"
-%     kommentar-2 inne i text
-      "ccc" 
-      );
-   end med kommentar
-   over flere
-   linjer
-   ;
-end;
+begin
+
+
+
+   switch S1 := L1, L2, L3, S2(1);
+   switch S2 := S1(1), L2, S2(2);
+   switch S3 := if b then L2 else L3;
+   switch CONTROL := C1, C2, C3;
+
+   boolean            b;
+   integer            i, j;
+   text               path;
+ 
+   goto CONTROL(j);
+
+C1:C2:C3:
+
+end

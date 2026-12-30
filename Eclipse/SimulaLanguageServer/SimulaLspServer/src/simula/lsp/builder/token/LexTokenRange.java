@@ -57,6 +57,14 @@ public class LexTokenRange {
 		if(lastParserToken == null) Util.IERR("");
 	}
 
+	public void setRange(Identifier identifier) {
+//		if(this.firstParserToken != null) Util.IERR(""+firstParserToken);
+//		if(this.lastParserToken != null) Util.IERR(""+lastParserToken);
+		this.firstParserToken = identifier;
+		this.lastParserToken = identifier;
+		if(identifier == null) Util.IERR("");
+	}
+
 	public void verify(SyntaxElement elt) {
 		if(owner == null) return;
 		if(elt instanceof Expression) return;
