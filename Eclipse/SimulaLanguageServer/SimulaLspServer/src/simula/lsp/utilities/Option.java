@@ -16,11 +16,10 @@ import simula.lsp.LspDocument;
 /// 
 /// @author Øystein Myhre Andersen
 public final class Option {
-	public static boolean TESTING_LEX_RANGE = true;
-	public static boolean TESTING_BUILDING = true;
-	public static boolean TESTING_TYPE = true;
+//	public static boolean TESTING_TYPE = true;
 	
 	public static boolean LEX_VERIFY = true;
+	public static boolean LEX_VERIFY_RANGE = true;
 	public static boolean CHG_VERIFY = true;
 
 	public static int TRACE_ACCEPT_STATEMENT = 0;

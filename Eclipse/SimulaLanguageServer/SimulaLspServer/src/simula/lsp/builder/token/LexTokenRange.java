@@ -26,19 +26,6 @@ public class LexTokenRange {
 //		Util.println("NEW LexTokenRange: " + this);
 	}
 
-//	public LexTokenRange(LexToken firstParserToken) {
-//		this.firstParserToken = firstParserToken;
-//		if(! Option.TESTING_LEX_RANGE)
-//			this.lastParserToken = firstParserToken;
-////		Util.println("NEW LexTokenRange(1): " + this);
-//	}
-//	
-//	public LexTokenRange(LexToken firstParserToken, LexToken lastParserToken) {
-//		this.firstParserToken = firstParserToken;
-//		this.lastParserToken = lastParserToken;
-////		Util.println("NEW LexTokenRange(2): " + this);
-//	}
-
 	public void setRange(LexTokenRange tokenRange) {
 		if(this.firstParserToken != null) Util.IERR(""+firstParserToken);
 		if(this.lastParserToken != null) Util.IERR(""+lastParserToken);

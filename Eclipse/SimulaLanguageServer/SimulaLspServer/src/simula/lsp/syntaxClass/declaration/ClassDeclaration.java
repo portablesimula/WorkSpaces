@@ -239,7 +239,6 @@ public class ClassDeclaration extends BlockDeclaration {
 			Parse.TRACE("Line " + cls.firstLineNumber() + ": ClassDeclaration: " + cls);
 		LspGlobal.setScope(cls.declaredIn);
 
-//		if(Option.TESTING_LEX_RANGE) cls.tokenRange.verify(cls);
 		return (cls);
 	}
 

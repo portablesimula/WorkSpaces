@@ -98,13 +98,7 @@ public final class Parameter extends Declaration {
 	public Parameter(final BlockDeclaration owner, final Identifier identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.Parameter;
-//		if(owner != null) {
-//			this.tokenRange.setRange(owner.specRange);
-			this.tokenRange.setRange(identifier);
-//		}
-//			Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);
-//		Util.println("NEW Parameter: "+owner+"  tokenRange="+tokenRange+" - " + this);
-		if(Option.TESTING_LEX_RANGE) this.tokenRange.verify(this);
+		this.tokenRange.setRange(identifier);
 	}
 
 	/// Create a new Parameter.

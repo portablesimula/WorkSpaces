@@ -202,7 +202,7 @@ public abstract class SyntaxElement {
 	/// 
 	/// Should be called from all doChecking methods to signal that semantic checking is done.
 	public void SET_SEMANTICS_CHECKED() {
-		if(Option.TESTING_LEX_RANGE) tokenRange.verify(this);
+		if(Option.LEX_VERIFY_RANGE) tokenRange.verify(this);
 		CHECKED = true;
 	}
 
