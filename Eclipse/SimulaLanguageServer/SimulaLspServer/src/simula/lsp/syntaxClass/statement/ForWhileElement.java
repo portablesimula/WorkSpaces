@@ -51,8 +51,8 @@ public class ForWhileElement extends ForListElement {
 		super(forStatement, expr1);
 		this.expr2 = expr2;
 //		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr2.tokenRange.lastParserToken);
-		this.tokenRange.setFirstParserToken(expr1.tokenRange.firstParserToken);
-		this.tokenRange.setLastParserToken(expr2.tokenRange.lastParserToken);
+		this.tokenRange.setFirstParserToken(expr1.tokenRange.getFirstParserToken());
+		this.tokenRange.setLastParserToken(expr2.tokenRange.getLastParserToken());
 	}
 
 	@Override

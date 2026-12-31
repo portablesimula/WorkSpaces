@@ -104,13 +104,13 @@ public final class RunFullClassTestBatch {
 		names.add("simtst37.sim"); // OK:  Parameter by name and type conversion
 		names.add("simtst38.sim"); // OK:  Test the value of type procedures.
 		names.add("simtst39.sim"); // OK:  Check that a formal parameter is global to the procedure body.
-//		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
-//		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
-//		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
-//		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
-//
-//		names.add("p41.sim");      // OK:  Precompile this for Simtst 41.
-//		names.add("simtst41.sim"); // OK:  Name parameter in external procedure.
+		names.add("p40b.sim");     // OK:  Precompile this for Simtst 40.
+		names.add("p40a.sim");     // OK:  Precompile this for Simtst 40.
+		names.add("p40c.sim");     // OK:  Precompile this for Simtst 40.
+		names.add("simtst40.sim"); // OK:  Test separate compilation of procedures.
+
+		names.add("p41.sim");      // OK:  Precompile this for Simtst 41.
+		names.add("simtst41.sim"); // OK:  Name parameter in external procedure.
 		names.add("simtst42.sim"); // OK:  Compute "n-fac", using iteration within the procedure.
 		names.add("simtst43.sim"); // OK:  Compute "n-fac", using recursion.
 		names.add("simtst44.sim"); // OK:  Test text procedure.
@@ -159,8 +159,8 @@ public final class RunFullClassTestBatch {
 		names.add("simtst83.sim"); // OK:  Name Parameter with EXTREME BI-EFFECTS
 		names.add("simtst84.sim"); // OK:  Test DirectBytefile.
 		names.add("simtst85.sim"); // OK:  Test Directfile.
-//		names.add("Separat.sim");  // OK:  Precompile this for Simtst 86.
-//	    names.add("simtst86.sim"); // OK:  Test separate compilation of Class.
+		names.add("Separat.sim");  // OK:  Precompile this for Simtst 86.
+	    names.add("simtst86.sim"); // OK:  Test separate compilation of Class.
 		names.add("simtst87.sim"); // OK:  Specification of Virtual Procedures.
 		names.add("simtst88.sim"); // OK:  Visibility of Hidden attributes.
 		names.add("simtst89.sim"); // OK:  Test inbytefile and outbytefile.
@@ -196,9 +196,9 @@ public final class RunFullClassTestBatch {
 		names.add("simtst116.sim"); // OK: Simple QPS-Sample 2
 		names.add("simtst117.sim"); // OK: Simple QPS-Sample 3
 		names.add("simtst118.sim"); // OK: Simple QPS-Sample 4
-//		names.add("ExternalClass1.sim"); // OK:  Precompile this for Simtst 119.
-//		names.add("ExternalClass2.sim"); // OK:  Precompile this for Simtst 119.
-//		names.add("simtst119.sim"); // OK: Uses ExternalClass1-2
+		names.add("ExternalClass1.sim"); // OK:  Precompile this for Simtst 119.
+		names.add("ExternalClass2.sim"); // OK:  Precompile this for Simtst 119.
+		names.add("simtst119.sim"); // OK: Uses ExternalClass1-2
 		
 		names.add("simtst120.sim"); // OK: VERY LOCAL GOTO SAMPLE
 		names.add("simtst121.sim"); // OK: LEGAL GOTO out of an operating Process and the enclosing System.
@@ -209,8 +209,8 @@ public final class RunFullClassTestBatch {
 		names.add("simtst126.sim"); // OK: GOTO SIMPLE SWITCH
 		names.add("simtst127.sim"); // OK: Switch (character) Statement
 		names.add("simtst128.sim"); // OK: Standard Procedure edit and edfix
-//		names.add("Precompiled129.sim"); // OK: Precompile this for Simtst 129.
-//		names.add("simtst129.sim"); // OK: Switch in precompiled class
+		names.add("Precompiled129.sim"); // OK: Precompile this for Simtst 129.
+		names.add("simtst129.sim"); // OK: Switch in precompiled class
 		
 		names.add("simtst130.sim"); // OK: Class SimLib, a set of utility procedures from DEC Handbook.
 		names.add("simtst131.sim"); // OK: Catching Errors
@@ -227,8 +227,8 @@ public final class RunFullClassTestBatch {
 		names.add("simtst141.sim"); // OK: Test For-Statement with SIMSET and SIMULATION list-processing.
 		names.add("simtst142.sim"); // OK: Simple test of Random drawing procedures.
 		names.add("simtst143.sim"); // OK: Simple test of utility procedure accum.
-//		names.add("Precompiled144.sim"); // OK: Precompile this for Simtst 144.
-//		names.add("simtst144.sim"); // OK: Test 'is', 'in', 'qua' and 'this' in precompiled attribute file
+		names.add("Precompiled144.sim"); // OK: Precompile this for Simtst 144.
+		names.add("simtst144.sim"); // OK: Test 'is', 'in', 'qua' and 'this' in precompiled attribute file
 		names.add("simtst145.sim"); // OK: Test Label parameter to normal and formal procedure
 		names.add("simtst146.sim"); // OK: Test text by value to formal and virtual procedure
 		names.add("simtst147.sim"); // OK: Test virtual procedure by name
@@ -240,8 +240,8 @@ public final class RunFullClassTestBatch {
 		names.add("simtst152.sim"); // OK: Test nested connection statements
 		names.add("simtst153.sim"); // OK: Test GOTO ConditionalExpression
 		names.add("simtst154.sim"); // OK: Test function result assignment
-//		names.add("Pre155.sim");    // OK: Precompile this for Simtst 155.
-//		names.add("simtst155.sim"); // OK: Test inspection in SubBlock in Precompiled inner class
+		names.add("Pre155.sim");    // OK: Precompile this for Simtst 155.
+		names.add("simtst155.sim"); // OK: Test inspection in SubBlock in Precompiled inner class
 		names.add("simtst156.sim"); // OK: Test arrays in multiple assignments
 		names.add("simtst157.sim"); // OK: Test identifier access
 		names.add("simtst158.sim"); // OK: Test Specified Virtual Boolean Functions as part of an Expression

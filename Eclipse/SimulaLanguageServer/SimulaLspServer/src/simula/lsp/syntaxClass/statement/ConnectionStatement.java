@@ -19,7 +19,6 @@ import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.Identifier;
 import simula.lsp.builder.token.LexToken;
-import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.declaration.BlockDeclaration;
@@ -134,11 +133,6 @@ public final class ConnectionStatement extends Statement {
 		ConnectionStatement stm = new ConnectionStatement();
 		
 		LexToken beginToken = simBuilder.getCurrentParserToken();
-		int lno = beginToken.lineNumber;
-		String debugName = "ConnectionStatement: " + lno;
-		Util.println("\nConnectionStatement.of: BEGIN " + debugName + ", beginToken=" + beginToken);
-
-//		SimulaBuilder simBuilder = stm.getSimBuilder();
 		simBuilder.consume(KeyWord.INSPECT); //  (add it to tokenList)
 
 		if (Option.internal.TRACE_PARSE)
@@ -149,7 +143,6 @@ public final class ConnectionStatement extends Statement {
 		stm.inspectedVariable = new VariableExpression(ident);
 		DeclarationScope scope = LspGlobal.getCurrentScope();
 		stm.inspectVariableDeclaration = new InspectVariableDeclaration(Type.Ref("RTObject"), ident, scope, stm);
-		Util.println("ConnectionStatement.of: stm.objectExpression.tokenRange: " + stm.objectExpression.tokenRange);
 		stm.inspectVariableDeclaration.tokenRange.setRange(stm.objectExpression.tokenRange);
 		
 		LOOP: while (scope instanceof ConnectionBlock
@@ -168,11 +161,7 @@ public final class ConnectionStatement extends Statement {
 		if (Parse.accept(simBuilder, KeyWord.DO)) {
 			hasDoPart = true;
 			ConnectionBlock connectionBlock = new ConnectionBlock(stm.inspectedVariable, null);
-//			connectionBlock.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
-//			connectionBlock.tokenRange.firstParserToken = simBuilder.getPrevParserToken();
-			
 			LexToken beginDoToken = simBuilder.getPrevParserToken();
-			Util.println("\nConnectionStatement.of: BEGIN DO Part: beginDoToken=" + beginDoToken);
 			
 			DeclarationScope prevScope = LspGlobal.getCurrentScope();
 			LspGlobal.setScope(connectionBlock);
@@ -184,7 +173,6 @@ public final class ConnectionStatement extends Statement {
 			
 //			LexToken endDoToken = simBuilder.getCurrentParserToken();
 			LexToken endDoToken = simBuilder.getPrevParserToken();
-			Util.println("ConnectionStatement.of: ENDOF DO Part: endDoToken=" + endDoToken);
 			connectionBlock.tokenRange.setRange(beginDoToken, endDoToken);
 			doPart.tokenRange.setRange(beginDoToken, endDoToken);
 			
@@ -193,15 +181,11 @@ public final class ConnectionStatement extends Statement {
 			while (Parse.accept(simBuilder, KeyWord.WHEN)) {
 				hasWhenPart = true;
 				LexToken beginWhenToken = simBuilder.getPrevParserToken();
-				Util.println("\nConnectionStatement.of: BEGIN WHEN Part: beginWhenToken=" + beginWhenToken);
 
 				Identifier classIdentifier = Parse.expectIdentifier(simBuilder);
 				Parse.expect(simBuilder, KeyWord.DO);
-//				LexToken lastParserToken = simBuilder.getCurrentParserToken();
 				
 				ConnectionBlock connectionBlock = new ConnectionBlock(stm.inspectedVariable, classIdentifier);
-//				connectionBlock.tokenRange = new LexTokenRange(simBuilder.getPrevParserToken());
-				connectionBlock.tokenRange.lastParserToken = simBuilder.getPrevParserToken();
 				
 				Statement statement = Statement.acceptStatement(simBuilder);
 				ConnectionWhenPart whenPart = new ConnectionWhenPart(stm,classIdentifier, connectionBlock, statement);
@@ -210,7 +194,6 @@ public final class ConnectionStatement extends Statement {
 				
 //				LexToken endWhenToken = simBuilder.getCurrentParserToken();
 				LexToken endWhenToken = simBuilder.getPrevParserToken();
-				Util.println("ConnectionStatement.of: ENDOF WHEN Part: endWhenToken=" + endWhenToken);
 				connectionBlock.tokenRange.setRange(beginWhenToken, endWhenToken);
 				whenPart.tokenRange.setRange(beginWhenToken, endWhenToken);
 				
@@ -226,8 +209,6 @@ public final class ConnectionStatement extends Statement {
 		
 //		LexToken endToken = simBuilder.getCurrentParserToken();
 		LexToken endToken = simBuilder.getPrevParserToken();
-		Util.println("ConnectionStatement.of: ENDOF " + debugName + ", endToken=" + endToken);
-//		stm.tokenRange = new LexTokenRange(beginToken, endToken);
 		stm.tokenRange.setRange(beginToken, endToken);
 
 		if (Option.internal.TRACE_PARSE)

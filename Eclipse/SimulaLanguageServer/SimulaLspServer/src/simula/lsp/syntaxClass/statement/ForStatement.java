@@ -11,6 +11,9 @@ import java.lang.classfile.Label;
 import java.lang.constant.ConstantDescs;
 import java.lang.constant.MethodTypeDesc;
 import java.util.Iterator;
+import java.util.List;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
@@ -229,6 +232,12 @@ public final class ForStatement extends Statement {
 		}
 		doStatement.doChecking();
 		SET_SEMANTICS_CHECKED();
+	}
+
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		super.accumFoldingRanges(foldingRanges);
+		doStatement.accumFoldingRanges(foldingRanges);
 	}
 
 	@Override

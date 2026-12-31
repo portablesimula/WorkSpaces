@@ -53,8 +53,8 @@ public class StepUntilElement extends ForListElement {
 		this.expr2 = expr2;
 		this.expr3 = expr3;
 //		this.tokenRange = new LexTokenRange(expr1.tokenRange.firstParserToken,expr3.tokenRange.lastParserToken);
-		this.tokenRange.setFirstParserToken(expr1.tokenRange.firstParserToken);
-		this.tokenRange.setLastParserToken(expr3.tokenRange.lastParserToken);
+		this.tokenRange.setFirstParserToken(expr1.tokenRange.getFirstParserToken());
+		this.tokenRange.setLastParserToken(expr3.tokenRange.getLastParserToken());
 	}
 
 	@Override

@@ -95,7 +95,6 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		LexToken beginToken = simBuilder.getCurrentParserToken();
 		int lno = beginToken.lineNumber;
 		String debugName = "MaybeBlockDeclaration: " + lno;
-		Util.println("\nBlockStatement expectMaybeBlock: BEGIN " + debugName + ", beginToken=" + beginToken);
 		
 		if(identifier != null)
 			 modifyIdentifier(identifier);
@@ -120,10 +119,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 
 		BlockStatement block = new BlockStatement(this, debugName);
 		
-//		LexToken endToken = simBuilder.getCurrentParserToken();
 		LexToken endToken = simBuilder.getPrevParserToken();
-		Util.println("BlockStatement expectMaybeBlock: ENDOF " + debugName + ", endToken=" + endToken);
-//		block.tokenRange = new LexTokenRange(beginToken, endToken);
 		this.tokenRange.setRange(beginToken, endToken);
 		block.tokenRange.setRange(beginToken, endToken);
 
@@ -132,9 +128,6 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Line " + simBuilder.getSourceLineNumber() + ": DONE "+debugName+" started at line: " + lno + ": " + this);
 		
-		if(Option.TESTING_LEX_RANGE) this.tokenRange.verify(this);
-		if(Option.TESTING_LEX_RANGE) block.tokenRange.verify(block);
-		Util.println("MaybeBlockDeclaration.expectMaybeBlock: ENDOF " + debugName + "  " + block);
 		return (block);
 	}
 

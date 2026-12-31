@@ -230,12 +230,12 @@ public abstract class SyntaxElement {
 	
 	/// Should be redefines for foldable class, procedure, sub-block, ....
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		if(this instanceof Expression) ; // Nothing
-		else if(this instanceof StandaloneExpression) ; // Nothing
-		else if(this instanceof SimpleVariableDeclaration) ; // Nothing
-		else if(this instanceof Expression) ; // Nothing
-		else if(this instanceof Expression) ; // Nothing
-		else Util.println(this.getClass().getSimpleName() + ".accumFoldingRanges: DEFAULT do NOTHING");
+//		if(this instanceof Expression) ; // Nothing
+//		else if(this instanceof StandaloneExpression) ; // Nothing
+//		else if(this instanceof SimpleVariableDeclaration) ; // Nothing
+//		else if(this instanceof Expression) ; // Nothing
+//		else if(this instanceof Expression) ; // Nothing
+//		else Util.println(this.getClass().getSimpleName() + ".accumFoldingRanges: DEFAULT do NOTHING");
 		// Default: do nothing
 	}
 

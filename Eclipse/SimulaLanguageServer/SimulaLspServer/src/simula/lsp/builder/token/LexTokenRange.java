@@ -18,8 +18,8 @@ import simula.lsp.utilities.Util;
 public class LexTokenRange {
 	public Object owner;
 	
-	public LexToken firstParserToken;
-	public LexToken lastParserToken;
+	private LexToken firstParserToken;
+	private LexToken lastParserToken;
 
 	public LexTokenRange(Object owner) {
 		this.owner = owner;

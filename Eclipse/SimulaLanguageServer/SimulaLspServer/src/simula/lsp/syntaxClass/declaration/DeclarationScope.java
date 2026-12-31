@@ -89,16 +89,7 @@ public abstract class DeclarationScope extends Declaration  {
 	@Override
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
 		Util.println("DeclarationScope.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
-		if(this.nSourceLines() > 3) {
-			
-//			FoldingRange foldingRange = new FoldingRange();
-//			foldingRange.setStartLine(this.firstLineNumber()); // The 0-based line number where the collapsible block begins.
-//			foldingRange.setEndLine(this.lastLineNumber());    // The 0-based line number where the collapsible block ends.
-//			// startCharacter	Integer	No	The 0-based character offset on startLine (if omitted, folds from the end of startLine).
-//			// endCharacter	Integer	No	The 0-based character offset on endLine (if omitted, folds up to the end of endLine).
-//			foldingRange.setKind(this.getClass().getSimpleName()); // Categorizes the fold using FoldingRangeKind constants ("comment", "imports", or "region").
-//			foldingRange.setCollapsedText("..."); //Optional placeholder text displayed when the range is collapsed (e.g., "..." or "{ ... }").
-//			foldingRanges.add(foldingRange);
+		if(this.nSourceLines() > 2) {
 			foldingRanges.add(this.getFoldingRange());
 		}
 		for(Declaration decl:declarationList) {

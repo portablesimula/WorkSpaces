@@ -251,8 +251,8 @@ public final class Util {
 		if(simBuilder == null) {
 			Util.printError("Util.diagnosticError: Missing simBuilder: " + elt.getClass().getSimpleName() + "  " + elt);
 			Util.printError("Util.diagnosticError: Missing simBuilder: " + edDiagnostic(diagnostic));
-			Util.printError("Util.diagnosticError: Missing simBuilder: firstParserToken=" + elt.tokenRange.firstParserToken);
-			Util.printError("Util.diagnosticError: Missing simBuilder: lastParserToken=" + elt.tokenRange.lastParserToken);
+			Util.printError("Util.diagnosticError: Missing simBuilder: firstParserToken=" + elt.tokenRange.getFirstParserToken());
+			Util.printError("Util.diagnosticError: Missing simBuilder: lastParserToken=" + elt.tokenRange.getLastParserToken());
 			dumpStack("Util.diagnosticError: Missing simBuilder: ");
 		} else
 			

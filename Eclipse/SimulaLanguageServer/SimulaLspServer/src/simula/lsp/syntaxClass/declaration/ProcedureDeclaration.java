@@ -25,7 +25,6 @@ import java.lang.constant.MethodTypeDesc;
 import java.util.List;
 import java.util.Vector;
 
-import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -149,11 +148,9 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		proc.tokenRange.setFirstParserToken(simBuilder.getPrevParserToken());
 		proc.specRange = new LexTokenRange(simBuilder.getPrevParserToken());
 		proc.sourceFileName = simBuilder.lspDocument.sourceFileName;
-//		proc.OLD_lineNumber = simBuilder.getSourceLineNumber();
 		proc.type = type;
 		if (Option.internal.TRACE_PARSE)
 			Parse.TRACE("Parse ProcedureDeclaration, type=" + type);
-//		proc.modifyIdentifier(PsiParse.expectIdentifier(simBuilder, PsiTextPanel.styleNameProcedure).edText());
 		proc.modifyIdentifier(Parse.expectIdentifier(simBuilder));
 //		Util.println("ProcedureDeclaration.expectProcedureDeclaration: "+proc.identifierValue());
 		if (Parse.accept(simBuilder, KeyWord.BEGPAR)) {
@@ -163,7 +160,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 			expectSpecificationPart(simBuilder, proc);
 		} else Parse.expect(simBuilder, KeyWord.SEMICOLON);
 		
-		proc.specRange.lastParserToken = simBuilder.getPrevParserToken();
+		proc.specRange.setLastParserToken(simBuilder.getPrevParserToken());
 		
 //		Util.println("ProcedureDeclaration.expectProcedureDeclaration: BEFORE PARSE PROCEDURE BLOCK");
 		expectProcedureBody(simBuilder, proc);
@@ -347,8 +344,8 @@ public class ProcedureDeclaration extends BlockDeclaration {
 			LabelList.accumLabelList(this);
 			if(type != null) {
 				this.result = new SimpleVariableDeclaration(type, new Identifier("_RESULT"));
-				Util.println("ProcedureDeclaration.doChecking: "+this);
-				Util.println("ProcedureDeclaration.doChecking: tokenRange="+tokenRange);
+//				Util.println("ProcedureDeclaration.doChecking: "+this);
+//				Util.println("ProcedureDeclaration.doChecking: tokenRange="+tokenRange);
 				this.result.tokenRange.setRange(tokenRange);
 				declarationList.add(result);
 			}

@@ -8,6 +8,9 @@ package simula.lsp.syntaxClass.statement;
 import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
 import java.lang.classfile.Label;
+import java.util.List;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
@@ -68,6 +71,12 @@ public final class WhileStatement extends Statement {
 		if (condition.type == null || condition.type.keyWord != Type.T_BOOLEAN) Util.diagnosticError(condition, "While condition is not Boolean");
 		doStatement.doChecking();
 		SET_SEMANTICS_CHECKED();
+	}
+
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		super.accumFoldingRanges(foldingRanges);
+		doStatement.accumFoldingRanges(foldingRanges);
 	}
 
 	@Override

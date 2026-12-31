@@ -203,15 +203,11 @@ public class ClassDeclaration extends BlockDeclaration {
 //		LexToken first = (identifier != null)? identifier : simBuilder.getPrevParserToken();
 		ClassDeclaration cls = new ClassDeclaration(null);
 		LexToken beginToken = simBuilder.getPrevParserToken();
-		Util.println("\nClassDeclaration.expectClassDeclaration: BEGIN " + identifier + ", beginToken=" + beginToken);
 
-//		cls.tokenRange = new LexTokenRange(beginToken);
 		cls.tokenRange.setFirstParserToken(beginToken);
 		cls.specRange = new LexTokenRange(cls);
 		cls.specRange.setFirstParserToken(beginToken);
 		
-//		cls.sourceFileName = simBuilder.lspDocument.documentUri;
-//		cls.sourceFileName = simBuilder.lspDocument.getDocumentPath().toString();
 		cls.sourceFileName = simBuilder.lspDocument.sourceFileName;
 		if(identifier != null) cls.prefix = identifier;
 		cls.declaredIn.hasLocalClasses = true;
@@ -230,15 +226,12 @@ public class ClassDeclaration extends BlockDeclaration {
 		if (Parse.accept(simBuilder, KeyWord.VIRTUAL))
 			VirtualSpecification.expectVirtualPart(simBuilder, cls);
 		
-		cls.specRange.lastParserToken = simBuilder.getPrevParserToken();
+		cls.specRange.setLastParserToken(simBuilder.getPrevParserToken());
 		
 		expectClassBody(simBuilder, cls);
 		
 //		LexToken endToken = simBuilder.getCurrentParserToken();
 		LexToken endToken = simBuilder.getPrevParserToken();
-		Util.println("ClassDeclaration.expectClassDeclaration: ENDOF " + identifier + ", endToken=" + endToken);
-//		cls.tokenRange = new LexTokenRange(beginToken, endToken);
-//		cls.tokenRange.setRange(beginToken, endToken);
 		cls.tokenRange.setLastParserToken(endToken);
 
 		cls.type = Type.Ref(cls.identifier);
@@ -443,11 +436,8 @@ public class ClassDeclaration extends BlockDeclaration {
 	}
 	
 	private static void addImplicitInner(final SimulaBuilder simBuilder, ClassDeclaration cls) {
-//		cls.statements.add(new InnerStatement(simBuilder, false)); // Implicit INNER
-//		Util.println("ClassDeclaration.expectClassBody: ADD IMPLICIT INNER");
 		LexToken endToken = simBuilder.getPrevParserToken();
-		Util.println("InnerStatement endToken=" + endToken);
-//		Util.IERR("InnerStatement endToken=" + endToken);
+//		Util.println("InnerStatement endToken=" + endToken);
 		InnerStatement implicitInner = new InnerStatement(simBuilder, false); // Implicit INNER
 		implicitInner.tokenRange.setRange(endToken, endToken);
 		cls.statements.add(implicitInner);

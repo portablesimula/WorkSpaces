@@ -89,13 +89,9 @@ public final class BlockStatement extends Statement {
 		blockDeclaration.addLeadingLabel(labelcode);
 	}
 
-	
 	@Override
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		Util.println("BlockStatement.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
-		if(this.nSourceLines() > 3) {
-			foldingRanges.add(this.getFoldingRange());
-		}
+		super.accumFoldingRanges(foldingRanges);
 		blockDeclaration.accumFoldingRanges(foldingRanges);
 	}
 	

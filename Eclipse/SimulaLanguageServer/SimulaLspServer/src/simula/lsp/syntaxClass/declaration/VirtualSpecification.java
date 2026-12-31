@@ -113,7 +113,6 @@ public final class VirtualSpecification extends Declaration {
 	/// @param cls the ClassDeclaration
 	static void expectVirtualPart(final SimulaBuilder simBuilder, final ClassDeclaration cls) {
 		LexToken beginToken = simBuilder.getCurrentParserToken();
-		Util.println("\nVirtualSpecification.expectVirtualPart: BEGIN  beginToken=" + beginToken);
 		Parse.expect(simBuilder, KeyWord.COLON);
 		LOOP: while (true) {
 			Type type;
@@ -123,13 +122,11 @@ public final class VirtualSpecification extends Declaration {
 				expectIdentifierList(simBuilder, cls, Type.Label, Kind.Label);
 			} else {
 				type = Parse.acceptType(simBuilder);
-//				Util.println("VirtualSpecification.expectVirtualPart: LEXER TOKEN: " + simBuilder.getCurrentParserToken());
 				if (!Parse.accept(simBuilder, KeyWord.PROCEDURE)) {
 					break LOOP;
 				}
 
 				Identifier identifier = Parse.expectIdentifier(simBuilder);
-//				Util.println("\n\nVirtualSpecification.expectVirtualPart: " + identifierValue());
 				VirtualSpecification virtualSpecification = null;
 				ProcedureSpecification procedureSpec = null;
 				if (Parse.accept(simBuilder, KeyWord.IS)) {
@@ -140,7 +137,6 @@ public final class VirtualSpecification extends Declaration {
 					virtualSpecification = new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), procedureSpec);
 					
 					LexToken endToken = simBuilder.getPrevParserToken();
-					Util.println("VirtualSpecification.expectVirtualPart: ENDOF  endToken=" + endToken);
 					virtualSpecification.tokenRange.setRange(beginToken, endToken);
 				} else {
 					virtualSpecification = new VirtualSpecification(identifier, type, Kind.Procedure, cls.prefixLevel(), null);

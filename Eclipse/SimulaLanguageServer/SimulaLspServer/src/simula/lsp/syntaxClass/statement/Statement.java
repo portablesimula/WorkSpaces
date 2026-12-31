@@ -6,6 +6,9 @@
 package simula.lsp.syntaxClass.statement;
 
 import java.lang.classfile.CodeBuilder;
+import java.util.List;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
@@ -67,7 +70,6 @@ public abstract class Statement extends SyntaxElement {
 	/// @return the statement
 	public static Statement acceptStatement(SimulaBuilder simBuilder) {
 		LexToken beginToken = simBuilder.getCurrentParserToken();
-		Util.println("\nStatement.acceptStatement: BEGIN beginToken=" + beginToken);
 		ObjectList<LabelDeclaration> labels = null;
 		if (Option.internal.TRACE_PARSE) {
 			int lineNumber=Parse.getCurrentParserToken(simBuilder).lineNumber;
@@ -104,12 +106,8 @@ public abstract class Statement extends SyntaxElement {
 //			Util.println("Statement.acceptStatement: DONE LabeledStatement: " + statement);				
 		}
 		if(statement != null) {
-			if(! TESTING_TOKEN_RANGE) {
-				LexToken endToken = simBuilder.getCurrentParserToken();
-				statement.tokenRange.setRange(beginToken, endToken);
-				Util.println("Statement.acceptStatement: ENDOF endToken=" + endToken);
-//				Util.println("Declaration.acceptstatement: " + statement.getClass().getSimpleName() + " range = " + Util.edRange(statement.getLexRange()));
-			}
+			LexToken endToken = simBuilder.getCurrentParserToken();
+			statement.tokenRange.setRange(beginToken, endToken);
 		}
 //		Util.println("Statement.acceptStatement: DONE: " + statement);
 		return (statement);
@@ -216,6 +214,13 @@ public abstract class Statement extends SyntaxElement {
 			}
 		}
 		return statement;
+	}
+
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		if(this.nSourceLines() > 2) {
+			foldingRanges.add(this.getFoldingRange());
+		}
 	}
 
 	@Override

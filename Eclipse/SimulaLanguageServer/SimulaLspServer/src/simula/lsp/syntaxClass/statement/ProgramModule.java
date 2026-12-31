@@ -123,9 +123,7 @@ public final class ProgramModule extends Statement {
 			     .setClassDeclaration(StandardClass.Printfile);
 			LspGlobal.getCurrentScope().sourceBlockLevel=0;
 			
-//			LexToken beginToken = simBuilder.getPrevParserToken();
 			LexToken beginToken = simBuilder.getCurrentParserToken();
-			Util.println("\nProgramModule.expectProgramModule: BEGIN beginToken=" + beginToken);
 
 			while(Parse.accept(simBuilder, KeyWord.EXTERNAL)) {
 //				externalHead = ExternalDeclaration.expectExternalDeclaration(simBuilder, StandardClass.BASICIO);		
@@ -136,8 +134,6 @@ public final class ProgramModule extends Statement {
 			}
 			
 			// Now: Looking for ( program | procedure-declaration | class-declaration )
-			
-			
 			Identifier mayBeClassIdent = Parse.acceptIdentifier(simBuilder);
 			if(mayBeClassIdent!=null) {
 				if(Parse.accept(simBuilder, KeyWord.CLASS)) {
@@ -158,10 +154,7 @@ public final class ProgramModule extends Statement {
 			
 			StandardClass.BASICIO.declarationList.add(mainModule);
 			
-//			LexToken endToken = simBuilder.getCurrentParserToken();
 			LexToken endToken = simBuilder.getPrevParserToken();
-			Util.println("ProgramModule.expectProgramModule: EODOF endToken=" + endToken);
-//			this.tokenRange = new LexTokenRange(beginToken, endToken);
 			mainModule.tokenRange.setRange(beginToken, endToken);
 			this.tokenRange.setRange(beginToken, endToken);
 
@@ -197,7 +190,6 @@ public final class ProgramModule extends Statement {
 		BlockDeclaration dummyBlock = new MaybeBlockDeclaration(new Identifier(sourceName));
 		
 		LexToken beginToken = simBuilder.getCurrentParserToken();
-		Util.println("\nProgramModule.doParseProgram: BEGIN DummyBlock, beginToken=" + beginToken);
 		dummyBlock.tokenRange.setFirstParserToken(beginToken);
 
 		dummyBlock.isMainModule = true;
@@ -207,7 +199,6 @@ public final class ProgramModule extends Statement {
 //		simBuilder.getRoot().printPsiTree("DONE ProgramModule.doParseProgram");
 		
 		LexToken endToken = simBuilder.getPrevParserToken();
-		Util.println("ProgramModule.doParseProgram: ENDOF DummyBlock, endToken=" + endToken);
 		dummyBlock.tokenRange.setLastParserToken(endToken);
 
 		return dummyBlock;

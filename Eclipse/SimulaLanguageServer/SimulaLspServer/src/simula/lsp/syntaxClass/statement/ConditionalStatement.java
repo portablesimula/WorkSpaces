@@ -8,13 +8,15 @@ package simula.lsp.syntaxClass.statement;
 import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
 import java.lang.classfile.Label;
+import java.util.List;
+
+import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.expression.Expression;
@@ -113,6 +115,15 @@ public final class ConditionalStatement extends Statement {
 			elseStatement.doChecking();
 		}
 		SET_SEMANTICS_CHECKED();
+	}
+
+	@Override
+	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
+		super.accumFoldingRanges(foldingRanges);
+		thenStatement.accumFoldingRanges(foldingRanges);
+		if (elseStatement != null) {
+			elseStatement.accumFoldingRanges(foldingRanges);
+		}
 	}
 	
 	@Override
