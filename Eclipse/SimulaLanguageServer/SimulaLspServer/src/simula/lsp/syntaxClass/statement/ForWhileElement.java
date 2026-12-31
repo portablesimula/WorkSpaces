@@ -153,7 +153,6 @@ public class ForWhileElement extends ForListElement {
 	/// Default constructor used by Attribute File I/O
 	private ForWhileElement() {
 		super();
-		this.tokenRange.owner = null;
 	}
 
 	@Override

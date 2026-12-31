@@ -189,7 +189,6 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// </pre>
 	/// @param prefix class identifier
 	/// @return the resulting ClassDeclaration
-//	public static ClassDeclaration expectClassDeclaration(final SimulaBuilder simBuilder, final String ident) {
 	public static ClassDeclaration expectClassDeclaration(final SimulaBuilder simBuilder, final Identifier identifier) {
 		boolean TESTING = true;
 		if(TESTING) {
@@ -205,7 +204,7 @@ public class ClassDeclaration extends BlockDeclaration {
 		LexToken beginToken = simBuilder.getPrevParserToken();
 
 		cls.tokenRange.setFirstParserToken(beginToken);
-		cls.specRange = new LexTokenRange(cls);
+		cls.specRange = new LexTokenRange();
 		cls.specRange.setFirstParserToken(beginToken);
 		
 		cls.sourceFileName = simBuilder.lspDocument.sourceFileName;
@@ -387,12 +386,12 @@ public class ClassDeclaration extends BlockDeclaration {
 		do {
 			Identifier identifier = Parse.expectIdentifier(simBuilder);
 			if (hidden) {
-				LexTokenRange tokenRange = new LexTokenRange(cls.hiddenList);
+				LexTokenRange tokenRange = new LexTokenRange();
 				tokenRange.setRange(firstParserToken, simBuilder.getPrevParserToken());
 				cls.hiddenList.add(new HiddenSpecification(cls, identifier, tokenRange));
 			}
 			if (prtected) {
-				LexTokenRange tokenRange = new LexTokenRange(cls.protectedList);
+				LexTokenRange tokenRange = new LexTokenRange();
 				tokenRange.setRange(firstParserToken, simBuilder.getPrevParserToken());
 				cls.protectedList.add(new ProtectedSpecification(cls, identifier, tokenRange));
 			}
@@ -1573,7 +1572,6 @@ public class ClassDeclaration extends BlockDeclaration {
 
 		cls.isPreCompiledFromFile = inpt.jarFileName;
 		
-		cls.tokenRange.owner = null;
 		Util.TRACE_INPUT("END Read ClassDeclaration: " + identifier.value + ", Declared in: " + cls.declaredIn);
 		LspGlobal.setScope(cls.declaredIn);
 		return(cls);

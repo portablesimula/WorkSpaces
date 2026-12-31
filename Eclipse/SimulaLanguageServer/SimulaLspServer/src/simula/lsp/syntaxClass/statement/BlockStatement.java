@@ -151,7 +151,6 @@ public final class BlockStatement extends Statement {
 
 	/// Default constructor used by Attribute File I/O
 	private BlockStatement() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override

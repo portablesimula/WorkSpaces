@@ -132,7 +132,7 @@ public final class QualifiedObject extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private QualifiedObject() {
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

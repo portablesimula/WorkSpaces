@@ -159,7 +159,6 @@ public class ForListElement extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	protected ForListElement() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override

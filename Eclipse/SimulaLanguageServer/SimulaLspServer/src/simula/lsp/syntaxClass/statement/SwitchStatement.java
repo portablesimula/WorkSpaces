@@ -445,7 +445,6 @@ public final class SwitchStatement extends Statement {
 		stm.hiKey = (Expression) inpt.readObj();
 		stm.switchKey = (Expression) inpt.readObj();
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("SwitchStatement: " + stm);
 		return(stm);
 	}

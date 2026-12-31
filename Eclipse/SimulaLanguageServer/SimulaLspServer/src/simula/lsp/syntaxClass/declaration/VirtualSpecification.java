@@ -293,7 +293,7 @@ public final class VirtualSpecification extends Declaration {
 	private VirtualSpecification() {
 		super(null);
 		this.declarationKind = ObjectKind.VirtualSpecification;
-		this.tokenRange.owner = null;
+		
 	}
 	
 	@Override

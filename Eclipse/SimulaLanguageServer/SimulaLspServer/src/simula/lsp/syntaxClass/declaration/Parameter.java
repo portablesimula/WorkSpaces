@@ -492,7 +492,6 @@ public final class Parameter extends Declaration {
 	private Parameter() {
 		super(null);
 		this.declarationKind = ObjectKind.Parameter;
-		this.tokenRange.owner = null;
 	}
 	
 	@Override

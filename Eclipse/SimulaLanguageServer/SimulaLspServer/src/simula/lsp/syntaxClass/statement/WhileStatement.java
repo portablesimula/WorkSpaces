@@ -151,7 +151,6 @@ public final class WhileStatement extends Statement {
 		stm.condition  = (Expression) inpt.readObj();
 		stm.doStatement = (Statement) inpt.readObj();
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("WhileStatement: " + stm);
 		return(stm);
 	}

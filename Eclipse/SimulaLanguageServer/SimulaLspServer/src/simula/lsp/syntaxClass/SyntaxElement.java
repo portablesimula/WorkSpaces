@@ -21,11 +21,7 @@ import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.declaration.Declaration;
-import simula.lsp.syntaxClass.declaration.SimpleVariableDeclaration;
-import simula.lsp.syntaxClass.expression.Expression;
-import simula.lsp.syntaxClass.statement.StandaloneExpression;
 import simula.lsp.utilities.LspGlobal;
-import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
 /// The class SyntaxElement.
@@ -117,7 +113,7 @@ public abstract class SyntaxElement {
 	
 	/// Create a new SyntaxElement.
 	protected SyntaxElement() {
-		tokenRange = new LexTokenRange(this);
+		tokenRange = new LexTokenRange();
 	}
 	
 	public LspDocument getDocumentManager() {
@@ -202,7 +198,6 @@ public abstract class SyntaxElement {
 	/// 
 	/// Should be called from all doChecking methods to signal that semantic checking is done.
 	public void SET_SEMANTICS_CHECKED() {
-		if(Option.LEX_VERIFY_RANGE) tokenRange.verify(this);
 		CHECKED = true;
 	}
 

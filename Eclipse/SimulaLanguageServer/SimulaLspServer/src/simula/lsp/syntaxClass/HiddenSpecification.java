@@ -138,7 +138,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	/// Default constructor used by Attribute File I/O
 	private HiddenSpecification() {
 //		super(lspDocument);
-		this.tokenRange.owner = null;
+		
 	}
 	
 	@Override

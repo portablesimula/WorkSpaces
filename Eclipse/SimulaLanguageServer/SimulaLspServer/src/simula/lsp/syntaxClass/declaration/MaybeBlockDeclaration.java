@@ -527,7 +527,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	/// Default constructor used by Attribute File I/O
 	public MaybeBlockDeclaration() {
 		super(null);
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

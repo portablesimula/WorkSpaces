@@ -259,7 +259,7 @@ public class SimpleVariableDeclaration extends Declaration {
 	public SimpleVariableDeclaration() {
 		super(null);
 		this.declarationKind = ObjectKind.SimpleVariableDeclaration;
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

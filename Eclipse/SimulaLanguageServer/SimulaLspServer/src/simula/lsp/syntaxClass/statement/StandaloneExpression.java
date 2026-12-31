@@ -164,8 +164,6 @@ public final class StandaloneExpression extends Statement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private StandaloneExpression() {
-//		super(lspDocument);
-		this.tokenRange.owner = null;
 	}
 
 	@Override

@@ -108,7 +108,6 @@ public final class DummyStatement extends Statement {
 		stm.OBJECT_SEQU = inpt.readSEQU(stm);
 		// *** SyntaxElement
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("DummyStatement: " + stm);
 		return(stm);
 	}

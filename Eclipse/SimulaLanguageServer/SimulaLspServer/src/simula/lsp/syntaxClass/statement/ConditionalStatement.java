@@ -207,7 +207,6 @@ public final class ConditionalStatement extends Statement {
 		stm.thenStatement = (Statement) inpt.readObj();
 		stm.elseStatement = (Statement) inpt.readObj();
 
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ConditionalStatement: " + stm);
 		return(stm);
 	}

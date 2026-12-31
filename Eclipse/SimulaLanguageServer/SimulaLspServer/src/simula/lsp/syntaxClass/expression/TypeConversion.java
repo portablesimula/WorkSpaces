@@ -257,7 +257,7 @@ public final class TypeConversion extends Expression {
 	/// Default constructor used by Attribute File I/O
 	private TypeConversion() {
 //		super(lspDocument);
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

@@ -101,7 +101,6 @@ public class ConnectionDoPart extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	protected ConnectionDoPart() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override

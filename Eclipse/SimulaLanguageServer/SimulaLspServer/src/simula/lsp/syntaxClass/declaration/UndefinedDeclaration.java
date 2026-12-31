@@ -126,7 +126,7 @@ public class UndefinedDeclaration extends Declaration {
 	public UndefinedDeclaration() {
 		super(null);
 		this.declarationKind = ObjectKind.SimpleVariableDeclaration;
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

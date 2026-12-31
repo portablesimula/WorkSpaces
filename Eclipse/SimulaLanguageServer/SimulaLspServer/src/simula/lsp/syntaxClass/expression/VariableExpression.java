@@ -989,7 +989,7 @@ public final class VariableExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O.
 	public VariableExpression() {
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

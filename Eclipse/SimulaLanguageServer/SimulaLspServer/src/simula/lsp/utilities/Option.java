@@ -19,7 +19,6 @@ public final class Option {
 //	public static boolean TESTING_TYPE = true;
 	
 	public static boolean LEX_VERIFY = true;
-	public static boolean LEX_VERIFY_RANGE = true;
 	public static boolean CHG_VERIFY = true;
 
 	public static int TRACE_ACCEPT_STATEMENT = 0;

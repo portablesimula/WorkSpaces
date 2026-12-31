@@ -320,7 +320,7 @@ public final class Constant extends Expression {
 	/// Default constructor used by Attribute File I/O
 	private Constant() {
 //		super(lspDocument);
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

@@ -350,7 +350,6 @@ public final class ActivationStatement extends Statement {
 		stm.time = (Expression) inpt.readObj();
 		stm.prior = inpt.readBoolean();
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ActivationStatement: " + stm);
 		return(stm);
 	}

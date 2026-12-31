@@ -105,7 +105,6 @@ public final class MissingExpression extends Expression {
 		expr.backLink = (SyntaxElement) inpt.readObj();
 		// *** UnaryOperation
 		
-		expr.tokenRange.owner = null;
 		Util.TRACE_INPUT("readMissingExpression: " + expr);
 		return(expr);
 	}

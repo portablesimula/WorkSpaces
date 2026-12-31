@@ -368,7 +368,7 @@ public final class PrefixedBlockDeclaration extends ClassDeclaration {
 	/// Private Constructor used by Attribute File I/O.
 	private PrefixedBlockDeclaration() {
 		super(null);
-		this.tokenRange.owner = null;
+		
 	}
 
 	public void writeObject(AttributeOutputStream oupt) throws IOException {

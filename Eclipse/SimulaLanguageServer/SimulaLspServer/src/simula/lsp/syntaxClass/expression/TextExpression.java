@@ -164,7 +164,7 @@ public final class TextExpression extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private TextExpression() {
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

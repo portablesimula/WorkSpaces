@@ -313,7 +313,7 @@ public final class RemoteVariable extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private RemoteVariable() {
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

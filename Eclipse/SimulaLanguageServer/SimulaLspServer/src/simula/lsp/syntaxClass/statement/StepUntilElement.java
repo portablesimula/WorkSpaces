@@ -363,7 +363,6 @@ public class StepUntilElement extends ForListElement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private StepUntilElement() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override

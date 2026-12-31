@@ -131,7 +131,7 @@ public class InspectVariableDeclaration extends Declaration {
 	public InspectVariableDeclaration() {
 		super(null);
 		this.declarationKind = ObjectKind.InspectVariableDeclaration;
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

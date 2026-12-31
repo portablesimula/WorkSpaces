@@ -117,7 +117,6 @@ public final class ConnectionWhenPart extends ConnectionDoPart {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private ConnectionWhenPart() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override

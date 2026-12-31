@@ -171,7 +171,6 @@ public final class ExternalDeclaration extends Declaration {
 			
 //			LexToken endToken = simBuilder.getCurrentParserToken();
 			LexToken endToken = simBuilder.getPrevParserToken();
-			Util.println("ExternalDeclaration.expectExternalDeclaration: ENDOF EXTERNAL, endToken=" + endToken);
 			externalDeclaration.tokenRange.setRange(beginToken, endToken);
 //			Util.println("ExternalDeclaration.expectExternalDeclaration: externalDeclaration: " + externalDeclaration);
 
@@ -300,7 +299,6 @@ public final class ExternalDeclaration extends Declaration {
 		ext.externalIdent = inpt.readString();
 		ext.type = inpt.readType();
 
-		ext.tokenRange.owner = null;
 		Util.TRACE_INPUT("readExternalDeclaration: " + ext);
 		return(ext);
 	}

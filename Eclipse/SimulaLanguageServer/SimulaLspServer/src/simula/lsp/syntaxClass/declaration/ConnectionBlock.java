@@ -270,7 +270,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	public ConnectionBlock(Identifier identifier) {
 		super(identifier);
 		declarationKind = ObjectKind.ConnectionBlock;
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

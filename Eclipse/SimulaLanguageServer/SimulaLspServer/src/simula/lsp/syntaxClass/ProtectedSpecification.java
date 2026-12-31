@@ -117,7 +117,7 @@ public final class ProtectedSpecification extends SyntaxElement {
 	/// Default constructor used by Attribute File I/O
 	private ProtectedSpecification() {
 //		super(lspDocument);
-		this.tokenRange.owner = null;
+		
 	}
 	
 	@Override

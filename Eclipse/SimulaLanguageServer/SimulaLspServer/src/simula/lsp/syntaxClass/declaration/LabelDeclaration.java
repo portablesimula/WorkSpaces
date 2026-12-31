@@ -279,7 +279,6 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 		lab.index = inpt.readShort();
 		lab.movedTo = (DeclarationScope) inpt.readObj();
 		
-		lab.tokenRange.owner = null;
 		Util.TRACE_INPUT("readLabelDeclaration: " + lab);
 		return(lab);
 	}

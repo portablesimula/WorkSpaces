@@ -361,7 +361,6 @@ public final class ConnectionStatement extends Statement {
 		stm.otherwise = (Statement) inpt.readObj();
 		stm.hasWhenPart = inpt.readBoolean();
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ConnectionStatement: " + stm);
 		return(stm);
 	}

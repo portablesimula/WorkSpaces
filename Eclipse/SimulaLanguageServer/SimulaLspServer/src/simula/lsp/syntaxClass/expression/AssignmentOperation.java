@@ -488,7 +488,7 @@ public final class AssignmentOperation extends Expression {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private AssignmentOperation() {
-		this.tokenRange.owner = null;
+		
 	}
 
 	@Override

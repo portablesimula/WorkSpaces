@@ -440,7 +440,6 @@ public final class ForStatement extends Statement {
 		stm.forList = (ObjectList<ForListElement>) inpt.readObjectList();
 		stm.doStatement = (Statement) inpt.readObj();
 		
-		stm.tokenRange.owner = null;
 		Util.TRACE_INPUT("ForStatement: " + stm);
 		return(stm);
 	}

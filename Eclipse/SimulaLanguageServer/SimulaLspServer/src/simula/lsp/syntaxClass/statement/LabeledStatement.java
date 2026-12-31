@@ -116,7 +116,6 @@ public final class LabeledStatement extends Statement {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	private LabeledStatement() {
-		this.tokenRange.owner = null;
 	}
 
 	@Override
