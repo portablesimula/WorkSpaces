@@ -360,6 +360,7 @@ public final class Parameter extends Declaration {
 	/// ClassFile coding utility: get FieldRefEntry of this Parameter.
 	/// @param pool the ConstantPoolBuilder to use.
 	/// @return the FieldRefEntry of this Parameter.
+	@Override
 	public FieldRefEntry getFieldRefEntry(ConstantPoolBuilder pool) {
 		ClassDesc owner=declaredIn.getClassDesc();
 		ClassDesc CD_type=null; //type.toClassDesc(kind,mode);

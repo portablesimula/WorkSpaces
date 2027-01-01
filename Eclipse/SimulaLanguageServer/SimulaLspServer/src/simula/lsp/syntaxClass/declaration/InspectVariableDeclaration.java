@@ -77,6 +77,7 @@ public class InspectVariableDeclaration extends Declaration {
 	/// ClassFile coding utility: get FieldRefEntry of this InspectVariable.
 	/// @param pool the ConstantPoolBuilder to use.
 	/// @return the FieldRefEntry of this InspectVariable.
+	@Override
 	public FieldRefEntry getFieldRefEntry(ConstantPoolBuilder pool) {
 		ClassDesc owner=declaredIn.getClassDesc();
 		return(pool.fieldRefEntry(owner, getFieldIdentifier(), type.toClassDesc()));

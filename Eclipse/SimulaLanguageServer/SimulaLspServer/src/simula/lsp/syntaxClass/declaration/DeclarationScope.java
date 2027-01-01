@@ -88,7 +88,7 @@ public abstract class DeclarationScope extends Declaration  {
 	
 	@Override
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		Util.println("DeclarationScope.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
+//		Util.println("DeclarationScope.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
 		if(this.nSourceLines() > 2) {
 			foldingRanges.add(this.getFoldingRange());
 		}

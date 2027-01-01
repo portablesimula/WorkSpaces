@@ -8,15 +8,14 @@ package simula.compiler.syntaxClass.statement;
 import java.io.IOException;
 import java.lang.classfile.CodeBuilder;
 import java.lang.classfile.Label;
-import java.lang.classfile.constantpool.FieldRefEntry;
 import java.lang.constant.MethodTypeDesc;
 
 import simula.compiler.AttributeInputStream;
 import simula.compiler.AttributeOutputStream;
 import simula.compiler.JavaSourceFileCoder;
 import simula.compiler.syntaxClass.Type;
+import simula.compiler.syntaxClass.declaration.Declaration;
 import simula.compiler.syntaxClass.declaration.Parameter;
-import simula.compiler.syntaxClass.declaration.SimpleVariableDeclaration;
 import simula.compiler.syntaxClass.expression.Expression;
 import simula.compiler.syntaxClass.expression.TypeConversion;
 import simula.compiler.syntaxClass.expression.VariableExpression;
@@ -104,14 +103,16 @@ public class ForWhileElement extends ForListElement {
 		//                 ... next statement
 		Label repeatLabel = codeBuilder.newLabel();
 		Label endLabel = codeBuilder.newLabel();
-		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
-		FieldRefEntry FRE=decl.getFieldRefEntry(codeBuilder.constantPool());
+//		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
+//		FieldRefEntry FRE=decl.getFieldRefEntry(codeBuilder.constantPool());
+		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
 
 		codeBuilder.labelBinding(repeatLabel);
 		// controlVariable := expr1
 		forStatement.controlVariable.buildIdentifierAccess(true, codeBuilder);
 		this.expr1.buildEvaluation(null,codeBuilder); // evaluate expr1
-		codeBuilder.putfield(FRE);
+//		codeBuilder.putfield(FRE);
+		codeBuilder.putfield(decl.getFieldRefEntry(codeBuilder.constantPool()));
 		
 		this.expr2.buildEvaluation(null,codeBuilder); // evaluate condition
 		codeBuilder

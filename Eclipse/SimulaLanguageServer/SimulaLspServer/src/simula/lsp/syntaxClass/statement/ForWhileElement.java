@@ -16,6 +16,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
+import simula.lsp.syntaxClass.declaration.Declaration;
 import simula.lsp.syntaxClass.declaration.Parameter;
 import simula.lsp.syntaxClass.declaration.SimpleVariableDeclaration;
 import simula.lsp.syntaxClass.expression.Expression;
@@ -110,14 +111,15 @@ public class ForWhileElement extends ForListElement {
 		//                 ... next statement
 		Label repeatLabel = codeBuilder.newLabel();
 		Label endLabel = codeBuilder.newLabel();
-		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
-		FieldRefEntry FRE=decl.getFieldRefEntry(codeBuilder.constantPool());
-
+//		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
+		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
+		
 		codeBuilder.labelBinding(repeatLabel);
 		// controlVariable := expr1
 		forStatement.controlVariable.buildIdentifierAccess(simCoder, true, codeBuilder);
 		this.expr1.buildEvaluation(simCoder, null,codeBuilder); // evaluate expr1
-		codeBuilder.putfield(FRE);
+//		codeBuilder.putfield(FRE);
+		codeBuilder.putfield(decl.getFieldRefEntry(codeBuilder.constantPool()));
 		
 		this.expr2.buildEvaluation(simCoder, null,codeBuilder); // evaluate condition
 		codeBuilder

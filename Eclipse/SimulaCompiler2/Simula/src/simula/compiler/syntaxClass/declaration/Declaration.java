@@ -7,6 +7,8 @@ package simula.compiler.syntaxClass.declaration;
 
 import java.lang.classfile.ClassBuilder;
 import java.lang.classfile.CodeBuilder;
+import java.lang.classfile.constantpool.ConstantPoolBuilder;
+import java.lang.classfile.constantpool.FieldRefEntry;
 import java.util.Vector;
 
 import simula.compiler.parsing.Parse;
@@ -207,6 +209,16 @@ public abstract class Declaration extends SyntaxClass {
 	public String getFieldIdentifier() {
 		Util.IERR("Method getFieldIdentifier need a redefinition in "+this.getClass().getSimpleName());
 		return(null);
+	}
+	
+	/// ClassFile coding utility: get FieldRefEntry of this variable or parameter.
+	/// This method is redefined in: SimpleVariableDeclaration, Parameter,
+	/// LabelDeclaration, InspectVariableDeclaration and UndefinedDeclaration.
+	/// @param pool the ConstantPoolBuilder to use.
+	/// @return the FieldRefEntry of this Declaration if any.
+	public FieldRefEntry getFieldRefEntry(final ConstantPoolBuilder pool) {
+		Util.IERR();
+		return null;
 	}
 
 	/// Output Java ByteCode. Build init code for an Attribute.

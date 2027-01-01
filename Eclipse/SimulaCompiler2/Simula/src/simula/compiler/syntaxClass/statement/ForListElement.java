@@ -15,8 +15,8 @@ import simula.compiler.JavaSourceFileCoder;
 import simula.compiler.syntaxClass.SyntaxClass;
 import simula.compiler.syntaxClass.Type;
 import simula.compiler.syntaxClass.declaration.ClassDeclaration;
+import simula.compiler.syntaxClass.declaration.Declaration;
 import simula.compiler.syntaxClass.declaration.Parameter;
-import simula.compiler.syntaxClass.declaration.SimpleVariableDeclaration;
 import simula.compiler.syntaxClass.expression.Expression;
 import simula.compiler.syntaxClass.expression.TypeConversion;
 import simula.compiler.syntaxClass.expression.VariableExpression;
@@ -112,7 +112,8 @@ public class ForListElement extends SyntaxClass {
         // 1: aload_0
         // 2: getfield      #16                 // Field k:I
         // 5: putfield      #19                 // Field l:I
-		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
+//		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
+		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
 
 		// controlVariable := expr1
 		forStatement.controlVariable.buildIdentifierAccess(true, codeBuilder);

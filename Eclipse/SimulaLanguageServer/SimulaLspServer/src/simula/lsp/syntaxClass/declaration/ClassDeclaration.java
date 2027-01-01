@@ -137,7 +137,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	
 	@Override
 	public void accumFoldingRanges(List<FoldingRange> foldingRanges) {
-		Util.println("ClassDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
+//		Util.println("ClassDeclaration.accumFoldingRanges: " + this.getClass().getSimpleName() + ": " + Util.edRange(getLexRange()) + ": nSourceLines=" + nSourceLines());
 		super.accumFoldingRanges(foldingRanges);
 		if(statements1 != null)	for(Statement stm:statements1) {
 			stm.accumFoldingRanges(foldingRanges);
