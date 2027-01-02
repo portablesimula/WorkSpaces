@@ -12,7 +12,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
@@ -159,7 +159,7 @@ public final class ActivationStatement extends Statement {
 	/// @return the resulting Java source code
 	private String edActivateDirect() {
 		String obj1 = (object1 == null) ? "null" : "(RTS_Process)"+object1.toJavaCode();
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateDirect"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateDirect"));
 		String staticLink = activate1.edQualifiedStaticLink();
 		return (staticLink + ".ActivateDirect(" + REAC + ',' + obj1 + ')');
 	}
@@ -168,7 +168,7 @@ public final class ActivationStatement extends Statement {
 	/// @return the resulting Java source code
 	private String edActivateAt() {
 		String obj1 = (object1 == null) ? "null" : "(RTS_Process)"+object1.toJavaCode();
-		String staticLink = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateAt")).edQualifiedStaticLink();
+		String staticLink = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateAt")).edQualifiedStaticLink();
 		return (staticLink + ".ActivateAt(" + REAC + ',' + obj1 + ',' + time.toJavaCode() + ',' + prior + ')');
 	}
 
@@ -176,7 +176,7 @@ public final class ActivationStatement extends Statement {
 	/// @return the resulting Java source code
 	private String edActivateDelay() {
 		String obj1 = (object1 == null) ? "null" : "(RTS_Process)"+object1.toJavaCode();
-		String staticLink = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateDelay")).edQualifiedStaticLink();
+		String staticLink = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateDelay")).edQualifiedStaticLink();
 		return (staticLink + ".ActivateDelay(" + REAC + ',' + obj1 + ',' + time.toJavaCode() + ',' + prior + ')');
 	}
 
@@ -185,7 +185,7 @@ public final class ActivationStatement extends Statement {
 	private String edActivateBefore() {
 		String obj1 = (object1 == null) ? "null" : "(RTS_Process)"+object1.toJavaCode();
 		String obj2 = (object2 == null) ? "null" : "(RTS_Process)"+object2.toJavaCode();
-		Meaning activate3 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateBefore"));
+		Meaning activate3 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateBefore"));
 		String staticLink = activate3.edQualifiedStaticLink();
 		return (staticLink + ".ActivateBefore(" + REAC + ',' + obj1 + ',' + obj2 + ')');
 	}
@@ -195,7 +195,7 @@ public final class ActivationStatement extends Statement {
 	private String edActivateAfter() {
 		String obj1 = (object1 == null) ? "null" : "(RTS_Process)"+object1.toJavaCode();
 		String obj2 = (object2 == null) ? "null" : "(RTS_Process)"+object2.toJavaCode();
-		Meaning activate3 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateAfter"));
+		Meaning activate3 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateAfter"));
 		String staticLink = activate3.edQualifiedStaticLink();
 		return (staticLink + ".ActivateAfter(" + REAC + ',' + obj1 + ',' + obj2 + ')');
 	}
@@ -232,7 +232,7 @@ public final class ActivationStatement extends Statement {
 //        7: aload_0
 //        8: getfield      #7                  // Field bil1_2:LsimulaTestPrograms/adHoc000_Car;
 //       11: invokevirtual #51                 // Method ActivateDirect:(ZLsimula/runtime/RTS_Process;)V
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateDirect"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateDirect"));
 		activate1.buildQualifiedStaticLink(simCoder, codeBuilder);
 		Constant.buildIntConst(codeBuilder, REAC);
 		object1.buildEvaluation(simCoder, null, codeBuilder);
@@ -250,7 +250,7 @@ public final class ActivationStatement extends Statement {
 //        40: ldc2_w        #66                 // double 7.449999809265137d
 //        43: iconst_0
 //        44: invokevirtual #68                 // Method ActivateAt:(ZLsimula/runtime/RTS_Process;DZ)V
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateAt"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateAt"));
 		activate1.buildQualifiedStaticLink(simCoder, codeBuilder);
 		Constant.buildIntConst(codeBuilder, REAC);
 		object1.buildEvaluation(simCoder, null, codeBuilder);
@@ -262,7 +262,7 @@ public final class ActivationStatement extends Statement {
 	/// ClassFile coding utility: Build (Re)Activate Process DELAY ...
 	/// @param codeBuilder the codeBuilder to use.
 	private void buildActivateDelay(final SimulaCoder simCoder, final CodeBuilder codeBuilder) {
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateDelay"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateDelay"));
 		activate1.buildQualifiedStaticLink(simCoder, codeBuilder);
 		Constant.buildIntConst(codeBuilder, REAC);
 		object1.buildEvaluation(simCoder, null, codeBuilder);
@@ -274,7 +274,7 @@ public final class ActivationStatement extends Statement {
 	/// ClassFile coding utility: Build (Re)Activate Process BEFORE ...
 	/// @param codeBuilder the codeBuilder to use.
 	private void buildActivateBefore(final SimulaCoder simCoder, final CodeBuilder codeBuilder) {
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateBefore"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateBefore"));
 		activate1.buildQualifiedStaticLink(simCoder, codeBuilder);
 		Constant.buildIntConst(codeBuilder, REAC);
 		object1.buildEvaluation(simCoder, null, codeBuilder);
@@ -285,7 +285,7 @@ public final class ActivationStatement extends Statement {
 	/// ClassFile coding utility: Build (Re)Activate Process AFTER ...
 	/// @param codeBuilder the codeBuilder to use.
 	private void buildActivateAfter(final SimulaCoder simCoder, final CodeBuilder codeBuilder) {
-		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new Identifier("ActivateAfter"));
+		Meaning activate1 = LspGlobal.getCurrentScope().findMeaning(new IdentifierToken("ActivateAfter"));
 		activate1.buildQualifiedStaticLink(simCoder, codeBuilder);
 		Constant.buildIntConst(codeBuilder, REAC);
 		object1.buildEvaluation(simCoder, null, codeBuilder);

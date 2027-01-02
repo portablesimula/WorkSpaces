@@ -15,7 +15,7 @@ import java.lang.constant.ClassDesc;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -36,7 +36,7 @@ public class UndefinedDeclaration extends Declaration {
 	/// Create a new UndefinedDeclaration.
 	/// 
 	/// @param identifier the variable identifier
-	public UndefinedDeclaration(final SyntaxElement reason, final Identifier identifier) {
+	public UndefinedDeclaration(final SyntaxElement reason, final IdentifierToken identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.UndefinedDeclaration;
 		this.type = Type.Undef;

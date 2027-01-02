@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 import simula.lsp.LspDocument;
 import simula.lsp.SimulaLanguageServer;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -452,11 +452,11 @@ public final class Util {
   
 
     //*******************************************************************************
-    //*** isJavaIdentifier - Check if 'ident' is a legal Java Identifier
+    //*** isJavaIdentifier - Check if 'ident' is a legal Java IdentifierToken
     //*******************************************************************************
-	/// Check if 'ident' is a legal Java Identifier.
+	/// Check if 'ident' is a legal Java IdentifierToken.
 	/// @param ident the given identifier
-	/// @return true if 'ident' is a legal Java Identifier otherwise false
+	/// @return true if 'ident' is a legal Java IdentifierToken otherwise false
 	public static boolean isJavaIdentifier(final String ident) {
 		if (ident.length() == 0 || !Character.isJavaIdentifierStart(ident.charAt(0))) {
 			return false;
@@ -470,9 +470,9 @@ public final class Util {
 	}
 
     //*******************************************************************************
-    //*** makeJavaIdentifier - Make 'ident' a legal Java Identifier
+    //*** makeJavaIdentifier - Make 'ident' a legal Java IdentifierToken
     //*******************************************************************************
-	/// Make 'ident' a legal Java Identifier.
+	/// Make 'ident' a legal Java IdentifierToken.
 	/// @param ident the given identifier
 	/// @return the resulting Java identifier
 	public static String makeJavaIdentifier(final String ident) {
@@ -496,7 +496,7 @@ public final class Util {
 	/// @param s1 argument string
 	/// @param s2 argument string
 	/// @return true if the two specified strings are equal to one another
-	public static boolean equals(Identifier id1,Identifier id2) {
+	public static boolean equals(IdentifierToken id1,IdentifierToken id2) {
 		if (id1 == null || id2 == null) return id1 == id2;
 		return equals(id1.value, id2.value);
 	}

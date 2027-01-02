@@ -103,7 +103,7 @@ public final class AssignmentOperation extends Expression {
 //			Util.println("AssignmentOperation.doChecking: meaning.declaredAs="+meaning.declaredAs.getClass().getSimpleName()+"  "+meaning.declaredAs);
 			switch(meaning.declaredAs) {
 				case SimpleVariableDeclaration dcl -> { if (dcl.isConstant()) Util.diagnosticError(var, "Assignment to Constant: '" + lhs + "' is Illegal"); }
-				case ClassDeclaration cls -> { Util.diagnosticError(lhs, "Can't assign to Class Identifier: " + cls.identifierValue()); }
+				case ClassDeclaration cls -> { Util.diagnosticError(lhs, "Can't assign to Class IdentifierToken: " + cls.identifierValue()); }
 				case ProcedureDeclaration pro -> {
 					if(! isProcedureCallLegalAsLHS(var, fromType))
 						Util.diagnosticError(lhs, "Can't assign to Procedure: " + pro.identifierValue());

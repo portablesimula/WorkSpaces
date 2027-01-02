@@ -12,7 +12,7 @@ import java.lang.classfile.Label;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.declaration.ClassDeclaration;
@@ -31,7 +31,7 @@ import simula.lsp.utilities.Util;
 /// @author Øystein Myhre Andersen
 public final class ConnectionWhenPart extends ConnectionDoPart {
 	///  The WHEN class-identifier
-	Identifier classIdentifier;
+	IdentifierToken classIdentifier;
 	
 	/// The class declaration correspondig to the class identifier.
 	/// Set during checking.
@@ -46,7 +46,7 @@ public final class ConnectionWhenPart extends ConnectionDoPart {
 	/// @param classIdentifier the WHEN class-identifier
 	/// @param connectionBlock The associated connection block
 	/// @param statement the statement after DO
-	public ConnectionWhenPart(final ConnectionStatement connectionStatement, final Identifier classIdentifier,final ConnectionBlock connectionBlock,final Statement statement) {
+	public ConnectionWhenPart(final ConnectionStatement connectionStatement, final IdentifierToken classIdentifier,final ConnectionBlock connectionBlock,final Statement statement) {
 		super(connectionStatement, connectionBlock, statement);
 		this.classIdentifier = classIdentifier;
 		if (Option.internal.TRACE_PARSE)

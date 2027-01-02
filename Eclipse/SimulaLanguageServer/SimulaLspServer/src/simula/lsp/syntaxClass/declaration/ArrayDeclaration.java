@@ -23,7 +23,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -117,7 +117,7 @@ public final class ArrayDeclaration extends Declaration {
 	/// @param identifier the array identifier
 	/// @param type the array type
 	/// @param boundPairList The list of BoundPair
-	private ArrayDeclaration(final Identifier identifier, final Type type, final Vector<BoundPair> boundPairList) {
+	private ArrayDeclaration(final IdentifierToken identifier, final Type type, final Vector<BoundPair> boundPairList) {
 		super(identifier);
 		this.declarationKind = ObjectKind.ArrayDeclaration;
 		this.type = type;
@@ -135,7 +135,7 @@ public final class ArrayDeclaration extends Declaration {
 	/// ArrayDeclaration = [ Type ] ARRAY ArraySegment { , ArraySegment }
 	///   ArraySegment = IdentifierList "(" BoundPairList ")"
 	/// 
-	/// 	IdentifierList = Identifier { , Identifier }
+	/// 	IdentifierList = IdentifierToken { , IdentifierToken }
 	/// 
 	/// 	BoundPairList = BoundPair { , BoundPair }
 	/// 	   BoundPair = ArithmeticExpression : ArithmeticExpression
@@ -149,13 +149,13 @@ public final class ArrayDeclaration extends Declaration {
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Parse ArrayDeclaration, type=" + type + ", current=" + Parse.getCurrentParserToken(simBuilder));
 		LexToken firstParserToken = simBuilder.getPrevParserToken();
-		// IdentifierList = Identifier { , Identifier }
+		// IdentifierList = IdentifierToken { , IdentifierToken }
 		Vector<BoundPair> boundPairList = null;
 		Vector<SyntaxElement> declarations = new Vector<SyntaxElement>();
 		do {
 			if (Option.internal.TRACE_PARSE)
 				Parse.TRACE("Parse ArraySegment");
-			Vector<Identifier> identList = new Vector<>();
+			Vector<IdentifierToken> identList = new Vector<>();
 			do {
 				identList.add(Parse.expectIdentifier(simBuilder));
 			} while (Parse.accept(simBuilder, KeyWord.COMMA));
@@ -173,8 +173,8 @@ public final class ArrayDeclaration extends Declaration {
 			} while (Parse.accept(simBuilder, KeyWord.COMMA));
 			Parse.expect(simBuilder, KeyWord.ENDPAR);
 			simBuilder.setParsingBoundPairList(false);
-			for (Enumeration<Identifier> e = identList.elements(); e.hasMoreElements();) {
-				Identifier identifier = e.nextElement();
+			for (Enumeration<IdentifierToken> e = identList.elements(); e.hasMoreElements();) {
+				IdentifierToken identifier = e.nextElement();
 				ArrayDeclaration arrayDeclaration = new ArrayDeclaration(identifier, type, boundPairList);
 //				Util.println("ArrayDecleration.expectArrayDeclaration: NEW "+arrayDeclaration);
 				declarations.add(arrayDeclaration);

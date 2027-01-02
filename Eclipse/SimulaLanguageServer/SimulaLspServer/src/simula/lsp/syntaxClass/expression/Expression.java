@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
 import simula.lsp.builder.token.CharacterConst;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.IntegerConst;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LongRealConst;
@@ -78,10 +78,10 @@ import simula.lsp.utilities.Util;
 /// 				BooleanConstant = TRUE | FALSE
 /// 				SymbolicValue   = NONE | NOTEXT
 ///                ... other constants as delivered by the scanner
-/// 		ObjectGenerator  =  NEW  Identifier  "("  Expression  {  ,  Expression  }  ")"
+/// 		ObjectGenerator  =  NEW  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 /// 		LocalObject = THIS ClassIdentifier
-/// 		Variable  =  Identifier
-/// 		SubscriptedVariable  =  Identifier  "("  Expression  {  ,  Expression  }  ")"
+/// 		Variable  =  IdentifierToken
+/// 		SubscriptedVariable  =  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 ///   
 /// </pre>
 /// Link to GitHub: <a href=
@@ -378,10 +378,10 @@ public abstract class Expression extends SyntaxElement {
 	/// 				BooleanConstant = TRUE | FALSE
 	/// 				SymbolicValue   = NONE | NOTEXT
 	///                ... other constants as delivered by the scanner
-	/// 		ObjectGenerator  =  NEW  Identifier  "("  Expression  {  ,  Expression  }  ")"
+	/// 		ObjectGenerator  =  NEW  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 	/// 		LocalObject = THIS ClassIdentifier
-	/// 		Variable  =  Identifier
-	/// 		SubscriptedVariable  =  Identifier  "("  Expression  {  ,  Expression  }  ")"
+	/// 		Variable  =  IdentifierToken
+	/// 		SubscriptedVariable  =  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 	/// </pre>
 	/// @return Expression or null if no expression is found.
 	private static Expression acceptBASICEXPR(SimulaBuilder simBuilder) {
@@ -408,7 +408,7 @@ public abstract class Expression extends SyntaxElement {
 		else if(Parse.accept(simBuilder, KeyWord.THIS)) expr = LocalObject.expectThisIdentifier(simBuilder); 
 		else {
 			LexToken prevToken2 = Parse.getCurrentParserToken(simBuilder) ;
-			Identifier ident = Parse.acceptIdentifier(simBuilder);
+			IdentifierToken ident = Parse.acceptIdentifier(simBuilder);
 //			Util.println("Expression.acceptExpression: Ident=" + ident);
 			if(ident != null) {
 				expr=VariableExpression.expectVariable(simBuilder, ident);
@@ -425,7 +425,7 @@ public abstract class Expression extends SyntaxElement {
 				expr=new RemoteVariable(expr, expectVariable(simBuilder));
 			else {  // opr == IS or opr == IN or opr == QUA.  Then a class identifier must follow.
 //				String classIdentifier=PsiParse.acceptIdentifier(simBuilder).getText();
-				Identifier classIdentifier=Parse.acceptIdentifier(simBuilder);
+				IdentifierToken classIdentifier=Parse.acceptIdentifier(simBuilder);
 				if(opr==KeyWord.QUA)
 					expr=new QualifiedObject(expr, classIdentifier);
 				else expr=new ObjectRelation(expr, opr, classIdentifier);
@@ -442,8 +442,8 @@ public abstract class Expression extends SyntaxElement {
   
 	/// Parse Utility: Expect Variable
 	/// <pre>
-	/// Variable  =  Identifier  |  SubscriptedVariable
-	/// 	SubscriptedVariable  =  Identifier  "("  Expression  {  ,  Expression  }  ")"
+	/// Variable  =  IdentifierToken  |  SubscriptedVariable
+	/// 	SubscriptedVariable  =  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 	/// </pre>
 	/// NOTE: That a SubscriptedVariable may be an subscripted array or a function designator.
 	/// @return the created Variable
@@ -451,7 +451,7 @@ public abstract class Expression extends SyntaxElement {
 		// An identifier, possibly followed by arguments in parentheses.
 //		String ident=PsiParse.acceptIdentifier(simBuilder).getText();
 //		String ident=Parse.acceptIdentifier(simBuilder).edText();
-		Identifier ident = Parse.acceptIdentifier(simBuilder);
+		IdentifierToken ident = Parse.acceptIdentifier(simBuilder);
 		return(VariableExpression.expectVariable(simBuilder, ident));
 	}
 
@@ -465,7 +465,7 @@ public abstract class Expression extends SyntaxElement {
 	/// @param expr simpleObjectExpression
 	/// @return  the qualification of the given simpleObjectExpression
 	private static ClassDeclaration getQualification(final Expression expr) {
-		Identifier refIdent=expr.type.getRefIdent();
+		IdentifierToken refIdent=expr.type.getRefIdent();
 		Declaration objDecl = LspGlobal.getCurrentScope().findMeaning(refIdent).declaredAs;
 		if(objDecl instanceof ClassDeclaration cls)	return(cls);
 		if(refIdent != null)
@@ -476,7 +476,7 @@ public abstract class Expression extends SyntaxElement {
 	/// Get qualification.
 	/// @param classIdentifier a class identifier
 	/// @return the ClassDeclaration with same identifier
-	public static ClassDeclaration getQualification(final Identifier classIdentifier) {
+	public static ClassDeclaration getQualification(final IdentifierToken classIdentifier) {
 		Declaration classDecl=LspGlobal.getCurrentScope().findMeaning(classIdentifier).declaredAs;
 		if(classDecl instanceof ClassDeclaration cls) return(cls);
 		return(null);
@@ -486,7 +486,7 @@ public abstract class Expression extends SyntaxElement {
 	/// @param simpleObjectExpression a simple object expression
 	/// @param classIdentifier a class identifier
 	/// @return true if compatible, otherwise false
-	public static boolean checkCompatibility(final Expression simpleObjectExpression,final Identifier classIdentifier) {
+	public static boolean checkCompatibility(final Expression simpleObjectExpression,final IdentifierToken classIdentifier) {
 		ClassDeclaration objDecl=getQualification(simpleObjectExpression);
 		ClassDeclaration quaDecl=getQualification(classIdentifier);
 		if(quaDecl == null) {

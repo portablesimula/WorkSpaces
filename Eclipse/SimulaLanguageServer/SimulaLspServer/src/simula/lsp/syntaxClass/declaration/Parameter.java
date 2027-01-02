@@ -18,7 +18,7 @@ import java.util.Vector;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -95,7 +95,7 @@ public final class Parameter extends Declaration {
 
 	/// Create a new Parameter.
 	/// @param identifier parameter identifier
-	public Parameter(final BlockDeclaration owner, final Identifier identifier) {
+	public Parameter(final BlockDeclaration owner, final IdentifierToken identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.Parameter;
 		this.tokenRange.setRange(identifier);
@@ -105,7 +105,7 @@ public final class Parameter extends Declaration {
 	/// @param identifier parameter identifier
 	/// @param type parameter type
 	/// @param kind parameter kind
-	Parameter(final BlockDeclaration owner, final Identifier identifier, final Type type, final int kind) {
+	Parameter(final BlockDeclaration owner, final IdentifierToken identifier, final Type type, final int kind) {
 		this(owner, identifier);
 		this.type = type;
 		this.kind = kind;
@@ -116,7 +116,7 @@ public final class Parameter extends Declaration {
 	/// @param type parameter type
 	/// @param kind parameter kind
 	/// @param nDim parameter's number of dimension in case of array kind.
-	public Parameter(final BlockDeclaration owner, final Identifier identifier, final Type type, final int kind, final int nDim) {
+	public Parameter(final BlockDeclaration owner, final IdentifierToken identifier, final Type type, final int kind, final int nDim) {
 		this(owner, identifier, type, kind);
 		this.nDim = nDim;
 	}

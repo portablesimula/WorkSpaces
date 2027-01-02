@@ -218,7 +218,7 @@ public abstract class SyntaxElement {
 		if (this instanceof Declaration decl) {
 			if (decl.externalIdent == null) {
 				Thread.dumpStack();
-				Util.generalError("External Identifier is not set -- "+this.getClass().getSimpleName()+"  "+this);
+				Util.generalError("External IdentifierToken is not set -- "+this.getClass().getSimpleName()+"  "+this);
 			}
 		}
 	}

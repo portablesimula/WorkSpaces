@@ -20,7 +20,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.statement.BlockStatement;
@@ -67,7 +67,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	/// Create a new MaybeBlockDeclaration, i.e. CompoundStatement or SubBlock.
 	/// @param identifier block identifier
-	public MaybeBlockDeclaration(final Identifier identifier) {
+	public MaybeBlockDeclaration(final IdentifierToken identifier) {
 		super(identifier);
 	}
 
@@ -98,7 +98,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 		
 		if(identifier != null)
 			 modifyIdentifier(identifier);
-		else modifyIdentifier(new Identifier("Block" + lno));
+		else modifyIdentifier(new IdentifierToken("Block" + lno));
 
 		if (Option.internal.TRACE_PARSE) Util.TRACE("Line " + lno + ": BEGIN "+debugName);
 		if(Option.TRACE_ACCEPT_STATEMENT > 0) Util.println("BlockStatement expectMaybeBlock: BEGIN " + debugName);
@@ -187,7 +187,7 @@ public final class MaybeBlockDeclaration extends BlockDeclaration {
 	// *** Utility: findVisibleAttributeMeaning
 	// ***********************************************************************************************
 	@Override
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		if(Option.internal.TRACE_FIND_MEANING > 1)
 			LOG.trace("MaybeBlockDeclaration.findVisibleAttributeMeaning: BEGIN Search "+identifierValue()+" for "+ident.value+" ================================== "+identifierValue()+" ==================================");
 		for (Declaration declaration : declarationList) {

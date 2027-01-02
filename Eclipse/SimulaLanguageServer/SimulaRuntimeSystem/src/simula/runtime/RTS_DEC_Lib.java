@@ -720,7 +720,7 @@ public class RTS_DEC_Lib extends RTS_CLASS {
 
 	/// The item states used by GETITEM below.
 	private enum State {
-	 /** Default */NULL, /** Number */NUMBER, /** Identifier */IDENTIFIER, /** Symbol */SYMBOL
+	 /** Default */NULL, /** Number */NUMBER, /** IdentifierToken */IDENTIFIER, /** Symbol */SYMBOL
 	};
 
 	/// Starting at pos, get next item in the given text.

@@ -1,19 +1,55 @@
-% Find all solutions of 8 Queens on a chessboard, without any
-% of them attacking each other.
-%
-% Solution after K. Helsgaun, Roskilde (DK).
-%
-begin integer array q,u,d (-17:17);
-   procedure p(r,c,q,u,d); value q,u,d; short integer r,c;
+% Find all solutions of 8 Queens on a chessboard,
+% without any of them attacking each other.
+begin
+
+	-- Solution after K. Helsgaun, Roskilde (DK).
+	procedure Solution1; begin
+	   integer array q,u,d (-17:17);
+	   procedure p(r,c,q,u,d); value q,u,d; short integer r,c;
                                      integer array q,u,d;
-   if q(c)+u(r-c)+d(r+c) = 0 then begin
-      q(c):= u(r-c):= d(r+c):= r;
-      for c:= 1 step 1 until 8 do if r<8 then p(r+1,c,q,u,d) else begin
-         outchar(char(q(c)+rank('A')-1)); outint(c,1);
-         outchar(' '); if c = 8 then outimage;
-      end;
-   end;
+	   if q(c)+u(r-c)+d(r+c) = 0 then begin
+	      q(c):= u(r-c):= d(r+c):= r;
+	      for c:= 1 step 1 until 8 do if r<8 then p(r+1,c,q,u,d) else begin
+	         outchar(char(q(c)+rank('A')-1)); outint(c,1);
+	         outchar(' '); if c = 8 then outimage;
+	      end;
+	   end;
    
-   p(0,17,q,u,d);
-   
+	   p(0,17,q,u,d);
+	end;
+
+	-- Solution by Google AI   
+	procedure Solution2; begin
+	   integer array q(1:8);
+	   procedure s(r);integer r; begin
+	      integer c,i;
+	      if r=9 then begin
+	         for i:=1 step 1 until 8 do outint(q(i),2); outimage
+	      end else for c:=1 step 1 until 8 do begin
+	         i:=1;
+	         while i<r and q(i)<>c and abs(q(i)-c)<>r-i do i:=i+1;
+	         if i=r then begin
+	            q(r):=c;s(r+1)
+	         end
+	     end
+	   end;
+	   s(1)
+
+	end;
+
+	-- Solution by Claude AI   
+	procedure Solution3; begin
+	   procedure q(n,m,d); integer n,m,d;
+	      if d-m=8 then outint(n,80)
+	      else if abs(2*abs(mod(m,10)-mod(n,10))-d)*m<>d*m then q(n,m//10,d+1)
+	      else if m=0 then
+	         for m:=m+1 while m<9 do q(n*10+m,n,1);
+
+	   q(0,0,0)
+	end;
+	
+	Solution1;
+	Solution2;
+	Solution3;
+
 end program.

@@ -32,9 +32,9 @@ public class Highlighting {
 //
 //	Selection Foreground: Transparent text layer utilizing a background block of #214283 (Darcula) or #A6D2FF (Light).
 //
-//	Identifier under caret: Adds a background block of #344134 (Darcula) or #E2E6D6 (Light) to automatically match all matching variable instances.
+//	IdentifierToken under caret: Adds a background block of #344134 (Darcula) or #E2E6D6 (Light) to automatically match all matching variable instances.
 //
-//	Identifier under caret (write): Highlights re-assigned variables using #403333 (Darcula) or #F2E2E2 (Light).
+//	IdentifierToken under caret (write): Highlights re-assigned variables using #403333 (Darcula) or #F2E2E2 (Light).
 //
 //	Search Results: Found text highlights with an active background of #32593D (Darcula) or #BCE2C3 (Light).
 //

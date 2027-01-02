@@ -16,7 +16,7 @@ import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.ProtectedSpecification;
@@ -57,14 +57,14 @@ public abstract class Declaration extends SyntaxElement {
 	/// Indicates that this declaration is protected.
 	public ProtectedSpecification isProtected; // Set during Checking
 
-	/// Simula Identifier from Source Text
-	public Identifier identifier;
+	/// Simula IdentifierToken from Source Text
+	public IdentifierToken identifier;
 	
 	public String identifierValue() {
 		return (identifier == null)? "null" : identifier.value;
 	}
 
-	/// External Identifier set by doChecking
+	/// External IdentifierToken set by doChecking
 	public String externalIdent;
 
 	/// The DeclarationScope in which this Declaration is defined.
@@ -79,7 +79,7 @@ public abstract class Declaration extends SyntaxElement {
 	// ***********************************************************************************************
 	/// Create a new Declaration.
 	/// @param identifier the given identifier
-	protected Declaration(final Identifier identifier) {
+	protected Declaration(final IdentifierToken identifier) {
 		this.identifier = identifier;
 		if(identifier != null) this.externalIdent = identifierValue(); // May be overwritten
 		declaredIn = LspGlobal.getCurrentScope();
@@ -144,7 +144,7 @@ public abstract class Declaration extends SyntaxElement {
 		LexToken firstParserToken = simBuilder.getCurrentParserToken();
 		Declaration decl = null;
 //		Util.println("Declaration.acceptDeclaration: BEFORE acceptIdentifier");
-		Identifier maybePrefix = Parse.acceptIdentifier(simBuilder);
+		IdentifierToken maybePrefix = Parse.acceptIdentifier(simBuilder);
 //		Util.println("Declaration.acceptDeclaration: AFTER acceptIdentifier");
 		if (maybePrefix != null) {
 //			Util.println("Declaration.acceptDeclaration: maybePrefix="+maybePrefix);
@@ -154,7 +154,7 @@ public abstract class Declaration extends SyntaxElement {
 			} else {
 //				Util.println("Declaration.acceptDeclaration: NOT CLASS");
 				
-				Parse.saveCurrentToken(simBuilder); // Identifier is NOT a class prefix.
+				Parse.saveCurrentToken(simBuilder); // IdentifierToken is NOT a class prefix.
 				return null;
 			}
 		} else if (Parse.accept(simBuilder, KeyWord.ARRAY))
@@ -169,7 +169,7 @@ public abstract class Declaration extends SyntaxElement {
 		} else if (Parse.accept(simBuilder, KeyWord.CLASS))
 			decl = ClassDeclaration.expectClassDeclaration(simBuilder, null);
 		else if (Parse.accept(simBuilder, KeyWord.SWITCH)) {
-			Identifier ident = Parse.acceptIdentifier(simBuilder);
+			IdentifierToken ident = Parse.acceptIdentifier(simBuilder);
 			if (ident == null) {
 				// Switch Statement
 				Parse.saveCurrentToken(simBuilder);

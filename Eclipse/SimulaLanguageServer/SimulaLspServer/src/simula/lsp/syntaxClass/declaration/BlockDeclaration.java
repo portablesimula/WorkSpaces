@@ -20,7 +20,7 @@ import org.eclipse.lsp4j.FoldingRange;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
@@ -108,7 +108,7 @@ public abstract class BlockDeclaration extends DeclarationScope {
 	/// 
 	/// Used by expectMaybeBlock, i.e. CompoundStatement, SubBlock or PrefixedBlock.
 	/// @param identifier the given identifier
-	protected BlockDeclaration(Identifier identifier) {
+	protected BlockDeclaration(IdentifierToken identifier) {
 		super(identifier);
 	}
 
@@ -117,7 +117,7 @@ public abstract class BlockDeclaration extends DeclarationScope {
 	/// This constructor is only used by ClassDeclaration. ProcedureDeclaration and MaybeBlockDeclaration.
 	/// @param identifier the block identifier
 	/// @param declarationKind the declaration kind
-	private BlockDeclaration(final Identifier identifier,final int declarationKind) {
+	private BlockDeclaration(final IdentifierToken identifier,final int declarationKind) {
 		super(identifier);
 		this.declarationKind = declarationKind;
 	}
@@ -320,7 +320,8 @@ public abstract class BlockDeclaration extends DeclarationScope {
     	//	 RTS_UTIL.RUN_STM(new adHoc04(_CTX));
     	// } // End of main
 //    	String progid = this.externalIdent;
-    	String progid = simCoder.lspDocument.sourceFileName;
+//    	String progid = simCoder.lspDocument.sourceFileName;
+    	String progid = simCoder.lspDocument.sourceName;
 		JavaSourceFileCoder.code(simCoder,"");
 		JavaSourceFileCoder.code(simCoder,"public static void main(String[] args) {");
 		JavaSourceFileCoder.debug(simCoder,"//System.setProperty(\"file.encoding\",\"UTF-8\");");
@@ -546,7 +547,8 @@ public abstract class BlockDeclaration extends DeclarationScope {
 		// RTS_UTIL.BPRG(progid, argv);
 		codeBuilder
 //			.ldc(pool.stringEntry(this.externalIdent))
-			.ldc(pool.stringEntry(simCoder.lspDocument.sourceFileName))
+//			.ldc(pool.stringEntry(simCoder.lspDocument.sourceFileName))
+			.ldc(pool.stringEntry(simCoder.lspDocument.sourceName))
 			.aload(0); // argv
 		RTS.invokestatic_UTIL_BPRG(codeBuilder);
 		

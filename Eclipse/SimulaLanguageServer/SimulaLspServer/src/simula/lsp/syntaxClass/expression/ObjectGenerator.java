@@ -16,7 +16,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -58,7 +58,7 @@ import simula.lsp.utilities.Util;
 public final class ObjectGenerator extends Expression {
 	
 	/// The class-identifier
-	private Identifier classIdentifier;
+	private IdentifierToken classIdentifier;
 	
 	/// The semantic meaning 
 	Meaning meaning;
@@ -72,7 +72,7 @@ public final class ObjectGenerator extends Expression {
 	/// Create a new ObjectGenerator.
 	/// @param ident class-identifier
 	/// @param params the actual parameters
-	private ObjectGenerator(final Identifier ident,final Vector<Expression> params) {
+	private ObjectGenerator(final IdentifierToken ident,final Vector<Expression> params) {
 		this.classIdentifier = ident;
 		this.type = Type.Ref(classIdentifier);
 		this.params = params;
@@ -90,7 +90,7 @@ public final class ObjectGenerator extends Expression {
 	static Expression expectNew(SimulaBuilder simBuilder) {
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Parse ObjectGenerator, current=" + Parse.getCurrentParserToken(simBuilder));
-		Identifier classIdentifier = Parse.expectIdentifier(simBuilder);
+		IdentifierToken classIdentifier = Parse.expectIdentifier(simBuilder);
 		Vector<Expression> params = new Vector<Expression>();
 		if (Parse.accept(simBuilder, KeyWord.BEGPAR)) {
 			do {
@@ -254,7 +254,8 @@ public final class ObjectGenerator extends Expression {
 
 	@Override
 	public String toString() {
-		return (("NEW " + classIdentifier.value + params).replace('[', '(').replace(']', ')'));
+		String classID = (classIdentifier == null)? "UNDEFINED" : classIdentifier.value;
+		return (("NEW " + classID + params).replace('[', '(').replace(']', ')'));
 	}
 	
 	// ***********************************************************************************************

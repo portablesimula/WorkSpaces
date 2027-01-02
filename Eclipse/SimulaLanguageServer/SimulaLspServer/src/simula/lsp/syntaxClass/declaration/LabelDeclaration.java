@@ -17,7 +17,7 @@ import java.lang.constant.MethodTypeDesc;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.ProtectedSpecification;
 import simula.lsp.syntaxClass.Type;
@@ -50,7 +50,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 	/// Create a new Label Declaration.
 	/// 
 	/// @param identifier label identifier
-	public LabelDeclaration(final Identifier identifier) {
+	public LabelDeclaration(final IdentifierToken identifier) {
 		super(Type.Label, identifier);
 		this.externalIdent = "_LABEL_" + identifierValue();
 		this.declarationKind = ObjectKind.LabelDeclaration;
@@ -260,7 +260,7 @@ public final class LabelDeclaration extends SimpleVariableDeclaration {
 	/// @return the object read from the stream.
 	/// @throws IOException if something went wrong.
 	public static LabelDeclaration readObject(final AttributeInputStream inpt) throws IOException {
-		Identifier identifier = inpt.readIdentifier();
+		IdentifierToken identifier = inpt.readIdentifier();
 		LabelDeclaration lab = new LabelDeclaration(identifier);
 		lab.OBJECT_SEQU = inpt.readSEQU(lab);
 

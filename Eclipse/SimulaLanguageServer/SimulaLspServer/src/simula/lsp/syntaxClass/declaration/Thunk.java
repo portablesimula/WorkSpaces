@@ -18,7 +18,7 @@ import java.lang.constant.ConstantDescs;
 import java.lang.constant.MethodTypeDesc;
 
 import simula.lsp.LspDocument;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.expression.Expression;
@@ -52,7 +52,7 @@ public final class Thunk extends DeclarationScope {
 	/// @param kind the kind code
 	/// @param expr the Thunk expression.
 	private Thunk(final SimulaCoder simCoder, final int kind, final Expression expr) {
-		super(new Identifier(simCoder.lspDocument.sourceName + "$THUNK$" + (++OBJECT_SEQU)));
+		super(new IdentifierToken(simCoder.lspDocument.sourceName + "$THUNK$" + (++OBJECT_SEQU)));
 		this.declarationKind = ObjectKind.Thunk;
 		this.kind = kind;
 		this.expr = expr;
@@ -66,7 +66,7 @@ public final class Thunk extends DeclarationScope {
 	// *** Utility: findVisibleAttributeMeaning
 	// ***********************************************************************************************
 	@Override
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		if(Option.internal.TRACE_FIND_MEANING > 1)
 			LOG.trace("Thunk.findVisibleAttributeMeaning: BEGIN Search "+identifierValue()+" for "+ident.value+" ================================== "+identifierValue()+" ==================================");
 

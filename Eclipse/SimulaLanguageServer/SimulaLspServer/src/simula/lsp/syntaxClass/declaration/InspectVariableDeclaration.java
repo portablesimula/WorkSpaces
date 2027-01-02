@@ -15,7 +15,7 @@ import java.lang.constant.ClassDesc;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.statement.ConnectionStatement;
@@ -48,7 +48,7 @@ public class InspectVariableDeclaration extends Declaration {
 	/// @param identifier the variable identifier
 	/// @param connectionScope the connectionScope
 	/// @param connectionStatement the connectionStatement
-	public InspectVariableDeclaration(final Type type, final Identifier identifier,final DeclarationScope connectionScope, final ConnectionStatement connectionStatement) {
+	public InspectVariableDeclaration(final Type type, final IdentifierToken identifier,final DeclarationScope connectionScope, final ConnectionStatement connectionStatement) {
 		super(identifier);
 		this.declarationKind = ObjectKind.InspectVariableDeclaration;
 		this.type = type;

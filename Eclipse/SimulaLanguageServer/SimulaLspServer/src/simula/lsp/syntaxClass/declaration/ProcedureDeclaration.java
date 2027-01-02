@@ -30,7 +30,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
@@ -114,7 +114,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	/// Create a new ProcedureDeclaration.
 	/// @param identifier procedure identifier
 	/// @param declarationKind procedure or switch
-	protected ProcedureDeclaration(final Identifier identifier,final int declarationKind) {
+	protected ProcedureDeclaration(final IdentifierToken identifier,final int declarationKind) {
 		super(identifier);
 		this.declarationKind = declarationKind;
 	}
@@ -215,7 +215,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 					? Parameter.Mode.value
 					: Parameter.Mode.name;
 			do {
-				Identifier identifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 				Parameter parameter = null;
 				for (Parameter par : pList)
 					if (Util.equals(identifier, par.identifier)) {
@@ -223,7 +223,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 						break;
 					}
 				if (parameter == null) {
-					Util.diagnosticError(simBuilder, "Identifier " + identifier.value + " is not defined in this scope");
+					Util.diagnosticError(simBuilder, "IdentifierToken " + identifier.value + " is not defined in this scope");
 					parameter = new Parameter(proc, identifier);
 				}
 				parameter.setMode(mode);
@@ -271,12 +271,12 @@ public class ProcedureDeclaration extends BlockDeclaration {
 				else if(type == null) break LOOP;
 			}
 			do {
-				Identifier identifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 				Parameter parameter = null;
 				for (Parameter par : proc.parameterList)
 					if (Util.equals(identifier,par.identifier)) { parameter = par; break; }
 				if (parameter == null) {
-					Util.diagnosticError(simBuilder, "Identifier " + identifier.value + " is not defined in this scope");
+					Util.diagnosticError(simBuilder, "IdentifierToken " + identifier.value + " is not defined in this scope");
 					parameter = new Parameter(proc, identifier);
 				}
 				parameter.setTypeAndKind(type, kind);
@@ -344,7 +344,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 		LspGlobal.enterScope(this);
 			LabelList.accumLabelList(this);
 			if(type != null) {
-				this.result = new SimpleVariableDeclaration(type, new Identifier("_RESULT"));
+				this.result = new SimpleVariableDeclaration(type, new IdentifierToken("_RESULT"));
 //				Util.println("ProcedureDeclaration.doChecking: "+this);
 //				Util.println("ProcedureDeclaration.doChecking: tokenRange="+tokenRange);
 				this.result.tokenRange.setRange(tokenRange);
@@ -385,7 +385,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	// *** Utility: findVisibleAttributeMeaning
 	// ***********************************************************************************************
 	@Override
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		if(Option.internal.TRACE_FIND_MEANING > 1)
 			LOG.trace("ProcedureDeclaration.findVisibleAttributeMeaning: BEGIN Search "+identifierValue()+" for "+ident.value+" ================================== "+identifierValue()+" ==================================");
 		for (Declaration declaration : declarationList) {
@@ -1141,7 +1141,7 @@ public class ProcedureDeclaration extends BlockDeclaration {
 	/// @throws IOException if something went wrong.
 	@SuppressWarnings("unchecked")
 	public static ProcedureDeclaration readObject(final AttributeInputStream inpt) throws IOException {
-		Identifier identifier = inpt.readIdentifier();
+		IdentifierToken identifier = inpt.readIdentifier();
 		ProcedureDeclaration pro = new ProcedureDeclaration(identifier, ObjectKind.Procedure);
 		pro.OBJECT_SEQU = inpt.readSEQU(pro);
 

@@ -11,7 +11,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.HiddenSpecification;
 import simula.lsp.syntaxClass.ProtectedSpecification;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -125,7 +125,7 @@ public class AttributeInputStream {
 	    	if(TRACE) Util.println("AttributeInputStream.readType: null");
 			return null;
 		}
-		Identifier classIdent = readIdentifier();
+		IdentifierToken classIdent = readIdentifier();
 		Type type = new Type(keyWord,classIdent);			
     	if(TRACE) Util.println("AttributeInputStream.readType: "+type);
     	return type;
@@ -189,7 +189,7 @@ public class AttributeInputStream {
     /// Reads and returns an identifier from the underlying DataInputStream.
     /// @return the identifier read.
     /// @throws IOException if an I/O error occurs.
-    public Identifier readIdentifier() throws IOException {
+    public IdentifierToken readIdentifier() throws IOException {
     	int lng = inpt.readShort()-1;
     	if(lng < 0) {
         	if(TRACE) Util.println("AttributeInputStream.readString: null");
@@ -197,7 +197,7 @@ public class AttributeInputStream {
     	}
     	StringBuilder sb = new StringBuilder();
 		for (int i = 0; i < lng; i++) sb.append(inpt.readChar());
-    	Identifier identifier = new Identifier(sb.toString());
+    	IdentifierToken identifier = new IdentifierToken(sb.toString());
     	if(TRACE) Util.println("AttributeInputStream.readIdentifier: "+identifier.value);
 //    	Util.IERR("SJEKK DETTE");
     	return identifier;

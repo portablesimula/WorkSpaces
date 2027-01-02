@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -83,7 +83,7 @@ public final class ObjectRelation extends Expression {
 	private int opr; 
 	
 	/// The right hand class identifier.
-	private Identifier classIdentifier;
+	private IdentifierToken classIdentifier;
 	
 	/// The class declaration.
 	/// Set by doChecking.
@@ -93,7 +93,7 @@ public final class ObjectRelation extends Expression {
 	/// @param lhs left hand side
 	/// @param opr the operation: IN or IS
 	/// @param classIdentifier the right hand class identifier
-	ObjectRelation(final Expression lhs, final int opr, final Identifier classIdentifier) {
+	ObjectRelation(final Expression lhs, final int opr, final IdentifierToken classIdentifier) {
 		this.lhs = lhs;
 		this.opr = opr;
 		this.classIdentifier = classIdentifier;
@@ -115,7 +115,7 @@ public final class ObjectRelation extends Expression {
 		// Object IS ClassIdentifier | Object IN ClassIdentifier
 		lhs.doChecking();
 		Type type1 = lhs.type;
-		Identifier refIdent = type1.getRefIdent();
+		IdentifierToken refIdent = type1.getRefIdent();
 		if (refIdent == null) {
 			String reason = (classIdentifier == null)? "" : classIdentifier.value + " -- " + lhs + " is not an object expression";
 			Util.diagnosticError(lhs, lhs.toString() + " IS/IN " + reason);
@@ -136,7 +136,7 @@ public final class ObjectRelation extends Expression {
 	@Override
 	public String toJavaCode() {
 		ASSERT_SEMANTICS_CHECKED();
-		Identifier refIdent = lhs.type.getRefIdent();
+		IdentifierToken refIdent = lhs.type.getRefIdent();
 		if (refIdent == null) return ("false"); // NONE IS/IN Any is always FALSE
 		if (opr == KeyWord.IN) {
 			if (!checkCompatibility(lhs, classIdentifier)) return ("false"); // warning("IN is always FALSE

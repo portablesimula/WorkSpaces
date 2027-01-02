@@ -12,7 +12,7 @@ import java.lang.constant.MethodTypeDesc;
 import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.OverLoad;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -98,7 +98,7 @@ public final class TypeConversion extends Expression {
 	public static Expression testAndCreate(final Type toType,final Expression expression) {
 		Type fromType=expression.type;
 //		Util.println("TypeConversion.testAndCreate: fromType="+fromType+", toType="+toType);
-		Identifier qual=(fromType==null)?null:fromType.getRefIdent();
+		IdentifierToken qual=(fromType==null)?null:fromType.getRefIdent();
 		if(qual != null) {
 			int rhsBL=(fromType!=null && fromType.declaredIn!=null)?fromType.declaredIn.getRTBlockLevel() : 0;
 			int lhsBL=(toType!=null && toType.declaredIn!=null)?toType.declaredIn.getRTBlockLevel() : 0;

@@ -9,7 +9,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.utilities.LspGlobal;
@@ -111,7 +111,7 @@ public class AttributeOutputStream {
     /// Writes an identifier to the underlying DataOutputStream.
     /// @param id an identifier to be written.
     /// @throws IOException if an I/O error occurs.
-    public void writeIdentifier(Identifier id) throws IOException {
+    public void writeIdentifier(IdentifierToken id) throws IOException {
 		if(TRACE) Util.println("AttributeOutputStream.writeIdentifier: "+id);
 		if(id == null) {
 			oupt.writeShort(0);

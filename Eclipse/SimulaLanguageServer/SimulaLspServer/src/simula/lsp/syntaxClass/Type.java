@@ -12,7 +12,7 @@ import java.lang.constant.ConstantDescs;
 import java.lang.constant.MethodTypeDesc;
 
 import simula.lsp.LspDocument;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.declaration.ClassDeclaration;
 import simula.lsp.syntaxClass.declaration.ConnectionBlock;
 import simula.lsp.syntaxClass.declaration.Declaration;
@@ -61,8 +61,8 @@ public class Type extends SyntaxElement {
 	/// The keyWord attribute
 	public int keyWord;
 	
-	/// The Class Identifier in case of ref(classIdent)
-	public Identifier classIdent;
+	/// The Class IdentifierToken in case of ref(classIdent)
+	public IdentifierToken classIdent;
 	
 	public String classIdentValue() {
 		if(classIdent == null) return "";
@@ -104,8 +104,8 @@ public class Type extends SyntaxElement {
 	/// Simula's Ref(classIdent) type
 	/// @param classIdent the class name
 	/// @return a new ref(classIdent) type.
-	public static final Type Ref(Identifier classIdent) { return (new Type(Type.T_REF, classIdent)); }
-	public static final Type Ref(String classIdent) { return (new Type(Type.T_REF, new Identifier(classIdent))); }
+	public static final Type Ref(IdentifierToken classIdent) { return (new Type(Type.T_REF, classIdent)); }
+	public static final Type Ref(String classIdent) { return (new Type(Type.T_REF, new IdentifierToken(classIdent))); }
 	
 
 	// **************************************************************************************************
@@ -121,8 +121,8 @@ public class Type extends SyntaxElement {
 	/// Create a new simple Type with the given keyWord and classIdent
 	/// @param keyWord the given keyWord
 	/// @param classIdent the given class identifier
-//	public Type(int keyWord, Identifier classIdent) { this(keyWord, classIdent, null); }
-	public Type(int keyWord, Identifier classIdent) {
+//	public Type(int keyWord, IdentifierToken classIdent) { this(keyWord, classIdent, null); }
+	public Type(int keyWord, IdentifierToken classIdent) {
 		if(classIdent != null && !LspDocument.CaseSensitive) classIdent.value = classIdent.value.toUpperCase();
 		this.keyWord = keyWord;
 		this.classIdent = classIdent;
@@ -135,7 +135,7 @@ public class Type extends SyntaxElement {
 
 	/// Create a new ref(classIdent) type.
 	/// @param classIdent the class name
-	public Type(Identifier classIdent) {
+	public Type(IdentifierToken classIdent) {
 		this(T_REF,classIdent);
 	}
 	
@@ -194,7 +194,7 @@ public class Type extends SyntaxElement {
 	
 	/// Returns the ref-identifier or null.
 	/// @return the ref-identifier or null
-	public Identifier getRefIdent() {
+	public IdentifierToken getRefIdent() {
 		if(keyWord == Type.T_REF) return(classIdent);
 		return(null); 
 	}
@@ -222,7 +222,7 @@ public class Type extends SyntaxElement {
 		if(qual!=null) SET_SEMANTICS_CHECKED(); // This Ref-Type is read from attribute file
 		if(IS_SEMANTICS_CHECKED()) return;
 		LspGlobal.enterScope(scope);
-		Identifier refIdent = getRefIdent();
+		IdentifierToken refIdent = getRefIdent();
 		if(refIdent != null) {
 //			Util.println("Type.doChecking: refIdent="+refIdent.value);
 			if(!refIdent.value.equals("RTS_LABEL") && !refIdent.value.equals("_UNKNOWN")) {
@@ -353,8 +353,8 @@ public class Type extends SyntaxElement {
 //			Util.println("Type.isSubReferenceOf: thisType="+this+", otherType="+other+" ==> FALSE(2)");
 			return false;
 		}
-		Identifier thisRef=this.getRefIdent();  // May be null for NONE
-		Identifier othrRef=other.getRefIdent(); // May be null for NONE
+		IdentifierToken thisRef=this.getRefIdent();  // May be null for NONE
+		IdentifierToken othrRef=other.getRefIdent(); // May be null for NONE
 		boolean result;		
 		if(othrRef==null) result=false;     // No ref is a super-reference of NONE
 		else if(thisRef==null) result=true;  // Any ref is a sub-reference of NONE

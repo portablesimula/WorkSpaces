@@ -12,7 +12,7 @@ import java.util.List;
 import simula.lsp.LspDocument;
 import simula.lsp.builder.token.CharacterConst;
 import simula.lsp.builder.token.CommentToken;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.IntegerConst;
 import simula.lsp.builder.token.KeyWordToken;
 import simula.lsp.builder.token.LexToken;
@@ -1447,7 +1447,7 @@ public final class SimulaLexer {
     /// @param ident the Token's identifier
     /// @return an identifier Token
     private LexToken identifierToken(final String ident) {
-    	return new Identifier(simBuilder, reader.currentLineNumber(), currentColumn, reader.nextPos() - tokenStartPos);
+    	return new IdentifierToken(simBuilder, reader.currentLineNumber(), currentColumn, reader.nextPos() - tokenStartPos);
     }
 
 	/// Utility: Edit reader.getCurrent() character.

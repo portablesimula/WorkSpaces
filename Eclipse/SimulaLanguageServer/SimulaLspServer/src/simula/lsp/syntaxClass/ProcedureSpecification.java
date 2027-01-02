@@ -11,7 +11,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.declaration.DeclarationScope;
 import simula.lsp.syntaxClass.declaration.Parameter;
 import simula.lsp.syntaxClass.declaration.ProcedureDeclaration;
@@ -65,7 +65,7 @@ import simula.lsp.utilities.Util;
 public final class ProcedureSpecification extends SyntaxElement {
 	
 	/// The procedure identifier.
-	private Identifier identifier;
+	private IdentifierToken identifier;
 
 	/// The procedure's type.
 	public Type type;
@@ -80,7 +80,7 @@ public final class ProcedureSpecification extends SyntaxElement {
 	/// @param identifier procedure-identifier
 	/// @param type procedure's type or null
 	/// @param pList the parameter lList
-	public ProcedureSpecification(final Identifier identifier, final Type type, final ObjectList<Parameter> pList) {
+	public ProcedureSpecification(final IdentifierToken identifier, final Type type, final ObjectList<Parameter> pList) {
 		this.identifier = identifier;
 		this.type = type;
 		this.parameterList = pList;

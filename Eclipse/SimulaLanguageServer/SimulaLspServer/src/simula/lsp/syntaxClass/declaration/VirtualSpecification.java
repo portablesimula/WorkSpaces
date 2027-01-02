@@ -17,7 +17,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.HiddenSpecification;
@@ -84,7 +84,7 @@ public final class VirtualSpecification extends Declaration {
 	/// @param kind the vitual Kind
 	/// @param prefixLevel the prefix level of the class with this virtual specification
 	/// @param procedureSpec the ProcedureSpecification or null if not present
-	VirtualSpecification(final Identifier identifier, final Type type, final int kind, final int prefixLevel, final ProcedureSpecification procedureSpec) {
+	VirtualSpecification(final IdentifierToken identifier, final Type type, final int kind, final int prefixLevel, final ProcedureSpecification procedureSpec) {
 		super(identifier);
 		this.declarationKind = ObjectKind.VirtualSpecification;
 		this.externalIdent = identifierValue();
@@ -126,7 +126,7 @@ public final class VirtualSpecification extends Declaration {
 					break LOOP;
 				}
 
-				Identifier identifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 				VirtualSpecification virtualSpecification = null;
 				ProcedureSpecification procedureSpec = null;
 				if (Parse.accept(simBuilder, KeyWord.IS)) {
@@ -165,7 +165,7 @@ public final class VirtualSpecification extends Declaration {
 	/// @param kind the specifiers kind
 	private static void expectIdentifierList(final SimulaBuilder simBuilder, final ClassDeclaration cls, final Type type, final int kind) {
 		do {
-			Identifier identifier = Parse.expectIdentifier(simBuilder);
+			IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 			VirtualSpecification virtualSpecification = new VirtualSpecification(identifier, type, kind, cls.prefixLevel(), null);
 			virtualSpecification.tokenRange.setRange(identifier);
 			cls.virtualSpecList.add(virtualSpecification);

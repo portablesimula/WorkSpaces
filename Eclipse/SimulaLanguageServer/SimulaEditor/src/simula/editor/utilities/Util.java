@@ -195,11 +195,11 @@ public final class Util {
 	}  
 
     //*******************************************************************************
-    //*** isJavaIdentifier - Check if 'ident' is a legal Java Identifier
+    //*** isJavaIdentifier - Check if 'ident' is a legal Java IdentifierToken
     //*******************************************************************************
-	/// Check if 'ident' is a legal Java Identifier.
+	/// Check if 'ident' is a legal Java IdentifierToken.
 	/// @param ident the given identifier
-	/// @return true if 'ident' is a legal Java Identifier otherwise false
+	/// @return true if 'ident' is a legal Java IdentifierToken otherwise false
 	public static boolean isJavaIdentifier(final String ident) {
 		if (ident.length() == 0 || !Character.isJavaIdentifierStart(ident.charAt(0))) {
 			return false;
@@ -213,9 +213,9 @@ public final class Util {
 	}
 
     //*******************************************************************************
-    //*** makeJavaIdentifier - Make 'ident' a legal Java Identifier
+    //*** makeJavaIdentifier - Make 'ident' a legal Java IdentifierToken
     //*******************************************************************************
-	/// Make 'ident' a legal Java Identifier.
+	/// Make 'ident' a legal Java IdentifierToken.
 	/// @param ident the given identifier
 	/// @return the resulting Java identifier
 	public static String makeJavaIdentifier(final String ident) {

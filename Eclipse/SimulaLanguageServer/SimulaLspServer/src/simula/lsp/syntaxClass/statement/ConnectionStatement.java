@@ -17,7 +17,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
@@ -139,7 +139,7 @@ public final class ConnectionStatement extends Statement {
 			Parse.TRACE("Parse ConnectionStatement");
 		stm.objectExpression = Expression.expectExpression(simBuilder, "connected object");
 		stm.objectExpression.backLink = stm;
-		Identifier ident = new Identifier("_inspect_" + stm.firstLineNumber() + '_' + (SEQUX++));
+		IdentifierToken ident = new IdentifierToken("_inspect_" + stm.firstLineNumber() + '_' + (SEQUX++));
 		stm.inspectedVariable = new VariableExpression(ident);
 		DeclarationScope scope = LspGlobal.getCurrentScope();
 		stm.inspectVariableDeclaration = new InspectVariableDeclaration(Type.Ref("RTObject"), ident, scope, stm);
@@ -182,7 +182,7 @@ public final class ConnectionStatement extends Statement {
 				hasWhenPart = true;
 				LexToken beginWhenToken = simBuilder.getPrevParserToken();
 
-				Identifier classIdentifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken classIdentifier = Parse.expectIdentifier(simBuilder);
 				Parse.expect(simBuilder, KeyWord.DO);
 				
 				ConnectionBlock connectionBlock = new ConnectionBlock(stm.inspectedVariable, classIdentifier);
@@ -232,7 +232,7 @@ public final class ConnectionStatement extends Statement {
 		for(ConnectionDoPart part:connectionPart) part.doChecking();
 		if (otherwise != null) otherwise.doChecking();
 		
-		inspectedVariable.identifier = new Identifier(inspectVariableDeclaration.getFieldIdentifier());
+		inspectedVariable.identifier = new IdentifierToken(inspectVariableDeclaration.getFieldIdentifier());
 		inspectVariableDeclaration.identifier = inspectedVariable.identifier;
 		SET_SEMANTICS_CHECKED();
 	}

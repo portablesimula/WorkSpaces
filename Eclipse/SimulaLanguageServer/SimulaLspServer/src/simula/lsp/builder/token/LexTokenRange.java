@@ -26,7 +26,7 @@ public class LexTokenRange {
 		setRange(tokenRange.firstParserToken, tokenRange.lastParserToken);
 	}
 
-	public void setRange(Identifier identifier) {
+	public void setRange(IdentifierToken identifier) {
 		setRange(identifier, identifier);
 	}
 

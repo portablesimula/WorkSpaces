@@ -488,8 +488,8 @@ public final class RTS_UTIL {
 		RTS_Coroutine.INIT();
 		RTS_UTIL.numberOfEditOverflows = 0;
 		RTS_RTObject.startTimeMs = System.currentTimeMillis();
-//		RTS_UTIL.progamIdent = ident;
-		if(RTS_Option.VERBOSE) RTS_UTIL.println("RTS_UTIL.BPRG: "+ident);
+		if(RTS_Option.VERBOSE)
+			RTS_UTIL.println("RTS_UTIL.BPRG: RTS_UTIL.progamIdent=" + RTS_UTIL.progamIdent);
 		if (RTS_RTObject._SYSIN == null) {
 			if (RTS_Option.BLOCK_TRACING)
 				RTS_UTIL.TRACE("Begin Execution of Simula Program: " + ident);

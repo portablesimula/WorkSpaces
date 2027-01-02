@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -67,7 +67,7 @@ public final class QualifiedObject extends Expression {
 	private Expression lhs;
 	
 	/// The right hand class identifier.
-	private Identifier classIdentifier;
+	private IdentifierToken classIdentifier;
 	
 	/// The right hand class declaration. Set by doChecking.
 	ClassDeclaration classDeclaration; // Set by doChecking
@@ -75,7 +75,7 @@ public final class QualifiedObject extends Expression {
 	/// Create a new QualifiedObject
 	/// @param lhs left hand side
 	/// @param classIdentifier class identifier
-	QualifiedObject(final Expression lhs, final Identifier classIdentifier) {
+	QualifiedObject(final Expression lhs, final IdentifierToken classIdentifier) {
 		this.lhs = lhs;
 		this.classIdentifier = classIdentifier;
 		this.tokenRange.setRange(lhs.tokenRange);

@@ -51,7 +51,6 @@ public final class WhileStatement extends Statement {
 	
 	static WhileStatement of(SimulaBuilder simBuilder) {
 		WhileStatement stm = new WhileStatement();
-//		SimulaBuilder simBuilder = stm.getSimBuilder();
 		simBuilder.consume(KeyWord.WHILE); //  (add it to tokenList)
 
 //		if (Option.internal.TRACE_PARSE)

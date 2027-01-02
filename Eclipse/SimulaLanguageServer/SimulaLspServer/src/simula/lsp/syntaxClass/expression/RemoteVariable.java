@@ -13,7 +13,7 @@ import java.lang.classfile.constantpool.FieldRefEntry;
 import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -124,12 +124,12 @@ public final class RemoteVariable extends Expression {
 		}
 
 		if (attr instanceof VariableExpression var) {
-			Identifier ident = var.identifier;
+			IdentifierToken ident = var.identifier;
 			qual = objType.getQual();
 			if(qual!=null) remoteAttribute = qual.findRemoteAttributeMeaning(ident);
 			if (remoteAttribute == null) {
 				if(objType.keyWord != Type.T_UNDEF) {
-					Identifier refId = objType.getRefIdent();
+					IdentifierToken refId = objType.getRefIdent();
 					if(refId != null) {
 						Util.diagnosticError(obj, ident.value + " is not an attribute of "	+ refId.value);
 					} else {
@@ -172,7 +172,7 @@ public final class RemoteVariable extends Expression {
 	private Type doRemoteTextChecking(final Expression obj, final Expression attr) {
 		Type result;
 		if (attr instanceof VariableExpression var) { // Covers FunctionDesignator and SubscriptedVariable since they are subclasses
-			Identifier ident = var.identifier;
+			IdentifierToken ident = var.identifier;
 			Meaning meaning = StandardClass.typeText.findMeaning(ident);
 //			Util.println("RemoteVatiable.doRemoteTextChecking: meaning=" + meaning.declaredAs.getClass().getSimpleName());
 			if (meaning.declaredAs instanceof UndefinedDeclaration) {

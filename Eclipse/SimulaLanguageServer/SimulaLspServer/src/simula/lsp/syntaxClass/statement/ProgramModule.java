@@ -13,7 +13,7 @@ import java.util.Vector;
 import simula.lsp.LspDocument;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -79,7 +79,7 @@ public final class ProgramModule extends Statement {
 
 	/// Returns the mainModule identifier.
 	/// @return the mainModule identifier
-	public Identifier getIdentifier() {
+	public IdentifierToken getIdentifier() {
 		return(mainModule.identifier);
 	}
 
@@ -101,11 +101,11 @@ public final class ProgramModule extends Statement {
 
 	/// Create a new ProgramModule.
 	public ProgramModule() {
-		Identifier sysinID = new Identifier("sysin");
+		IdentifierToken sysinID = new IdentifierToken("sysin");
 		sysin = new  VariableExpression(sysinID);
 		sysin.meaning = StandardClass.BASICIO.findMeaning(sysinID);
 		sysin.SET_SEMANTICS_CHECKED();
-		Identifier sysoutID = new Identifier("sysout");
+		IdentifierToken sysoutID = new IdentifierToken("sysout");
 		sysout = new VariableExpression(sysoutID);
 		sysout.meaning = StandardClass.BASICIO.findMeaning(sysoutID);
 		sysout.SET_SEMANTICS_CHECKED();
@@ -134,7 +134,7 @@ public final class ProgramModule extends Statement {
 			}
 			
 			// Now: Looking for ( program | procedure-declaration | class-declaration )
-			Identifier mayBeClassIdent = Parse.acceptIdentifier(simBuilder);
+			IdentifierToken mayBeClassIdent = Parse.acceptIdentifier(simBuilder);
 			if(mayBeClassIdent!=null) {
 				if(Parse.accept(simBuilder, KeyWord.CLASS)) {
 					mainModule = ClassDeclaration.expectClassDeclaration(simBuilder, mayBeClassIdent);
@@ -187,7 +187,7 @@ public final class ProgramModule extends Statement {
 	/// @return the Program Statement.
 	private DeclarationScope doParseProgram(SimulaBuilder simBuilder) {
 		String sourceName = simBuilder.lspDocument.sourceName;
-		BlockDeclaration dummyBlock = new MaybeBlockDeclaration(new Identifier(sourceName));
+		BlockDeclaration dummyBlock = new MaybeBlockDeclaration(new IdentifierToken(sourceName));
 		
 		LexToken beginToken = simBuilder.getCurrentParserToken();
 		dummyBlock.tokenRange.setFirstParserToken(beginToken);

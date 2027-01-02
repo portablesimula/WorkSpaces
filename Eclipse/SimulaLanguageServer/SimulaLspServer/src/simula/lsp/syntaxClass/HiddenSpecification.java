@@ -9,7 +9,7 @@ import java.io.IOException;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.syntaxClass.declaration.ClassDeclaration;
 import simula.lsp.utilities.ObjectKind;
@@ -31,7 +31,7 @@ import simula.lsp.utilities.Util;
 public final class HiddenSpecification extends SyntaxElement {
 
 	/// The hidden identifier.
-	public Identifier identifier;
+	public IdentifierToken identifier;
 
 	/// The class in which this HiddenSpecification occur.
 	ClassDeclaration definedIn;
@@ -50,7 +50,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	/// Create a new HiddenSpecification.
 	/// @param definedIn  the class where Hidden is specified
 	/// @param identifier the hidden identifier
-	public HiddenSpecification(final ClassDeclaration definedIn, final Identifier identifier, final LexTokenRange tokenRange) {
+	public HiddenSpecification(final ClassDeclaration definedIn, final IdentifierToken identifier, final LexTokenRange tokenRange) {
 		this.definedIn = definedIn;
 		this.identifier = identifier;
 		this.tokenRange.setRange(tokenRange);
@@ -103,7 +103,7 @@ public final class HiddenSpecification extends SyntaxElement {
 	/// @param scope the given scope
 	/// @param ident the given ident
 	/// @return the resulting HiddenSpecification
-	private static HiddenSpecification findHidden(final ClassDeclaration scope, final Identifier ident) {
+	private static HiddenSpecification findHidden(final ClassDeclaration scope, final IdentifierToken ident) {
 		for (HiddenSpecification hdn : scope.hiddenList)
 			if (Util.equals(ident, hdn.identifier))
 				return (hdn);

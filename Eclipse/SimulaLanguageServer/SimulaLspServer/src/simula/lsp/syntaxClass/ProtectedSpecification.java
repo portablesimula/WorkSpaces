@@ -9,7 +9,7 @@ import java.io.IOException;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.syntaxClass.declaration.ClassDeclaration;
 import simula.lsp.syntaxClass.declaration.Declaration;
@@ -34,7 +34,7 @@ import simula.lsp.utilities.Util;
 public final class ProtectedSpecification extends SyntaxElement {
 	
 	/// The protected identifier.
-	public Identifier identifier;
+	public IdentifierToken identifier;
 	
 	/// The owner.
 	public ClassDeclaration definedIn;
@@ -45,7 +45,7 @@ public final class ProtectedSpecification extends SyntaxElement {
     /// Create a new ProtectedSpecification.
     /// @param definedIn the class it is defined in
     /// @param identifier the protected identifier
-	public ProtectedSpecification(final ClassDeclaration definedIn,final Identifier identifier, final LexTokenRange tokenRange) {
+	public ProtectedSpecification(final ClassDeclaration definedIn,final IdentifierToken identifier, final LexTokenRange tokenRange) {
 		this.definedIn = definedIn;
 		this.identifier = identifier;
 		this.tokenRange.setRange(tokenRange);

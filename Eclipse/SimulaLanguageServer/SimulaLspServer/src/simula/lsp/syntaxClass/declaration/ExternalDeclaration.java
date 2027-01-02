@@ -14,7 +14,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.SimpleString;
 import simula.lsp.coder.JarFileBuilder;
@@ -104,7 +104,7 @@ public final class ExternalDeclaration extends Declaration {
 	/// Create a new ExternalDeclaration.
 	/// @param identifier the identifier.
 	/// @param extIdentitier the external identifier.
-	private ExternalDeclaration(final Identifier identifier, final String extIdentitier) {
+	private ExternalDeclaration(final IdentifierToken identifier, final String extIdentitier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.ExternalDeclaration;
 		this.externalIdent = extIdentitier;
@@ -137,7 +137,7 @@ public final class ExternalDeclaration extends Declaration {
 	/// @param enclosure the BlockDeclaration which is updated
 	/// @return a Vector of ExternalDeclaration
 	public static Vector<SyntaxElement> expectExternalDeclaration(final SimulaBuilder simBuilder) {
-		Identifier kind = Parse.acceptIdentifier(simBuilder);
+		IdentifierToken kind = Parse.acceptIdentifier(simBuilder);
 		if (kind != null)
 			Util.diagnosticError(simBuilder, "*** NOT IMPLEMENTED: " + "External " + kind.value + " Procedure");
 		Type expectedType = Parse.acceptType(simBuilder);
@@ -148,7 +148,7 @@ public final class ExternalDeclaration extends Declaration {
 
 		LexToken beginToken = simBuilder.getCurrentParserToken();
 		Vector<SyntaxElement> declarations = new Vector<SyntaxElement>();
-		Identifier identifier = Parse.expectIdentifier(simBuilder);
+		IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 		LOOP: while (true) {
 //			Util.println("ExternalDeclaration.expectExternalDeclaration: identifier=" + identifierValue());
 			String externalIdentifier = null;
@@ -159,7 +159,7 @@ public final class ExternalDeclaration extends Declaration {
 //				Util.println("ExternalDeclaration.expectExternalDeclaration: " + token.getClass().getSimpleName());
 				if(token instanceof SimpleString xident) {
 					externalIdentifier = xident.value;
-					LOG.trace("ExternalDeclaration.expectExternalDeclaration: extIdentifier" + externalIdentifier);
+					LOG.trace("ExternalDeclaration.expectExternalDeclaration: extIdentifier=" + externalIdentifier);
 				} else {
 					Util.diagnosticError(simBuilder, token, "Expecting external identifier string");
 				}

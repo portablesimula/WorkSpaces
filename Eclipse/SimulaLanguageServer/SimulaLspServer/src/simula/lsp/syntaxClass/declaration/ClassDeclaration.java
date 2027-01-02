@@ -27,7 +27,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.builder.token.LexTokenRange;
 import simula.lsp.coder.SimulaCoder;
@@ -149,7 +149,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	public boolean hasInner() {	return statements1 != null;	}
 
 	/// Class Prefix in case of a SubClass or Prefixed Block.
-	public Identifier prefix;
+	public IdentifierToken prefix;
 
 	/// Class Prefix in case of a SubClass or Prefixed Block.
 	/// Set by coChecking
@@ -163,7 +163,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	/// Create a new ClassDeclaration.
 	/// @param identifier the given identifier
-	protected ClassDeclaration(final Identifier identifier) {
+	protected ClassDeclaration(final IdentifierToken identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.Class;
 	}
@@ -189,7 +189,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// </pre>
 	/// @param prefix class identifier
 	/// @return the resulting ClassDeclaration
-	public static ClassDeclaration expectClassDeclaration(final SimulaBuilder simBuilder, final Identifier identifier) {
+	public static ClassDeclaration expectClassDeclaration(final SimulaBuilder simBuilder, final IdentifierToken identifier) {
 		boolean TESTING = true;
 		if(TESTING) {
 			LexToken prev = simBuilder.getPrevParserToken();
@@ -272,7 +272,7 @@ public class ClassDeclaration extends BlockDeclaration {
 		Vector<Parameter> pList = cls.parameterList;
 		if (Parse.accept(simBuilder, KeyWord.VALUE)) {
 			do {
-				Identifier identifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 				Parameter parameter = null;
 				for (Parameter par : pList)
 					if (Util.equals(identifier, par.identifier)) {
@@ -321,7 +321,7 @@ public class ClassDeclaration extends BlockDeclaration {
 			if (type == null)
 				return;
 			do {
-				Identifier identifier = Parse.expectIdentifier(simBuilder);
+				IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 				Parameter parameter = null;
 				for (Parameter par : pList)
 					if (Util.equals(identifier, par.identifier)) {
@@ -329,7 +329,7 @@ public class ClassDeclaration extends BlockDeclaration {
 						break;
 					}
 				if (parameter == null) {
-					Util.diagnosticError(simBuilder, "Identifier " + identifier.value + " is not defined in this scope");
+					Util.diagnosticError(simBuilder, "IdentifierToken " + identifier.value + " is not defined in this scope");
 					parameter = new Parameter(cls, identifier);
 				}
 				parameter.setTypeAndKind(type, kind);
@@ -384,7 +384,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	private static void expectHiddenProtectedList(final SimulaBuilder simBuilder, final ClassDeclaration cls, final boolean hidden, final boolean prtected) {
 		LexToken firstParserToken = simBuilder.getPrevParserToken();
 		do {
-			Identifier identifier = Parse.expectIdentifier(simBuilder);
+			IdentifierToken identifier = Parse.expectIdentifier(simBuilder);
 			if (hidden) {
 				LexTokenRange tokenRange = new LexTokenRange();
 				tokenRange.setRange(firstParserToken, simBuilder.getPrevParserToken());
@@ -545,7 +545,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Utility: Search VirtualSpec-list for 'ident'
 	/// @param ident argument
 	/// @return a VirtualSpecification when it was found, otherwise null
-	public VirtualSpecification searchVirtualSpecList(final Identifier ident) {
+	public VirtualSpecification searchVirtualSpecList(final IdentifierToken ident) {
 		for (VirtualSpecification virtual : virtualSpecList) {
 			if (Util.equals(ident, virtual.identifier))
 				return (virtual);
@@ -574,7 +574,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Utility: Search for an attribute named 'ident'
 	/// @param ident argument
 	/// @return a ProcedureDeclaration when it was found, otherwise null
-	public Declaration findLocalAttribute(final Identifier ident) {
+	public Declaration findLocalAttribute(final IdentifierToken ident) {
 		if (Option.internal.TRACE_FIND_MEANING > 0)
 			Util.println("ClassDeclaration.findLocalAttribute: BEGIN Checking Class for " + ident + " ================================== " + identifierValue() + " ==================================");
 		for (Parameter parameter : parameterList) {
@@ -618,7 +618,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Utility: Search Declaration-list for a procedure named 'ident'
 	/// @param ident argument
 	/// @return a ProcedureDeclaration when it was found, otherwise null
-	ProcedureDeclaration findLocalProcedure(final Identifier ident) {
+	ProcedureDeclaration findLocalProcedure(final IdentifierToken ident) {
 		for (Declaration decl : declarationList)
 			if (Util.equals(ident, decl.identifier)) {
 				if (decl instanceof ProcedureDeclaration proc)
@@ -634,7 +634,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Find Remote Attribute's Meaning.
 	/// @param ident attribute identifier
 	/// @return the resulting Meaning
-	public Meaning findRemoteAttributeMeaning(final Identifier ident) {
+	public Meaning findRemoteAttributeMeaning(final IdentifierToken ident) {
 		boolean behindProtected = false;
 		ClassDeclaration scope = this;
 //		Util.println("ClassDeclaration.findRemoteAttributeMeaning: " + ident);
@@ -675,7 +675,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Utility: Search Protected-list for 'ident'
 	/// @param ident argument
 	/// @return a ProtectedSpecification when it was found, otherwise null
-	public ProtectedSpecification searchProtectedList(final Identifier ident) {
+	public ProtectedSpecification searchProtectedList(final IdentifierToken ident) {
 		for (ProtectedSpecification pct : protectedList)
 			if (Util.equals(ident, pct.identifier))
 				return (pct);
@@ -710,7 +710,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	// *** Utility: findVisibleAttributeMeaning
 	// ***********************************************************************************************
 	@Override
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		if (Option.internal.TRACE_FIND_MEANING > 0)
 			LOG.trace("ClassDeclaration.findVisibleAttributeMeaning: BEGIN Search "+identifierValue()+" for "+ident.value+" ================================== "+identifierValue()+" ==================================");
 		boolean searchBehindHidden = false;
@@ -744,7 +744,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	// ***********************************************************************************************
 	// *** Utility: findClassDeclaration
 	// ***********************************************************************************************
-	public static ClassDeclaration findClassDeclaration(Identifier refIdent) {
+	public static ClassDeclaration findClassDeclaration(IdentifierToken refIdent) {
 		Meaning meaning = LspGlobal.getCurrentScope().findMeaning(refIdent);
 		if(meaning != null) {
 			if(meaning.declaredAs instanceof ClassDeclaration result) return result;
@@ -758,7 +758,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// Utility: Search Hidden-list for 'ident'
 	/// @param ident argument
 	/// @return a HiddenSpecification when it was found, otherwise null
-	HiddenSpecification searchHiddenList(final Identifier ident) {
+	HiddenSpecification searchHiddenList(final IdentifierToken ident) {
 		for (HiddenSpecification hdn : hiddenList)
 			if (Util.equals(ident, hdn.identifier))
 				return (hdn);
@@ -1538,7 +1538,7 @@ public class ClassDeclaration extends BlockDeclaration {
 	/// @throws IOException if something went wrong.
 	@SuppressWarnings("unchecked")
 	public static ClassDeclaration readObject(final AttributeInputStream inpt) throws IOException {
-		Identifier identifier = inpt.readIdentifier();
+		IdentifierToken identifier = inpt.readIdentifier();
 		ClassDeclaration cls = new ClassDeclaration(identifier);
 		Util.TRACE_INPUT("BEGIN Read ClassDeclaration: " + identifier.value + ", Declared in: " + cls.declaredIn);
 		cls.declarationKind = ObjectKind.Class;

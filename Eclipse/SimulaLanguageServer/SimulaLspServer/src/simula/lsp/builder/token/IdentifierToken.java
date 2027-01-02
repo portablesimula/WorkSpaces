@@ -9,11 +9,11 @@ import simula.lsp.utilities.LspGlobal;
 import simula.lsp.utilities.Option;
 import simula.lsp.utilities.Util;
 
-public class Identifier extends LexToken {
+public class IdentifierToken extends LexToken {
 	public DeclarationScope scope;
 	public String value;
 
-	public Identifier(SimulaBuilder simBuilder, int tokenStartLine, int column, int length) {
+	public IdentifierToken(SimulaBuilder simBuilder, int tokenStartLine, int column, int length) {
 		super(simBuilder, tokenStartLine, column, length, KeyWord.IDENTIFIER, SemanticTokenTypes.Type);
 		this.value = this.edTokenText(simBuilder.lexer);
 		if(SourceVersion.isKeyword(value)) value = "_" + value;
@@ -21,7 +21,7 @@ public class Identifier extends LexToken {
 		if(value == null) Util.IERR("");
 	}
 	
-	public Identifier(String value) {
+	public IdentifierToken(String value) {
 		super(KeyWord.IDENTIFIER);
 		this.scope = LspGlobal.getCurrentScope();
 		this.value = value;
@@ -34,7 +34,7 @@ public class Identifier extends LexToken {
 		return value;
 	}
 	
-	public boolean equals(Identifier other) {
+	public boolean equals(IdentifierToken other) {
 		if(other == null) return false;
 		return this.value.equals(other.value);
 	}
@@ -43,7 +43,7 @@ public class Identifier extends LexToken {
 		return this.value.equals(other);
 	}
 	
-	public boolean equalsIgnoreCase(Identifier other) {
+	public boolean equalsIgnoreCase(IdentifierToken other) {
 		if(other == null) return false;
 		return this.value.equalsIgnoreCase(other.value);
 	}

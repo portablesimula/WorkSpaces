@@ -10,7 +10,7 @@ import java.util.Vector;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.declaration.Declaration;
 
 /// Declaration List.
@@ -24,7 +24,7 @@ import simula.lsp.syntaxClass.declaration.Declaration;
 @SuppressWarnings("serial")
 public final class DeclarationList extends Vector<Declaration> {
 	
-	/// Identifier.
+	/// IdentifierToken.
 	public final String debugName;
 
 	/// Create a new DeclarationList.
@@ -44,7 +44,7 @@ public final class DeclarationList extends Vector<Declaration> {
 	/// Find a declaration in this DeclarationList
 	/// @param identifier2 declaration identifier
 	/// @return the resulting Declaration
-	public Declaration find(Identifier identifier2) {
+	public Declaration find(IdentifierToken identifier2) {
 		for(Declaration d:this)
 			if(Util.equals(d.identifier, identifier2)) return(d);
 		return(null);

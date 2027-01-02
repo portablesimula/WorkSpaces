@@ -13,7 +13,7 @@ import simula.lsp.LspDocument;
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.syntaxClass.expression.Expression;
@@ -50,7 +50,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	public Statement statement;
 	
 	/// When clause class identifier.
-	private Identifier whenClassIdentifier;
+	private IdentifierToken whenClassIdentifier;
 	
 	/// When clause class Declaration. Set during checking.
 	private Declaration whenClassDeclaration; // Set during checking
@@ -69,13 +69,13 @@ public final class ConnectionBlock extends DeclarationScope {
 	/// Create a new ConnectionBlock.
 	/// @param inspectedVariable   the inspected variable
 	/// @param whenClassIdentifier the when class identifier
-	public ConnectionBlock(final VariableExpression inspectedVariable, final Identifier whenClassIdentifier) {
+	public ConnectionBlock(final VariableExpression inspectedVariable, final IdentifierToken whenClassIdentifier) {
 //		super("Connection block at line " + (Global.sourceLineNumber - 1));
-		super(new Identifier("Inspect " + inspectedVariable));
+		super(new IdentifierToken("Inspect " + inspectedVariable));
 		declarationKind = ObjectKind.ConnectionBlock;
 		this.inspectedVariable = inspectedVariable;
 		this.whenClassIdentifier = whenClassIdentifier;
-		// Set External Identifier
+		// Set External IdentifierToken
 		externalIdent = inspectedVariable.identifier.value;
 	}
 
@@ -108,7 +108,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	}
 
 	@Override
-	public Meaning findMeaning(final Identifier identifier) {
+	public Meaning findMeaning(final IdentifierToken identifier) {
 		LspDocument lspDocument = this.getDocumentManager();
 
 		if(Option.internal.TRACE_FIND_MEANING > 0)
@@ -147,7 +147,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	// *** Utility: findVisibleAttributeMeaning
 	// ***********************************************************************************************
 	@Override
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		if(Option.internal.TRACE_FIND_MEANING > 1)
 			LOG.trace("ConnectionBlock.findVisibleAttributeMeaning: BEGIN Search "+identifierValue()+" for "+ident.value+" ================================== "+identifierValue()+" ==================================");
 		for (Declaration declaration : declarationList) {
@@ -267,7 +267,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	// ***********************************************************************************************
 	/// Default constructor used by Attribute File I/O
 	/// @param identifier the block identifier.
-	public ConnectionBlock(Identifier identifier) {
+	public ConnectionBlock(IdentifierToken identifier) {
 		super(identifier);
 		declarationKind = ObjectKind.ConnectionBlock;
 		
@@ -309,7 +309,7 @@ public final class ConnectionBlock extends DeclarationScope {
 	/// @return the object read from the stream.
 	/// @throws IOException if something went wrong.
 	public static ConnectionBlock readObject(final AttributeInputStream inpt) throws IOException {
-		Identifier identifier = inpt.readIdentifier();
+		IdentifierToken identifier = inpt.readIdentifier();
 		ConnectionBlock blk = new ConnectionBlock(identifier);
 		blk.OBJECT_SEQU = inpt.readSEQU(blk);
 		

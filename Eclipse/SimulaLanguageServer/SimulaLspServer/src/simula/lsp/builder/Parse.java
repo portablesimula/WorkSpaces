@@ -2,7 +2,7 @@ package simula.lsp.builder;
 
 import java.io.Reader;
 
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.syntaxClass.Type;
 import simula.lsp.utilities.KeyWord;
@@ -203,14 +203,14 @@ public class Parse {
 	
 	/// Test to accept an identifier.
 	/// @return the identifier or null
-//	public static Identifier acceptIdentifier(final SimulaBuilder simBuilder, String styleName) {
-//		Identifier token = (Identifier) Parse.acceptParserToken(simBuilder, KeyWord.IDENTIFIER);
+//	public static IdentifierToken acceptIdentifier(final SimulaBuilder simBuilder, String styleName) {
+//		IdentifierToken token = (IdentifierToken) Parse.acceptParserToken(simBuilder, KeyWord.IDENTIFIER);
 //		token.styleName = styleName;
 //		return (token);
 //	}
 
-	public static Identifier acceptIdentifier(final SimulaBuilder simBuilder) {
-		Identifier token = (Identifier) Parse.acceptParserToken(simBuilder, KeyWord.IDENTIFIER);
+	public static IdentifierToken acceptIdentifier(final SimulaBuilder simBuilder) {
+		IdentifierToken token = (IdentifierToken) Parse.acceptParserToken(simBuilder, KeyWord.IDENTIFIER);
 		return token;
 	}
 	
@@ -218,16 +218,16 @@ public class Parse {
 	/// 
 	/// If failing to do so, an error is printed.
 	/// @return the identifier or null
-//	public static Identifier expectIdentifier(final SimulaBuilder simBuilder, String styleName) {
-//        Identifier ident = acceptIdentifier(simBuilder, styleName);
+//	public static IdentifierToken expectIdentifier(final SimulaBuilder simBuilder, String styleName) {
+//        IdentifierToken ident = acceptIdentifier(simBuilder, styleName);
 //		return ident;
 //	} 
 	
-	public static Identifier expectIdentifier(final SimulaBuilder simBuilder) {
-        Identifier ident = acceptIdentifier(simBuilder);
+	public static IdentifierToken expectIdentifier(final SimulaBuilder simBuilder) {
+        IdentifierToken ident = acceptIdentifier(simBuilder);
         if(ident == null) {
         	Util.diagnosticError(simBuilder, "Missing identifier");
-        	return new Identifier("");
+        	return new IdentifierToken("");
         }
 		return ident;
 	}  

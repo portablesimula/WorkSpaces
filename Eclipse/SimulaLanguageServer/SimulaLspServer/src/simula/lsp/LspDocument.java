@@ -108,10 +108,10 @@ public class LspDocument {
 		StandardClass.INITIATE(this);
 		createJarFilesDirectory();
     	if(Option.verbose) {
-	    	Util.println("NEW LspDocument: documentUri:  " + documentUri);
+	    	Util.println("NEW LspDocument: documentUri:    " + documentUri);
 	    	Util.println("NEW LspDocument: sourceFileName: " + sourceFileName);
-	    	Util.println("NEW LspDocument: documentFile: " + sourceName);
-	    	Util.println("NEW LspDocument: sourceFileDir:   " + sourceFileDir);
+	    	Util.println("NEW LspDocument: sourceName:     " + sourceName);
+	    	Util.println("NEW LspDocument: sourceFileDir:  " + sourceFileDir);
     	}
 		this.documentCash = new DocumentCash(documentVersion, sourceCode);
     	if(Option.verbose) Util.println("NEW LspDocument: DONE");

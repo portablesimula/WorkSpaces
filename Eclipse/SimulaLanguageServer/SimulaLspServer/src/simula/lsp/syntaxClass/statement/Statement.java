@@ -14,7 +14,7 @@ import simula.lsp.LspDocument;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -77,7 +77,7 @@ public abstract class Statement extends SyntaxElement {
 		}
 //		Util.println("Statement.acceptStatement: LabeledStatement: current=" + Parse.getCurrentParserToken(simBuilder));//	+ ", prev=" + PsiParse.prevToken);
 		Statement statement = null;
-		Identifier mayBeLabel = Parse.acceptIdentifier(simBuilder);
+		IdentifierToken mayBeLabel = Parse.acceptIdentifier(simBuilder);
 		LOOP:while (mayBeLabel != null) {
 //			Util.println("\n\nStatement.acceptStatement: MAYBE LABEL IDENTIFIER: " + mayBeLabel);
 			if(Parse.accept(simBuilder, KeyWord.COLON)) {

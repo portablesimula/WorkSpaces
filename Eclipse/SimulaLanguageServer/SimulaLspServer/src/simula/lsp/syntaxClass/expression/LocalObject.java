@@ -13,7 +13,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -58,7 +58,7 @@ import simula.lsp.utilities.Util;
 public final class LocalObject extends Expression {
 	
 	/// The class identifier.
-	private Identifier classIdentifier;
+	private IdentifierToken classIdentifier;
 	
 	/// The class declaration. Set by doChecking.
 	ClassDeclaration classDeclaration; // Set by doChecking
@@ -71,19 +71,19 @@ public final class LocalObject extends Expression {
 
 	/// Create a new LocalObject
 	/// @param ident class-identifier
-	private LocalObject(final Identifier ident) {
+	private LocalObject(final IdentifierToken ident) {
 		this.classIdentifier = ident;
 		this.type=Type.Ref(classIdentifier);
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("NEW ThisObjectExpression: " + toString());
 	}
 
-	/// Expect Identifier following THIS.
+	/// Expect IdentifierToken following THIS.
 	/// @return the newly created LocalObject.
 	static Expression expectThisIdentifier(SimulaBuilder simBuilder) {
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Parse ThisObjectExpression, current=" + Parse.getCurrentParserToken(simBuilder));
-		Identifier classIdentifier = Parse.expectIdentifier(simBuilder);
+		IdentifierToken classIdentifier = Parse.expectIdentifier(simBuilder);
 		Expression expr = new LocalObject(classIdentifier);
 		return(expr);
 	}

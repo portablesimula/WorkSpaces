@@ -10,7 +10,7 @@ import java.lang.constant.MethodTypeDesc;
 import java.util.Vector;
 
 import simula.lsp.LspDocument;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -245,7 +245,7 @@ public class BuildCP {
 	/// @param variable the variable
 	/// @return true: if extra parameter 'sourceLineNumber' is pushed.
 	private static boolean checkForExtraParameter(final LspDocument lspDocument, final VariableExpression variable) {
-		Identifier id = variable.identifier;
+		IdentifierToken id = variable.identifier;
 		if (id.equalsIgnoreCase("detach")) {
 			variable.checkedParams = new Vector<Expression>();
 			// Push extra parameter 'sourceLineNumber'

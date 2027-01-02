@@ -116,14 +116,12 @@ public class ForListElement extends SyntaxElement {
         // 1: aload_0
         // 2: getfield      #16                 // Field k:I
         // 5: putfield      #19                 // Field l:I
-//		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
-		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
-		
 		// controlVariable := expr1
 		forStatement.controlVariable.buildIdentifierAccess(simCoder, true, codeBuilder);
 		expr1.buildEvaluation(simCoder, null, codeBuilder); // evaluate expr1
 		
 		// JavaSourceFileCoder.code(simCoder,cv + "=" + val + "; {");
+		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
 		codeBuilder.putfield(decl.getFieldRefEntry(codeBuilder.constantPool()));
 		
 		forStatement.doStatement.buildByteCode(simCoder, codeBuilder);

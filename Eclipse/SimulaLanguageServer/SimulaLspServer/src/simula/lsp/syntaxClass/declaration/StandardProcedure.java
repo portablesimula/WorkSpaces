@@ -8,7 +8,7 @@ package simula.lsp.syntaxClass.declaration;
 import java.lang.constant.MethodTypeDesc;
 import java.util.Vector;
 
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.syntaxClass.OverLoad;
 import simula.lsp.syntaxClass.ProcedureSpecification;
 import simula.lsp.syntaxClass.Type;
@@ -41,7 +41,7 @@ public final class StandardProcedure extends ProcedureDeclaration {
 	/// @param type the procedure's type
 	/// @param ident the procedure identifier
 	StandardProcedure(DeclarationScope declaredIn,int kind,Type type, String ident) {
-		super(new Identifier(ident), kind); this.declaredIn = declaredIn; this.type = type;
+		super(new IdentifierToken(ident), kind); this.declaredIn = declaredIn; this.type = type;
 //		this.declarationKind = ObjectKind.StandardProcedure;
 //		this.CHECKED = true;
 	}
@@ -142,7 +142,7 @@ public final class StandardProcedure extends ProcedureDeclaration {
 				}
 				default -> Util.IERR(""+c);
 			}
-			Parameter par = new Parameter(this, new Identifier("_p"+(pos-1)), pType, Parameter.Kind.Simple);
+			Parameter par = new Parameter(this, new IdentifierToken("_p"+(pos-1)), pType, Parameter.Kind.Simple);
 			pList.add(par);
 		}
 		char c = mtd.charAt(pos++);
@@ -212,7 +212,7 @@ public final class StandardProcedure extends ProcedureDeclaration {
 				} if(!found) Util.IERR();
 			} else sb.append(par.type.toJVMType());
 		}
-		Identifier id=identifier;
+		IdentifierToken id=identifier;
 		if(id.value.equalsIgnoreCase("detach") | id.value.equalsIgnoreCase("call") | id.value.equalsIgnoreCase("resume")) {
 			// Push extra parameter 'sourceLineNumber'
 			Parameter lno=new Parameter(this, id, Type.Integer, Parameter.Kind.Simple);

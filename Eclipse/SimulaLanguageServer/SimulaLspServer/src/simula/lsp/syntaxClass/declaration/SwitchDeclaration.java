@@ -16,7 +16,7 @@ import java.util.Vector;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.ProtectedSpecification;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -53,7 +53,7 @@ public final class SwitchDeclaration extends ProcedureDeclaration {
 
 	/// Create a new SwitchDeclaration.
 	/// @param ident switch identifier
-	public SwitchDeclaration(final SimulaBuilder simBuilder, final Identifier ident) {
+	public SwitchDeclaration(final SimulaBuilder simBuilder, final IdentifierToken ident) {
 		super(ident, ObjectKind.Procedure);
 //		SimulaBuilder simBuilder = getSimBuilder();
 		Vector<SyntaxElement> syntaxElements = new Vector<SyntaxElement>();
@@ -66,7 +66,7 @@ public final class SwitchDeclaration extends ProcedureDeclaration {
 		} while (Parse.accept(simBuilder, KeyWord.COMMA));
 		if (Option.internal.TRACE_PARSE)
 			Parse.TRACE("Parse SwitchDeclaration(3), switchList=" + switchList);
-		new Parameter(this, new Identifier("_SW"), Type.Integer, Parameter.Kind.Simple).into(parameterList);
+		new Parameter(this, new IdentifierToken("_SW"), Type.Integer, Parameter.Kind.Simple).into(parameterList);
 		LspGlobal.setScope(declaredIn);
 
 		for(Expression expr:switchList) syntaxElements.add(expr);

@@ -19,7 +19,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
@@ -71,7 +71,7 @@ public class SimpleVariableDeclaration extends Declaration {
 	/// 
 	/// @param type       the variable type
 	/// @param identifier the variable identifier
-	public SimpleVariableDeclaration(final Type type, final Identifier identifier) {
+	public SimpleVariableDeclaration(final Type type, final IdentifierToken identifier) {
 		super(identifier);
 		this.declarationKind = ObjectKind.SimpleVariableDeclaration;
 		this.type = type;
@@ -82,7 +82,7 @@ public class SimpleVariableDeclaration extends Declaration {
 	/// @param identifier      the variable identifier
 	/// @param constant        the constant indicator
 	/// @param constantElement a constant initial value
-	SimpleVariableDeclaration(final Type type, final Identifier identifier, final boolean constant, final Constant constantElement) {
+	SimpleVariableDeclaration(final Type type, final IdentifierToken identifier, final boolean constant, final Constant constantElement) {
 		this(type, identifier);
 		this.constant = constant;
 		this.constantElement = constantElement;
@@ -125,7 +125,7 @@ public class SimpleVariableDeclaration extends Declaration {
 		if (Option.internal.TRACE_PARSE)
 			Parse.TRACE("Parse IdentifierList");
 		do {
-			Identifier ident = Parse.expectIdentifier(simBuilder);
+			IdentifierToken ident = Parse.expectIdentifier(simBuilder);
 			SimpleVariableDeclaration typeDeclaration = new SimpleVariableDeclaration(type, ident);
 			if (Parse.accept(simBuilder, KeyWord.EQ))
 				typeDeclaration.constantElement = Expression.expectExpression(simBuilder, "constant");

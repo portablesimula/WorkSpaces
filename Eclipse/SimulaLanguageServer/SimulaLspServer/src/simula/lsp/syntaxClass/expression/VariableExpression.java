@@ -19,7 +19,7 @@ import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.OverLoad;
@@ -117,7 +117,7 @@ import simula.lsp.utilities.Util;
 public final class VariableExpression extends Expression {
 
 	/// The variable's identifier.
-	public Identifier identifier;
+	public IdentifierToken identifier;
 
 	/// The meaning of this variable.
 	public Meaning meaning;
@@ -133,7 +133,7 @@ public final class VariableExpression extends Expression {
 
 	/// Create a new Variable.
 	/// @param identifier the variable's identifier
-	public VariableExpression(final Identifier identifier) {
+	public VariableExpression(final IdentifierToken identifier) {
 		this.identifier = identifier;
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("NEW Variable: " + identifier);
@@ -175,13 +175,13 @@ public final class VariableExpression extends Expression {
 
 	/// Parse Utility: Expect Variable.
 	/// <pre>
-	/// Variable  =  Identifier  |  SubscriptedVariable
-	/// 	SubscriptedVariable  =  Identifier  "("  Expression  {  ,  Expression  }  ")"
+	/// Variable  =  IdentifierToken  |  SubscriptedVariable
+	/// 	SubscriptedVariable  =  IdentifierToken  "("  Expression  {  ,  Expression  }  ")"
 	/// </pre>
-	/// Precondition: Identifier  is already read.
+	/// Precondition: IdentifierToken  is already read.
 	/// @param ident the variable identifier
 	/// @return the created Variable
-	public static VariableExpression expectVariable(final SimulaBuilder simBuilder, final Identifier identifier) {
+	public static VariableExpression expectVariable(final SimulaBuilder simBuilder, final IdentifierToken identifier) {
 		if (Option.internal.TRACE_PARSE)
 			Util.TRACE("Parse Variable: current=" + Parse.getCurrentParserToken(simBuilder));
 		VariableExpression variable = new VariableExpression(identifier);
@@ -635,7 +635,7 @@ public final class VariableExpression extends Expression {
 				return (CallProcedure.asNormalMethod(this));
 	
 			case ObjectKind.Procedure:
-				// This Variable is a Procedure-Identifier.
+				// This Variable is a Procedure-IdentifierToken.
 				// When 'destination' it is a variable used to carry the resulting value until the final return.
 				// otherwise; it is a ordinary procedure-call.
 				if (destination) { // return("_RESULT");

@@ -145,7 +145,7 @@ public final class RunSingleTest {
 //		names.add("simtst60.sim"); // OK:  Visibility of protected attributes.
 //
 //		names.add("simtst61.sim"); // OK:  Remote access to attributes which are protected.
-		names.add("simtst62.sim"); // OK:  Test complex use of detach and resume.  Re-trow
+//		names.add("simtst62.sim"); // OK:  Test complex use of detach and resume.  Re-trow
 //		names.add("simtst63.sim"); // OK:  Transmission by name of reference types. 
 //		names.add("simtst64.sim"); // OK:  Parameter transmission by value to classes.
 //		names.add("simtst65.sim"); // OK:  Parameter transmission by reference to classes.
@@ -250,8 +250,8 @@ public final class RunSingleTest {
 //		names.add("simtst152.sim"); // OK: Test nested connection statements
 //		names.add("simtst153.sim"); // OK: Test GOTO ConditionalExpression
 //		names.add("simtst154.sim"); // OK: Test function result assignment
-//		names.add("Pre155.sim");    // OK: Precompile this for Simtst 155.
-//		names.add("simtst155.sim"); // OK: Test inspection in SubBlock in Precompiled inner class
+		names.add("Pre155.sim");    // OK: Precompile this for Simtst 155.
+		names.add("simtst155.sim"); // OK: Test inspection in SubBlock in Precompiled inner class
 //		names.add("simtst156.sim"); // OK: Test arrays in multiple assignments
 //		names.add("simtst157.sim"); // OK: Test identifier access
 		

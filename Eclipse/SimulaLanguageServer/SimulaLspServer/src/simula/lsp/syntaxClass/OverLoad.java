@@ -5,7 +5,7 @@
 /// page: https://creativecommons.org/licenses/by/4.0/
 package simula.lsp.syntaxClass;
 
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 
 /// Utility class OverLoad.
 /// 
@@ -21,7 +21,7 @@ public final class OverLoad extends Type {
 	/// Create a new OverLoad type list.
 	/// @param type the types
 	public OverLoad(final Type... type)	{
-		super(new Identifier("OverLoad"));
+		super(new IdentifierToken("OverLoad"));
 		this.type=type;
 	}
 	

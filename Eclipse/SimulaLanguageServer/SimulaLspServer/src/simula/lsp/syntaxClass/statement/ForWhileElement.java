@@ -111,14 +111,11 @@ public class ForWhileElement extends ForListElement {
 		//                 ... next statement
 		Label repeatLabel = codeBuilder.newLabel();
 		Label endLabel = codeBuilder.newLabel();
-//		SimpleVariableDeclaration decl = (SimpleVariableDeclaration)forStatement.controlVariable.meaning.declaredAs;
-		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
-		
 		codeBuilder.labelBinding(repeatLabel);
 		// controlVariable := expr1
 		forStatement.controlVariable.buildIdentifierAccess(simCoder, true, codeBuilder);
 		this.expr1.buildEvaluation(simCoder, null,codeBuilder); // evaluate expr1
-//		codeBuilder.putfield(FRE);
+		Declaration decl = forStatement.controlVariable.meaning.declaredAs;
 		codeBuilder.putfield(decl.getFieldRefEntry(codeBuilder.constantPool()));
 		
 		this.expr2.buildEvaluation(simCoder, null,codeBuilder); // evaluate condition

@@ -18,7 +18,7 @@ import simula.lsp.builder.AttributeOutputStream;
 import simula.lsp.builder.JavaSourceFileCoder;
 import simula.lsp.builder.Parse;
 import simula.lsp.builder.SimulaBuilder;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.builder.token.LexToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.HiddenSpecification;
@@ -100,7 +100,7 @@ public final class PrefixedBlockDeclaration extends ClassDeclaration {
 		block.prefix = blockPrefix.identifier;
 		block.isMainModule=isMainModule;
 		String ID = (isMainModule)? simBuilder.lspDocument.sourceName : block.prefix.value + "_Begin";
-		block.modifyIdentifier(new Identifier(ID));
+		block.modifyIdentifier(new IdentifierToken(ID));
 		if (Option.internal.TRACE_PARSE) Parse.TRACE("Parse PrefixedBlock");
 		
 		block.parseBlock(simBuilder);

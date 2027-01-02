@@ -10,7 +10,7 @@ import java.lang.classfile.CodeBuilder;
 
 import simula.lsp.builder.AttributeInputStream;
 import simula.lsp.builder.AttributeOutputStream;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.syntaxClass.SyntaxElement;
 import simula.lsp.syntaxClass.Type;
@@ -53,7 +53,7 @@ public class ConnectionDoPart extends SyntaxElement {
 	/// Perform semantic checking.
 	public void doChecking() {
 		Type type = connectionStatement.inspectVariableDeclaration.type;
-		Identifier refIdentifier = type.getRefIdent();
+		IdentifierToken refIdentifier = type.getRefIdent();
 		if (refIdentifier == null) {
 			Util.diagnosticError(this, "The Variable " + connectionStatement.inspectedVariable + " is not ref() type");
 		}

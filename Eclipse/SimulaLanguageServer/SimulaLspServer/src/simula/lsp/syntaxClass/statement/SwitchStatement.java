@@ -115,7 +115,6 @@ public final class SwitchStatement extends Statement {
 	
 	static SwitchStatement of(SimulaBuilder simBuilder) {
 		SwitchStatement stm = new SwitchStatement();
-//		SimulaBuilder simBuilder = stm.getSimBuilder();
 		simBuilder.consume(KeyWord.SWITCH); //  (add it to tokenList)
 
 //		if (Option.internal.TRACE_PARSE)	PsiParse.TRACE("Parse SwitchStatement: line="+line);

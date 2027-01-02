@@ -16,7 +16,7 @@ import java.util.List;
 import org.eclipse.lsp4j.FoldingRange;
 
 import simula.lsp.LspDocument;
-import simula.lsp.builder.token.Identifier;
+import simula.lsp.builder.token.IdentifierToken;
 import simula.lsp.coder.SimulaCoder;
 import simula.lsp.utilities.DeclarationList;
 import simula.lsp.utilities.LOG;
@@ -64,7 +64,7 @@ public abstract class DeclarationScope extends Declaration  {
 	/// Create a new DeclarationScope.
 	/// 
 	/// @param ident scope identifier
-	protected DeclarationScope(final Identifier ident) {
+	protected DeclarationScope(final IdentifierToken ident) {
 		super(ident);
 //		declarationList = new DeclarationList(getClass().getSimpleName() + ':' + identifierValue() + ":Line=" + LspGlobal.sourceLineNumber);
 		declarationList = new DeclarationList(getClass().getSimpleName() + ':' + identifierValue());
@@ -76,7 +76,7 @@ public abstract class DeclarationScope extends Declaration  {
 	
 	/// Modify the identifier of this class, procedure, ...
 	/// @param identifier the new identifier
-	public void modifyIdentifier(final Identifier identifier) {
+	public void modifyIdentifier(final IdentifierToken identifier) {
 //		Util.println("DeclarationScope.modifyIdentifier: " + identifier);
 		this.identifier = identifier;
 		checkAlreadyDefined();
@@ -157,7 +157,7 @@ public abstract class DeclarationScope extends Declaration  {
 	/// 
 	/// @param ident attribute identifier
 	/// @return the resulting Meaning
-	public Meaning findVisibleAttributeMeaning(final Identifier ident) {
+	public Meaning findVisibleAttributeMeaning(final IdentifierToken ident) {
 		Util.IERR("DeclarationScope.findVisibleAttributeMeaning: SHOULD BEEN REDEFINED: " + identifierValue() + " IN " + this.getClass().getSimpleName());
 		return null;
 	}
@@ -169,7 +169,7 @@ public abstract class DeclarationScope extends Declaration  {
 	/// 
 	/// @param identifier declared identifier
 	/// @return the resulting Meaning
-	public Meaning findMeaning(final Identifier identifier) {
+	public Meaning findMeaning(final IdentifierToken identifier) {
 		if(Option.internal.TRACE_FIND_MEANING > 0)
 			LOG.trace("DeclarationScope.findMeaning("+identifierValue()+"): BEGIN Search "+identifierValue());
 //		Util.println("DeclarationScope.findMeaning: " + this.getClass());
@@ -204,7 +204,7 @@ public abstract class DeclarationScope extends Declaration  {
 	/// 
 	/// @param identifier declared label identifier
 	/// @return the resulting Meaning
-	public Meaning findLabelMeaning(final Identifier identifier) {
+	public Meaning findLabelMeaning(final IdentifierToken identifier) {
 		for (LabelDeclaration dcl : labelList.getDeclaredLabels())
 			if (Util.equals(dcl.identifier, identifier))
 				return (new Meaning(dcl, this, this, false));
@@ -223,7 +223,7 @@ public abstract class DeclarationScope extends Declaration  {
 	/// Follow Static Chain Looking for a Procedure named 'identifier'
 	/// @param identifier the procedure identifier
 	/// @return the resulting ProcedureDeclaration
-	public ProcedureDeclaration findProcedure(final Identifier identifier) {
+	public ProcedureDeclaration findProcedure(final IdentifierToken identifier) {
 		DeclarationScope scope = this;
 		while (scope != null) {
 			if (Util.equals(identifier, scope.identifier)) {
